@@ -1,0 +1,9 @@
+data/
+logs/
+__pycache__/
+*.pyc
+*.dm_91
+*.dm_90
+*.bsp
+*.pk3
+.env
