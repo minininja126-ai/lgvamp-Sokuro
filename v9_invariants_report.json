@@ -1,0 +1,319 @@
+﻿{
+  "candidate": {
+    "p1_antilag_close": {
+      "lag_under_dmg_ticks": 0,
+      "max_eff_contact": 0.247,
+      "max_dmg_signal": 62.32,
+      "reacted_delay_s": 0.125
+    },
+    "p2_50pct_lg": {
+      "recent_dmg_in": 24.0,
+      "dmg_rate_in": 50.65,
+      "effective_contact": 0.576
+    },
+    "p3_physical_sync": {
+      "first_lag_s": 0.275,
+      "stale_rev": 0
+    },
+    "p4_floor_retreat": {
+      "pass_cases": 54,
+      "total_cases": 54
+    },
+    "p5_ad_decoupling": {
+      "fwd_during_zc": 0,
+      "fwd_after_accel": 127
+    },
+    "p6_close_anti_wiggle": {
+      "close_burst_starts": 0,
+      "consec3_low_wiggle": 0
+    },
+    "p7_stutter": {
+      "mid_stutter_ok": true,
+      "min_vlat": -19.0,
+      "end_vlat": 328.6,
+      "close_stutter_ticks": 0
+    },
+    "p8_polarity_close": {
+      "sync_under_pressure_count": 26,
+      "anti_pulse_count": 5,
+      "anti_pulse_max_dur": 0.125
+    },
+    "p9_economy_200hp": {
+      "capped_200v160": [
+        "capped_protect",
+        -127
+      ],
+      "finish_200v75": [
+        "finish",
+        0
+      ],
+      "opening_200v200": [
+        "neutral",
+        -127
+      ]
+    },
+    "p10_wall_handling": {
+      "cmd_at_55u": [
+        -127,
+        -127,
+        0
+      ],
+      "ws_slide_at_55u": false,
+      "applied_side_at_55u": -1,
+      "strafe_synced_at_55u": -1,
+      "preempt_cut_at_85u": true
+    },
+    "p11_flicker_resilience": {
+      "kept_after_1frame": true,
+      "cleared_after_250ms": true
+    },
+    "p12_anti_cheat": {
+      "hidden_opp_hp_identical": true,
+      "delay_leaks": 0,
+      "trials": 25
+    },
+    "p13_feint_action_memory": {
+      "recorded": true,
+      "entries": {
+        "('mid', 'mirror', 'feint')": [
+          1.0,
+          0.6
+        ]
+      }
+    },
+    "p14_cpu_ms": {
+      "median_ms": 0.115,
+      "p99_ms": 0.1798
+    },
+    "p15_no_stale_pre_reversal_dmg": {
+      "post_dmg_leaked": 0.0,
+      "lag_reached_s": 0.25
+    },
+    "p16_angled_corridor": {
+      "execution": "combat",
+      "cmd": [
+        -127,
+        127
+      ]
+    },
+    "p17_short_strafe_execution": {
+      "wide": {
+        "legs": 169,
+        "short_pct": 40.8,
+        "p50_ms": 250.0
+      },
+      "tight": {
+        "legs": 180,
+        "short_pct": 40.0,
+        "p50_ms": 250.0
+      }
+    },
+    "p18_dist_duration_monotonicity": {
+      "close": {
+        "close_p50_ms": 500.0,
+        "far_p50_ms": 250.0,
+        "diff_ms": 250.0
+      },
+      "wide": {
+        "close_p50_ms": 400.0,
+        "far_p50_ms": 200.0,
+        "diff_ms": 200.0
+      }
+    },
+    "p19_radial_commitment": {
+      "app_pct": 15.9,
+      "neu_pct": 71.4,
+      "ret_pct": 12.7,
+      "chatter_1tick": 0,
+      "rad_sw_s": 0.84,
+      "dist_std": 48.6
+    },
+    "p20_server_hp_cap_autodetect": {
+      "cap200_regime": "capped_protect",
+      "cap200_confirmed": true,
+      "overheal_211v355_regime": "neutral",
+      "overheal_hard_cap": 400.0
+    },
+    "p21_41pct_lg_1to1_trade": {
+      "reacted_s": 0.125
+    },
+    "p22_stationary_human_probe": {
+      "legs": 94,
+      "short_pct": 42.6,
+      "dist_std": 54.9,
+      "app_pct": 13.5,
+      "ret_pct": 9.1
+    },
+    "p23_dt_invariance_40_vs_125": {
+      "hz40": {
+        "inv_s": 4.15,
+        "p50_ms": 200.0,
+        "short_pct": 48.2
+      },
+      "hz125": {
+        "inv_s": 3.55,
+        "p50_ms": 296.0,
+        "short_pct": 40.8
+      }
+    }
+  },
+  "verification": "PASS (23/23 probes)",
+  "baseline": {
+    "p1_antilag_close": {
+      "lag_under_dmg_ticks": 0,
+      "max_eff_contact": 0.178,
+      "max_dmg_signal": 59.7,
+      "reacted_delay_s": 0.125
+    },
+    "p2_50pct_lg": {
+      "recent_dmg_in": 24.0,
+      "dmg_rate_in": 47.94,
+      "effective_contact": 0.436
+    },
+    "p3_physical_sync": {
+      "first_lag_s": 0.275,
+      "stale_rev": 0
+    },
+    "p4_floor_retreat": {
+      "pass_cases": 54,
+      "total_cases": 54
+    },
+    "p5_ad_decoupling": {
+      "fwd_during_zc": 0,
+      "fwd_after_accel": 127
+    },
+    "p6_close_anti_wiggle": {
+      "close_burst_starts": 0,
+      "consec3_low_wiggle": 0
+    },
+    "p7_stutter": {
+      "mid_stutter_ok": true,
+      "min_vlat": -19.0,
+      "end_vlat": 320.0,
+      "close_stutter_ticks": 0
+    },
+    "p8_polarity_close": {
+      "sync_under_pressure_count": 36,
+      "anti_pulse_count": 25,
+      "anti_pulse_max_dur": 0.175
+    },
+    "p9_economy_200hp": {
+      "capped_200v160": [
+        "capped_protect",
+        -127
+      ],
+      "finish_200v75": [
+        "finish",
+        0
+      ],
+      "opening_200v200": [
+        "neutral",
+        0
+      ]
+    },
+    "p10_wall_handling": {
+      "cmd_at_55u": [
+        -127,
+        -127,
+        0
+      ],
+      "ws_slide_at_55u": false,
+      "applied_side_at_55u": -1,
+      "strafe_synced_at_55u": -1,
+      "preempt_cut_at_85u": true
+    },
+    "p11_flicker_resilience": {
+      "kept_after_1frame": true,
+      "cleared_after_250ms": true
+    },
+    "p12_anti_cheat": {
+      "hidden_opp_hp_identical": true,
+      "delay_leaks": 0,
+      "trials": 25
+    },
+    "p13_feint_action_memory": {
+      "recorded": true,
+      "entries": {
+        "('mid', 'mirror', 'feint')": [
+          1.0,
+          0.6
+        ]
+      }
+    },
+    "p14_cpu_ms": {
+      "median_ms": 0.1118,
+      "p99_ms": 0.1627
+    },
+    "p15_no_stale_pre_reversal_dmg": {
+      "post_dmg_leaked": 0.0,
+      "lag_reached_s": 0.25
+    },
+    "p16_angled_corridor": {
+      "execution": "combat",
+      "cmd": [
+        -127,
+        127
+      ]
+    },
+    "p17_short_strafe_execution": {
+      "wide": {
+        "legs": 152,
+        "short_pct": 9.2,
+        "p50_ms": 250.0
+      },
+      "tight": {
+        "legs": 147,
+        "short_pct": 5.4,
+        "p50_ms": 250.0
+      }
+    },
+    "p18_dist_duration_monotonicity": {
+      "close": {
+        "close_p50_ms": 300.0,
+        "far_p50_ms": 250.0,
+        "diff_ms": 50.0
+      },
+      "wide": {
+        "close_p50_ms": 275.0,
+        "far_p50_ms": 250.0,
+        "diff_ms": 25.0
+      }
+    },
+    "p19_radial_commitment": {
+      "app_pct": 6.9,
+      "neu_pct": 92.7,
+      "ret_pct": 0.4,
+      "chatter_1tick": 0,
+      "rad_sw_s": 0.08,
+      "dist_std": 20.9
+    },
+    "p20_server_hp_cap_autodetect": {
+      "cap200_regime": "capped_protect",
+      "cap200_confirmed": null,
+      "overheal_211v355_regime": "capped_protect",
+      "overheal_hard_cap": null
+    },
+    "p21_41pct_lg_1to1_trade": {
+      "reacted_s": 0.075
+    },
+    "p22_stationary_human_probe": {
+      "legs": 92,
+      "short_pct": 15.2,
+      "dist_std": 19.9,
+      "app_pct": 7.9,
+      "ret_pct": 0.2
+    },
+    "p23_dt_invariance_40_vs_125": {
+      "hz40": {
+        "inv_s": 3.35,
+        "p50_ms": 250.0,
+        "short_pct": 7.5
+      },
+      "hz125": {
+        "inv_s": 3.65,
+        "p50_ms": 256.0,
+        "short_pct": 15.1
+      }
+    }
+  }
+}

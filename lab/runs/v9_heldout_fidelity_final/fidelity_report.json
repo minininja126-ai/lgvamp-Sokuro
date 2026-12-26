@@ -1,0 +1,1251 @@
+{
+  "invalid": 0,
+  "styles": {
+    "close": {
+      "v8": {
+        "fidelity": {
+          "e_inv": 0.03,
+          "e_p50": 0.38,
+          "e_rad": 0.43,
+          "e_rsw": 0.43,
+          "e_short": 0.98,
+          "e_slope": 1.42,
+          "hfe": 0.56,
+          "js_trans": 0.1419
+        },
+        "profile": {
+          "acc_pct": 36.1,
+          "air_lt280_pct": 1.08,
+          "aligned_p50": 350,
+          "app_pct": 38.8,
+          "bouts": 24,
+          "c3_low_close_pct": 0.0,
+          "combat_jumps": 0,
+          "diag_to_neu_ratio": 0.96,
+          "dist_p10": 132.8,
+          "dist_p50": 202.6,
+          "dist_p90": 276.2,
+          "dist_slope_ms": 25,
+          "dist_std": 58.1,
+          "dur_p10": 150,
+          "dur_p50": 350,
+          "dur_p50_by_band": {
+            "150-200": 350,
+            "200-260": 375,
+            "<150": 325,
+            ">260": 300
+          },
+          "dur_p50_by_rad": {
+            "app": 375,
+            "neu": 350,
+            "ret": 300
+          },
+          "dur_p90": 700,
+          "exc_med": 210.0,
+          "inv_s": 2.29,
+          "legs": 789,
+          "long_pct": 40.9,
+          "lt120_pct": 7.03,
+          "med_pct": 46.9,
+          "net_dps": 3.19,
+          "neu_pct": 36.6,
+          "pol_close_mirror_pct": 64.4,
+          "pol_mid_mirror_pct": 52.1,
+          "rad_by_band": {
+            "150-200": [
+              38.4,
+              36.5,
+              25.1
+            ],
+            "200-260": [
+              41.5,
+              34.9,
+              23.6
+            ],
+            "<150": [
+              32.3,
+              34.6,
+              33.1
+            ],
+            ">260": [
+              40.2,
+              43.2,
+              16.6
+            ]
+          },
+          "rad_chatter_1tick": 10,
+          "rad_dur_p50": 475,
+          "rad_sw_s": 1.61,
+          "rad_sync_cut_pct": 30.1,
+          "ret_pct": 24.6,
+          "safety_redirect_pct": 0.89,
+          "short_by_band": {
+            "150-200": 11.7,
+            "200-260": 10.5,
+            "<150": 12.9,
+            ">260": 15.8
+          },
+          "short_pct": 12.2,
+          "step_med_ms": 0.255,
+          "step_p99_ms": 2.895,
+          "total_s": 344.7,
+          "trailing_p50": 400,
+          "trans_probs": {
+            "L->L": 0.202,
+            "L->M": 0.189,
+            "L->S": 0.018,
+            "M->L": 0.187,
+            "M->M": 0.221,
+            "M->S": 0.066,
+            "S->L": 0.028,
+            "S->M": 0.076,
+            "S->S": 0.012
+          },
+          "ws_slide_pct": 0.176
+        }
+      },
+      "v9": {
+        "fidelity": {
+          "e_inv": 0.37,
+          "e_p50": 0.37,
+          "e_rad": 0.34,
+          "e_rsw": 0.08,
+          "e_short": 0.25,
+          "e_slope": 1.17,
+          "hfe": 0.357,
+          "js_trans": 0.0398
+        },
+        "profile": {
+          "acc_pct": 34.6,
+          "air_lt280_pct": 2.05,
+          "aligned_p50": 350,
+          "app_pct": 33.1,
+          "bouts": 24,
+          "c3_low_close_pct": 0.0,
+          "combat_jumps": 0,
+          "diag_to_neu_ratio": 1.09,
+          "dist_p10": 149.3,
+          "dist_p50": 245.0,
+          "dist_p90": 322.6,
+          "dist_slope_ms": 150,
+          "dist_std": 68.0,
+          "dur_p10": 125,
+          "dur_p50": 275,
+          "dur_p50_by_band": {
+            "150-200": 350,
+            "200-260": 275,
+            "<150": 450,
+            ">260": 275
+          },
+          "dur_p50_by_rad": {
+            "app": 300,
+            "neu": 275,
+            "ret": 300
+          },
+          "dur_p90": 675,
+          "exc_med": 235.0,
+          "inv_s": 2.63,
+          "legs": 854,
+          "long_pct": 32.8,
+          "lt120_pct": 6.12,
+          "med_pct": 40.3,
+          "net_dps": 0.52,
+          "neu_pct": 36.6,
+          "pol_close_mirror_pct": 61.4,
+          "pol_mid_mirror_pct": 50.8,
+          "rad_by_band": {
+            "150-200": [
+              37.2,
+              33.8,
+              29.0
+            ],
+            "200-260": [
+              29.7,
+              42.1,
+              28.2
+            ],
+            "<150": [
+              44.3,
+              22.5,
+              33.2
+            ],
+            ">260": [
+              31.7,
+              36.5,
+              31.8
+            ]
+          },
+          "rad_chatter_1tick": 5,
+          "rad_dur_p50": 575,
+          "rad_sw_s": 1.4,
+          "rad_sync_cut_pct": 43.4,
+          "ret_pct": 30.3,
+          "safety_redirect_pct": 1.47,
+          "short_by_band": {
+            "150-200": 23.4,
+            "200-260": 26.1,
+            "<150": 25.0,
+            ">260": 29.0
+          },
+          "short_pct": 26.9,
+          "step_med_ms": 0.255,
+          "step_p99_ms": 2.695,
+          "total_s": 325.0,
+          "trailing_p50": 350,
+          "trans_probs": {
+            "L->L": 0.163,
+            "L->M": 0.091,
+            "L->S": 0.062,
+            "M->L": 0.101,
+            "M->M": 0.195,
+            "M->S": 0.106,
+            "S->L": 0.077,
+            "S->M": 0.13,
+            "S->S": 0.075
+          },
+          "ws_slide_pct": 0.087
+        }
+      }
+    },
+    "patient": {
+      "v8": {
+        "fidelity": null,
+        "profile": {
+          "acc_pct": 35.7,
+          "air_lt280_pct": 0.95,
+          "aligned_p50": 375,
+          "app_pct": 30.4,
+          "bouts": 24,
+          "c3_low_close_pct": 0.0,
+          "combat_jumps": 0,
+          "diag_to_neu_ratio": 0.91,
+          "dist_p10": 144.3,
+          "dist_p50": 228.4,
+          "dist_p90": 301.7,
+          "dist_slope_ms": 25,
+          "dist_std": 65.4,
+          "dur_p10": 225,
+          "dur_p50": 375,
+          "dur_p50_by_band": {
+            "150-200": 400,
+            "200-260": 400,
+            "<150": 375,
+            ">260": 350
+          },
+          "dur_p50_by_rad": {
+            "app": 350,
+            "neu": 400,
+            "ret": 375
+          },
+          "dur_p90": 750,
+          "exc_med": 220.0,
+          "inv_s": 2.1,
+          "legs": 644,
+          "long_pct": 46.3,
+          "lt120_pct": 4.93,
+          "med_pct": 45.3,
+          "net_dps": 3.71,
+          "neu_pct": 42.6,
+          "pol_close_mirror_pct": 64.3,
+          "pol_mid_mirror_pct": 51.7,
+          "rad_by_band": {
+            "150-200": [
+              30.2,
+              40.8,
+              29.0
+            ],
+            "200-260": [
+              25.6,
+              48.9,
+              25.6
+            ],
+            "<150": [
+              37.9,
+              28.2,
+              34.0
+            ],
+            ">260": [
+              34.3,
+              40.7,
+              25.0
+            ]
+          },
+          "rad_chatter_1tick": 7,
+          "rad_dur_p50": 525,
+          "rad_sw_s": 1.42,
+          "rad_sync_cut_pct": 27.8,
+          "ret_pct": 27.1,
+          "safety_redirect_pct": 1.22,
+          "short_by_band": {
+            "150-200": 8.3,
+            "200-260": 5.6,
+            "<150": 14.3,
+            ">260": 9.9
+          },
+          "short_pct": 8.4,
+          "step_med_ms": 0.25,
+          "step_p99_ms": 2.292,
+          "total_s": 307.4,
+          "trailing_p50": 450,
+          "trans_probs": {
+            "L->L": 0.268,
+            "L->M": 0.174,
+            "L->S": 0.017,
+            "M->L": 0.186,
+            "M->M": 0.245,
+            "M->S": 0.03,
+            "S->L": 0.023,
+            "S->M": 0.049,
+            "S->S": 0.008
+          },
+          "ws_slide_pct": 0.206
+        }
+      },
+      "v9": {
+        "fidelity": null,
+        "profile": {
+          "acc_pct": 35.1,
+          "air_lt280_pct": 1.42,
+          "aligned_p50": 425,
+          "app_pct": 33.5,
+          "bouts": 24,
+          "c3_low_close_pct": 0.0,
+          "combat_jumps": 0,
+          "diag_to_neu_ratio": 1.1,
+          "dist_p10": 136.4,
+          "dist_p50": 241.9,
+          "dist_p90": 338.7,
+          "dist_slope_ms": 50,
+          "dist_std": 76.9,
+          "dur_p10": 175,
+          "dur_p50": 400,
+          "dur_p50_by_band": {
+            "150-200": 400,
+            "200-260": 425,
+            "<150": 450,
+            ">260": 375
+          },
+          "dur_p50_by_rad": {
+            "app": 400,
+            "neu": 375,
+            "ret": 425
+          },
+          "dur_p90": 825,
+          "exc_med": 264.0,
+          "inv_s": 2.04,
+          "legs": 552,
+          "long_pct": 47.8,
+          "lt120_pct": 6.66,
+          "med_pct": 40.4,
+          "net_dps": 1.35,
+          "neu_pct": 32.4,
+          "pol_close_mirror_pct": 65.4,
+          "pol_mid_mirror_pct": 52.1,
+          "rad_by_band": {
+            "150-200": [
+              36.2,
+              35.7,
+              28.1
+            ],
+            "200-260": [
+              34.6,
+              35.0,
+              30.4
+            ],
+            "<150": [
+              36.8,
+              29.8,
+              33.4
+            ],
+            ">260": [
+              30.4,
+              30.1,
+              39.5
+            ]
+          },
+          "rad_chatter_1tick": 5,
+          "rad_dur_p50": 625,
+          "rad_sw_s": 1.2,
+          "rad_sync_cut_pct": 37.3,
+          "ret_pct": 34.1,
+          "safety_redirect_pct": 1.06,
+          "short_by_band": {
+            "150-200": 12.9,
+            "200-260": 9.9,
+            "<150": 17.4,
+            ">260": 11.0
+          },
+          "short_pct": 11.8,
+          "step_med_ms": 0.257,
+          "step_p99_ms": 2.297,
+          "total_s": 270.1,
+          "trailing_p50": 425,
+          "trans_probs": {
+            "L->L": 0.302,
+            "L->M": 0.132,
+            "L->S": 0.035,
+            "M->L": 0.152,
+            "M->M": 0.232,
+            "M->S": 0.027,
+            "S->L": 0.043,
+            "S->M": 0.054,
+            "S->S": 0.023
+          },
+          "ws_slide_pct": 0.089
+        }
+      }
+    },
+    "reactive": {
+      "v8": {
+        "fidelity": {
+          "e_inv": 0.12,
+          "e_p50": 0.12,
+          "e_rad": 0.66,
+          "e_rsw": 1.12,
+          "e_short": 0.73,
+          "e_slope": 0.74,
+          "hfe": 0.53,
+          "js_trans": 0.0872
+        },
+        "profile": {
+          "acc_pct": 35.8,
+          "air_lt280_pct": 1.39,
+          "aligned_p50": 300,
+          "app_pct": 34.8,
+          "bouts": 24,
+          "c3_low_close_pct": 0.12,
+          "combat_jumps": 0,
+          "diag_to_neu_ratio": 1.0,
+          "dist_p10": 142.6,
+          "dist_p50": 217.1,
+          "dist_p90": 279.4,
+          "dist_slope_ms": -75,
+          "dist_std": 57.8,
+          "dur_p10": 150,
+          "dur_p50": 300,
+          "dur_p50_by_band": {
+            "150-200": 300,
+            "200-260": 300,
+            "<150": 275,
+            ">260": 350
+          },
+          "dur_p50_by_rad": {
+            "app": 300,
+            "neu": 300,
+            "ret": 300
+          },
+          "dur_p90": 625,
+          "exc_med": 192.0,
+          "inv_s": 2.53,
+          "legs": 837,
+          "long_pct": 34.8,
+          "lt120_pct": 5.57,
+          "med_pct": 54.4,
+          "net_dps": 3.06,
+          "neu_pct": 39.7,
+          "pol_close_mirror_pct": 59.8,
+          "pol_mid_mirror_pct": 53.7,
+          "rad_by_band": {
+            "150-200": [
+              27.8,
+              43.6,
+              28.6
+            ],
+            "200-260": [
+              33.8,
+              41.2,
+              24.9
+            ],
+            "<150": [
+              33.1,
+              30.5,
+              36.4
+            ],
+            ">260": [
+              47.4,
+              36.8,
+              15.7
+            ]
+          },
+          "rad_chatter_1tick": 5,
+          "rad_dur_p50": 475,
+          "rad_sw_s": 1.63,
+          "rad_sync_cut_pct": 34.1,
+          "ret_pct": 25.5,
+          "safety_redirect_pct": 1.06,
+          "short_by_band": {
+            "150-200": 10.6,
+            "200-260": 7.7,
+            "<150": 25.2,
+            ">260": 9.2
+          },
+          "short_pct": 10.9,
+          "step_med_ms": 0.252,
+          "step_p99_ms": 2.605,
+          "total_s": 330.4,
+          "trailing_p50": 350,
+          "trans_probs": {
+            "L->L": 0.16,
+            "L->M": 0.175,
+            "L->S": 0.013,
+            "M->L": 0.163,
+            "M->M": 0.33,
+            "M->S": 0.05,
+            "S->L": 0.031,
+            "S->M": 0.062,
+            "S->S": 0.017
+          },
+          "ws_slide_pct": 0.204
+        }
+      },
+      "v9": {
+        "fidelity": {
+          "e_inv": 0.08,
+          "e_p50": 0.13,
+          "e_rad": 0.88,
+          "e_rsw": 0.6,
+          "e_short": 0.38,
+          "e_slope": 0.26,
+          "hfe": 0.38,
+          "js_trans": 0.0406
+        },
+        "profile": {
+          "acc_pct": 35.0,
+          "air_lt280_pct": 0.99,
+          "aligned_p50": 350,
+          "app_pct": 34.8,
+          "bouts": 24,
+          "c3_low_close_pct": 0.0,
+          "combat_jumps": 0,
+          "diag_to_neu_ratio": 1.08,
+          "dist_p10": 146.0,
+          "dist_p50": 237.3,
+          "dist_p90": 322.2,
+          "dist_slope_ms": 50,
+          "dist_std": 70.7,
+          "dur_p10": 150,
+          "dur_p50": 325,
+          "dur_p50_by_band": {
+            "150-200": 350,
+            "200-260": 325,
+            "<150": 325,
+            ">260": 300
+          },
+          "dur_p50_by_rad": {
+            "app": 350,
+            "neu": 300,
+            "ret": 300
+          },
+          "dur_p90": 600,
+          "exc_med": 235.0,
+          "inv_s": 2.73,
+          "legs": 886,
+          "long_pct": 28.7,
+          "lt120_pct": 5.24,
+          "med_pct": 53.4,
+          "net_dps": 2.23,
+          "neu_pct": 34.9,
+          "pol_close_mirror_pct": 59.1,
+          "pol_mid_mirror_pct": 50.8,
+          "rad_by_band": {
+            "150-200": [
+              37.4,
+              33.6,
+              29.0
+            ],
+            "200-260": [
+              34.6,
+              36.8,
+              28.7
+            ],
+            "<150": [
+              40.3,
+              28.4,
+              31.3
+            ],
+            ">260": [
+              32.1,
+              36.0,
+              32.0
+            ]
+          },
+          "rad_chatter_1tick": 4,
+          "rad_dur_p50": 600,
+          "rad_sw_s": 1.32,
+          "rad_sync_cut_pct": 47.1,
+          "ret_pct": 30.2,
+          "safety_redirect_pct": 1.02,
+          "short_by_band": {
+            "150-200": 16.4,
+            "200-260": 13.9,
+            "<150": 15.4,
+            ">260": 23.1
+          },
+          "short_pct": 17.9,
+          "step_med_ms": 0.249,
+          "step_p99_ms": 2.206,
+          "total_s": 324.2,
+          "trailing_p50": 350,
+          "trans_probs": {
+            "L->L": 0.124,
+            "L->M": 0.127,
+            "L->S": 0.038,
+            "M->L": 0.127,
+            "M->M": 0.327,
+            "M->S": 0.077,
+            "S->L": 0.044,
+            "S->M": 0.103,
+            "S->S": 0.032
+          },
+          "ws_slide_pct": 0.045
+        }
+      }
+    },
+    "tight": {
+      "v8": {
+        "fidelity": {
+          "e_inv": 0.52,
+          "e_p50": 0.84,
+          "e_rad": 0.85,
+          "e_rsw": 0.12,
+          "e_short": 1.16,
+          "e_slope": 1.28,
+          "hfe": 0.774,
+          "js_trans": 0.1632
+        },
+        "profile": {
+          "acc_pct": 36.6,
+          "air_lt280_pct": 1.1,
+          "aligned_p50": 325,
+          "app_pct": 36.4,
+          "bouts": 24,
+          "c3_low_close_pct": 0.0,
+          "combat_jumps": 0,
+          "diag_to_neu_ratio": 1.08,
+          "dist_p10": 134.8,
+          "dist_p50": 210.4,
+          "dist_p90": 277.9,
+          "dist_slope_ms": -25,
+          "dist_std": 57.7,
+          "dur_p10": 175,
+          "dur_p50": 300,
+          "dur_p50_by_band": {
+            "150-200": 300,
+            "200-260": 350,
+            "<150": 300,
+            ">260": 300
+          },
+          "dur_p50_by_rad": {
+            "app": 350,
+            "neu": 300,
+            "ret": 300
+          },
+          "dur_p90": 625,
+          "exc_med": 205.0,
+          "inv_s": 2.53,
+          "legs": 946,
+          "long_pct": 32.8,
+          "lt120_pct": 6.81,
+          "med_pct": 56.0,
+          "net_dps": 1.89,
+          "neu_pct": 39.3,
+          "pol_close_mirror_pct": 55.9,
+          "pol_mid_mirror_pct": 56.7,
+          "rad_by_band": {
+            "150-200": [
+              33.7,
+              39.7,
+              26.5
+            ],
+            "200-260": [
+              36.1,
+              40.3,
+              23.6
+            ],
+            "<150": [
+              33.9,
+              33.8,
+              32.3
+            ],
+            ">260": [
+              43.3,
+              41.1,
+              15.6
+            ]
+          },
+          "rad_chatter_1tick": 4,
+          "rad_dur_p50": 475,
+          "rad_sw_s": 1.6,
+          "rad_sync_cut_pct": 37.2,
+          "ret_pct": 24.3,
+          "safety_redirect_pct": 1.36,
+          "short_by_band": {
+            "150-200": 12.5,
+            "200-260": 7.1,
+            "<150": 17.8,
+            ">260": 12.9
+          },
+          "short_pct": 11.2,
+          "step_med_ms": 0.252,
+          "step_p99_ms": 2.695,
+          "total_s": 374.5,
+          "trailing_p50": 350,
+          "trans_probs": {
+            "L->L": 0.13,
+            "L->M": 0.177,
+            "L->S": 0.018,
+            "M->L": 0.169,
+            "M->M": 0.34,
+            "M->S": 0.057,
+            "S->L": 0.036,
+            "S->M": 0.062,
+            "S->S": 0.01
+          },
+          "ws_slide_pct": 0.318
+        }
+      },
+      "v9": {
+        "fidelity": {
+          "e_inv": 0.32,
+          "e_p50": 0.34,
+          "e_rad": 0.6,
+          "e_rsw": 0.27,
+          "e_short": 0.02,
+          "e_slope": 0.53,
+          "hfe": 0.317,
+          "js_trans": 0.0099
+        },
+        "profile": {
+          "acc_pct": 36.4,
+          "air_lt280_pct": 1.22,
+          "aligned_p50": 300,
+          "app_pct": 29.3,
+          "bouts": 24,
+          "c3_low_close_pct": 0.0,
+          "combat_jumps": 0,
+          "diag_to_neu_ratio": 1.38,
+          "dist_p10": 148.3,
+          "dist_p50": 232.7,
+          "dist_p90": 298.8,
+          "dist_slope_ms": 75,
+          "dist_std": 60.7,
+          "dur_p10": 125,
+          "dur_p50": 250,
+          "dur_p50_by_band": {
+            "150-200": 275,
+            "200-260": 250,
+            "<150": 300,
+            ">260": 200
+          },
+          "dur_p50_by_rad": {
+            "app": 275,
+            "neu": 200,
+            "ret": 275
+          },
+          "dur_p90": 525,
+          "exc_med": 216.0,
+          "inv_s": 3.37,
+          "legs": 1329,
+          "long_pct": 19.9,
+          "lt120_pct": 4.15,
+          "med_pct": 45.2,
+          "net_dps": 2.33,
+          "neu_pct": 45.1,
+          "pol_close_mirror_pct": 58.7,
+          "pol_mid_mirror_pct": 52.8,
+          "rad_by_band": {
+            "150-200": [
+              34.1,
+              43.2,
+              22.6
+            ],
+            "200-260": [
+              28.0,
+              47.1,
+              24.9
+            ],
+            "<150": [
+              32.2,
+              36.0,
+              31.8
+            ],
+            ">260": [
+              26.9,
+              46.9,
+              26.1
+            ]
+          },
+          "rad_chatter_1tick": 4,
+          "rad_dur_p50": 575,
+          "rad_sw_s": 1.37,
+          "rad_sync_cut_pct": 57.3,
+          "ret_pct": 25.6,
+          "safety_redirect_pct": 0.93,
+          "short_by_band": {
+            "150-200": 27.9,
+            "200-260": 33.2,
+            "<150": 29.2,
+            ">260": 42.5
+          },
+          "short_pct": 34.8,
+          "step_med_ms": 0.249,
+          "step_p99_ms": 3.083,
+          "total_s": 394.1,
+          "trailing_p50": 300,
+          "trans_probs": {
+            "L->L": 0.062,
+            "L->M": 0.079,
+            "L->S": 0.061,
+            "M->L": 0.083,
+            "M->M": 0.21,
+            "M->S": 0.156,
+            "S->L": 0.057,
+            "S->M": 0.174,
+            "S->S": 0.118
+          },
+          "ws_slide_pct": 0.068
+        }
+      }
+    },
+    "variable": {
+      "v8": {
+        "fidelity": {
+          "e_inv": 0.96,
+          "e_p50": 0.83,
+          "e_rad": 0.33,
+          "e_rsw": 0.88,
+          "e_short": 0.29,
+          "e_slope": 0.25,
+          "hfe": 0.635,
+          "js_trans": 0.116
+        },
+        "profile": {
+          "acc_pct": 36.8,
+          "air_lt280_pct": 1.61,
+          "aligned_p50": 325,
+          "app_pct": 28.4,
+          "bouts": 24,
+          "c3_low_close_pct": 0.0,
+          "combat_jumps": 0,
+          "diag_to_neu_ratio": 1.08,
+          "dist_p10": 147.3,
+          "dist_p50": 231.0,
+          "dist_p90": 295.8,
+          "dist_slope_ms": 25,
+          "dist_std": 64.2,
+          "dur_p10": 150,
+          "dur_p50": 325,
+          "dur_p50_by_band": {
+            "150-200": 350,
+            "200-260": 325,
+            "<150": 350,
+            ">260": 325
+          },
+          "dur_p50_by_rad": {
+            "app": 325,
+            "neu": 325,
+            "ret": 375
+          },
+          "dur_p90": 650,
+          "exc_med": 193.0,
+          "inv_s": 2.38,
+          "legs": 754,
+          "long_pct": 39.0,
+          "lt120_pct": 4.92,
+          "med_pct": 48.0,
+          "net_dps": 2.74,
+          "neu_pct": 43.8,
+          "pol_close_mirror_pct": 63.1,
+          "pol_mid_mirror_pct": 54.6,
+          "rad_by_band": {
+            "150-200": [
+              26.7,
+              41.6,
+              31.7
+            ],
+            "200-260": [
+              25.4,
+              47.8,
+              26.9
+            ],
+            "<150": [
+              40.4,
+              28.6,
+              31.0
+            ],
+            ">260": [
+              29.2,
+              45.4,
+              25.4
+            ]
+          },
+          "rad_chatter_1tick": 5,
+          "rad_dur_p50": 500,
+          "rad_sw_s": 1.42,
+          "rad_sync_cut_pct": 33.5,
+          "ret_pct": 27.9,
+          "safety_redirect_pct": 1.42,
+          "short_by_band": {
+            "150-200": 11.8,
+            "200-260": 11.5,
+            "<150": 16.0,
+            ">260": 14.9
+          },
+          "short_pct": 13.0,
+          "step_med_ms": 0.255,
+          "step_p99_ms": 2.666,
+          "total_s": 316.3,
+          "trailing_p50": 475,
+          "trans_probs": {
+            "L->L": 0.191,
+            "L->M": 0.174,
+            "L->S": 0.028,
+            "M->L": 0.182,
+            "M->M": 0.254,
+            "M->S": 0.047,
+            "S->L": 0.038,
+            "S->M": 0.079,
+            "S->S": 0.007
+          },
+          "ws_slide_pct": 0.19
+        }
+      },
+      "v9": {
+        "fidelity": {
+          "e_inv": 0.58,
+          "e_p50": 0.42,
+          "e_rad": 0.49,
+          "e_rsw": 0.48,
+          "e_short": 0.29,
+          "e_slope": 0.5,
+          "hfe": 0.458,
+          "js_trans": 0.0366
+        },
+        "profile": {
+          "acc_pct": 35.5,
+          "air_lt280_pct": 0.48,
+          "aligned_p50": 450,
+          "app_pct": 37.0,
+          "bouts": 24,
+          "c3_low_close_pct": 0.0,
+          "combat_jumps": 0,
+          "diag_to_neu_ratio": 0.94,
+          "dist_p10": 137.6,
+          "dist_p50": 243.5,
+          "dist_p90": 341.9,
+          "dist_slope_ms": -25,
+          "dist_std": 78.0,
+          "dur_p10": 175,
+          "dur_p50": 450,
+          "dur_p50_by_band": {
+            "150-200": 425,
+            "200-260": 425,
+            "<150": 500,
+            ">260": 475
+          },
+          "dur_p50_by_rad": {
+            "app": 450,
+            "neu": 450,
+            "ret": 400
+          },
+          "dur_p90": 800,
+          "exc_med": 252.0,
+          "inv_s": 2.0,
+          "legs": 565,
+          "long_pct": 54.5,
+          "lt120_pct": 6.77,
+          "med_pct": 32.4,
+          "net_dps": 1.16,
+          "neu_pct": 29.4,
+          "pol_close_mirror_pct": 63.5,
+          "pol_mid_mirror_pct": 53.0,
+          "rad_by_band": {
+            "150-200": [
+              42.9,
+              29.5,
+              27.6
+            ],
+            "200-260": [
+              37.5,
+              32.2,
+              30.3
+            ],
+            "<150": [
+              43.5,
+              21.6,
+              35.0
+            ],
+            ">260": [
+              32.2,
+              29.8,
+              37.9
+            ]
+          },
+          "rad_chatter_1tick": 2,
+          "rad_dur_p50": 675,
+          "rad_sw_s": 1.18,
+          "rad_sync_cut_pct": 38.0,
+          "ret_pct": 33.6,
+          "safety_redirect_pct": 1.05,
+          "short_by_band": {
+            "150-200": 14.1,
+            "200-260": 7.3,
+            "<150": 17.1,
+            ">260": 15.6
+          },
+          "short_pct": 13.1,
+          "step_med_ms": 0.267,
+          "step_p99_ms": 2.26,
+          "total_s": 281.9,
+          "trailing_p50": 500,
+          "trans_probs": {
+            "L->L": 0.383,
+            "L->M": 0.126,
+            "L->S": 0.033,
+            "M->L": 0.132,
+            "M->M": 0.157,
+            "M->S": 0.038,
+            "S->L": 0.059,
+            "S->M": 0.048,
+            "S->S": 0.023
+          },
+          "ws_slide_pct": 0.095
+        }
+      }
+    },
+    "wide": {
+      "v8": {
+        "fidelity": {
+          "e_inv": 0.09,
+          "e_p50": 0.6,
+          "e_rad": 0.35,
+          "e_rsw": 0.03,
+          "e_short": 1.22,
+          "e_slope": 1.43,
+          "hfe": 0.668,
+          "js_trans": 0.2003
+        },
+        "profile": {
+          "acc_pct": 35.9,
+          "air_lt280_pct": 0.95,
+          "aligned_p50": 325,
+          "app_pct": 26.8,
+          "bouts": 24,
+          "c3_low_close_pct": 0.0,
+          "combat_jumps": 0,
+          "diag_to_neu_ratio": 1.14,
+          "dist_p10": 156.1,
+          "dist_p50": 232.3,
+          "dist_p90": 296.6,
+          "dist_slope_ms": 25,
+          "dist_std": 62.6,
+          "dur_p10": 150,
+          "dur_p50": 300,
+          "dur_p50_by_band": {
+            "150-200": 300,
+            "200-260": 300,
+            "<150": 250,
+            ">260": 275
+          },
+          "dur_p50_by_rad": {
+            "app": 300,
+            "neu": 275,
+            "ret": 325
+          },
+          "dur_p90": 625,
+          "exc_med": 193.0,
+          "inv_s": 2.59,
+          "legs": 851,
+          "long_pct": 32.3,
+          "lt120_pct": 3.94,
+          "med_pct": 54.9,
+          "net_dps": 3.82,
+          "neu_pct": 46.5,
+          "pol_close_mirror_pct": 63.0,
+          "pol_mid_mirror_pct": 51.2,
+          "rad_by_band": {
+            "150-200": [
+              30.5,
+              42.2,
+              27.3
+            ],
+            "200-260": [
+              23.4,
+              51.0,
+              25.6
+            ],
+            "<150": [
+              32.6,
+              31.2,
+              36.2
+            ],
+            ">260": [
+              28.0,
+              47.0,
+              25.1
+            ]
+          },
+          "rad_chatter_1tick": 4,
+          "rad_dur_p50": 575,
+          "rad_sw_s": 1.21,
+          "rad_sync_cut_pct": 31.8,
+          "ret_pct": 26.7,
+          "safety_redirect_pct": 1.16,
+          "short_by_band": {
+            "150-200": 13.2,
+            "200-260": 9.1,
+            "<150": 29.3,
+            ">260": 13.3
+          },
+          "short_pct": 12.8,
+          "step_med_ms": 0.25,
+          "step_p99_ms": 2.695,
+          "total_s": 328.5,
+          "trailing_p50": 300,
+          "trans_probs": {
+            "L->L": 0.141,
+            "L->M": 0.168,
+            "L->S": 0.017,
+            "M->L": 0.167,
+            "M->M": 0.33,
+            "M->S": 0.062,
+            "S->L": 0.027,
+            "S->M": 0.073,
+            "S->S": 0.017
+          },
+          "ws_slide_pct": 0.258
+        }
+      },
+      "v9": {
+        "fidelity": {
+          "e_inv": 0.16,
+          "e_p50": 0.35,
+          "e_rad": 0.4,
+          "e_rsw": 0.4,
+          "e_short": 0.4,
+          "e_slope": 0.93,
+          "hfe": 0.36,
+          "js_trans": 0.0428
+        },
+        "profile": {
+          "acc_pct": 36.5,
+          "air_lt280_pct": 1.15,
+          "aligned_p50": 325,
+          "app_pct": 30.1,
+          "bouts": 24,
+          "c3_low_close_pct": 0.11,
+          "combat_jumps": 0,
+          "diag_to_neu_ratio": 1.3,
+          "dist_p10": 152.8,
+          "dist_p50": 242.8,
+          "dist_p90": 334.3,
+          "dist_slope_ms": 75,
+          "dist_std": 72.3,
+          "dur_p10": 125,
+          "dur_p50": 275,
+          "dur_p50_by_band": {
+            "150-200": 325,
+            "200-260": 275,
+            "<150": 325,
+            ">260": 250
+          },
+          "dur_p50_by_rad": {
+            "app": 325,
+            "neu": 250,
+            "ret": 325
+          },
+          "dur_p90": 625,
+          "exc_med": 226.0,
+          "inv_s": 2.84,
+          "legs": 905,
+          "long_pct": 29.5,
+          "lt120_pct": 4.27,
+          "med_pct": 41.3,
+          "net_dps": 2.42,
+          "neu_pct": 38.1,
+          "pol_close_mirror_pct": 59.7,
+          "pol_mid_mirror_pct": 51.9,
+          "rad_by_band": {
+            "150-200": [
+              37.5,
+              34.5,
+              28.0
+            ],
+            "200-260": [
+              30.5,
+              41.6,
+              27.9
+            ],
+            "<150": [
+              40.3,
+              26.0,
+              33.7
+            ],
+            ">260": [
+              24.2,
+              39.5,
+              36.4
+            ]
+          },
+          "rad_chatter_1tick": 7,
+          "rad_dur_p50": 525,
+          "rad_sw_s": 1.43,
+          "rad_sync_cut_pct": 47.9,
+          "ret_pct": 31.8,
+          "safety_redirect_pct": 2.01,
+          "short_by_band": {
+            "150-200": 24.3,
+            "200-260": 29.1,
+            "<150": 29.2,
+            ">260": 31.2
+          },
+          "short_pct": 29.2,
+          "step_med_ms": 0.248,
+          "step_p99_ms": 2.496,
+          "total_s": 318.6,
+          "trailing_p50": 350,
+          "trans_probs": {
+            "L->L": 0.123,
+            "L->M": 0.11,
+            "L->S": 0.07,
+            "M->L": 0.105,
+            "M->M": 0.196,
+            "M->S": 0.106,
+            "S->L": 0.085,
+            "S->M": 0.121,
+            "S->S": 0.084
+          },
+          "ws_slide_pct": 0.403
+        }
+      }
+    }
+  },
+  "summary": {
+    "v8": {
+      "max_c3_low_wiggle": 0.12,
+      "max_redir_pct": 1.42,
+      "max_ws_slide_pct": 0.318,
+      "mean_hfe": 0.633,
+      "mean_js": 0.1417,
+      "mean_net_dps": 3.07,
+      "p50_spread_ms": 75,
+      "rad_active_spread_pp": 9.9,
+      "short_spread_pp": 4.6,
+      "total_combat_jumps": 0
+    },
+    "v9": {
+      "max_c3_low_wiggle": 0.11,
+      "max_redir_pct": 2.01,
+      "max_ws_slide_pct": 0.403,
+      "mean_hfe": 0.374,
+      "mean_js": 0.0339,
+      "mean_net_dps": 1.67,
+      "p50_spread_ms": 200,
+      "rad_active_spread_pp": 15.7,
+      "short_spread_pp": 23.0,
+      "total_combat_jumps": 0
+    }
+  },
+  "total": 288,
+  "valid": 288
+}

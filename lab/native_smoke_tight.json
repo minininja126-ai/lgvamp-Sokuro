@@ -1,0 +1,19 @@
+{
+  "seconds": 60,
+  "seats": [
+    {
+      "version": "v9",
+      "style": "tight",
+      "level": 4,
+      "aim": "native",
+      "seed": 9401
+    },
+    {
+      "version": "v8",
+      "style": "tight",
+      "level": 4,
+      "aim": "native",
+      "seed": 9402
+    }
+  ]
+}

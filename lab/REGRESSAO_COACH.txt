@@ -1,2 +1,0 @@
-PASS 50-55% win-share target (scored eliminations, 2x20), no changes in focus/retest, matched diagnose-focus-retest {'context': 'mirror', 'before': 0.2, 'after': 0.4, 'difference': 0.2, 'label': 'observed transfer; not causal'}
-PASS small/empty sample never invents bottleneck

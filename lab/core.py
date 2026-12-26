@@ -34,9 +34,10 @@ class Rules:
         if len(self.fire_phase)!=2 or any(x not in (0,1) for x in self.fire_phase):
             raise ValueError('invalid fire phase')
 def load_brain(version):
-    path=ROOT/'kinesis_brain.py' if version in ('v6','v8') else ROOT/'lab/baseline/kinesis_brain_v5.py' if version=='v5' else None
+    path=ROOT/'kinesis_brain.py' if version in ('v6','v9') else ROOT/'lab/baseline/kinesis_brain_v5.py' if version=='v5' else None
     if version=='v6f':path=ROOT/'lab/baseline/kinesis_brain_v6.py'
     elif version=='v7':path=ROOT/'lab/baseline/kinesis_brain_v7.py'
+    elif version=='v8':path=ROOT/'lab/baseline/kinesis_brain_v8.py'
     elif version in ('gated','release','combined'):path=ROOT/'lab/variants'/f'kinesis_brain_{version}.py'
     if path is None:raise ValueError(f'unknown version {version}')
     spec=importlib.util.spec_from_file_location('kinesis_lab_'+version,path)

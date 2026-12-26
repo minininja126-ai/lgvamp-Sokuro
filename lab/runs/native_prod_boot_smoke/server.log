@@ -1,0 +1,283 @@
+minqlx.zip/minqlx/__init__.py:6: SyntaxWarning: invalid escape sequence '\.'
+minqlx.zip/minqlx/__init__.py:6: SyntaxWarning: invalid escape sequence '\.'
+[S_API FAIL] SteamAPI_Init() failed; SteamAPI_IsSteamRunning() failed.
+[minqlx] Searching for necessary functions...
+[minqlx] Com_Printf: 0x421170
+[minqlx] Cmd_AddCommand: 0x4209c0
+[minqlx] Cmd_Args: 0x4206c0
+[minqlx] Cmd_Argv: 0x420670
+[minqlx] Cmd_TokenizeString: 0x420840
+[minqlx] Cbuf_ExecuteText: 0x420d80
+[minqlx] Cvar_FindVar: 0x426160
+[minqlx] Cvar_Get: 0x426bc0
+[minqlx] Cvar_GetLimit: 0x4267b0
+[minqlx] Cvar_Set2: 0x426340
+[minqlx] SV_SendServerCommand: 0x43db90
+[minqlx] SV_ExecuteClientCommand: 0x43a600
+[minqlx] SV_Shutdown: 0x43d880
+[minqlx] SV_Map_f: 0x437c60
+[minqlx] SV_ClientEnterWorld: 0x43a530
+[minqlx] SV_SetConfigstring: 0x43c360
+[minqlx] SV_GetConfigstring: 0x43c540
+[minqlx] SV_DropClient: 0x439390
+[minqlx] Sys_SetModuleOffset: 0x452950
+[minqlx] SV_SpawnServer: 0x43cce0
+[minqlx] Cmd_ExecuteString: 0x420b00
+[minqlx] SV_ClientThink: 0x43a6e0
+[minqlx] Cmd_Argc: 0x420660
+[minqlx] Shared library loaded!
+[minqlx] Hooking...
+1069 linux-x64 Jun  3 2016 20:53:50
+[minqlx] Initializing...
+[minqlx] Initializing Python...
+[minqlx] Python initialized!
+----- FS_Startup -----
+WARNING: Skipping workshop, ISteamUGC is NULL.
+Current search path:
+/ql/home/baseq3
+/ql/baseq3/pak00.pk3 (0x15a37833 - 9285 files)
+/ql/baseq3/bin.pk3 (0x7c1d0d5e - 5 files)
+/ql/baseq3
+./qzeroded.x64/baseq3
+
+----------------------
+9290 files in pk3 files
+execing default.cfg
+Loading dll file qagame
+Sys_LoadDll(qagame) found **dllEntry** at  0x77f35267f180  
+Sys_LoadDll(qagame) succeeded!
+[minqlx] Got qagame: 0x52600000
+Sys_SetModuleOffset: qagame 0x77F35267F180
+[minqlx] G_AddEvent: 0x77f3526982f0
+[minqlx] CheckPrivileges: 0x77f35268db50
+[minqlx] ClientConnect: 0x77f352662330
+[minqlx] ClientSpawn: 0x77f352662cf0
+[minqlx] G_Damage: 0x77f352672010
+[minqlx] Touch_Item: 0x77f3526787c0
+[minqlx] LaunchItem: 0x77f352679ae0
+[minqlx] Drop_Item: 0x77f352679d10
+[minqlx] G_StartKamikaze: 0x77f35269ba30
+[minqlx] G_FreeEntity: 0x77f352697f90
+[minqlx] Hooking VM functions...
+[minqlx] Initializing VM pointers...
+==== ShutdownGame ====
+execing server.cfg
+sv_maxClients will be changed to 16 upon restarting.
+couldn't exec autoexec.cfg
+Setting breakpad minidump AppID = 282440
+Steam Gameserver initialized.
+----- FS_Startup -----
+Current search path:
+/ql/home/baseq3
+/ql/baseq3/pak00.pk3 (0x15a37833 - 9285 files)
+/ql/baseq3/bin.pk3 (0x7c1d0d5e - 5 files)
+/ql/baseq3
+./qzeroded.x64/baseq3
+
+----------------------
+9290 files in pk3 files
+Hunk_Clear: reset the hunk ok
+Waiting for steam servers
+Connected to Steam servers
+167 arenas parsed
+loaded factories from scripts/factories.txt, total 22
+loaded factories from scripts/lg_vamp_bobby.factories, total 23
+loaded 1 maps into the map pool
+--- Common Initialization Complete ---
+Opening IP socket: 0.0.0.0:27970
+Hostname: 39b81cc3d56f
+IP: 172.17.0.3
+I: 26-12-26 13:39:34 zauth: API command=PLAIN
+[minqlx.late_init] INFO: Loading preset plugins...
+[minqlx.load_plugin] INFO: Loading plugin 'botctl'...
+[minqlx.load_plugin] INFO: Loading plugin 'botmode'...
+[minqlx.load_plugin] INFO: Loading plugin 'duelbot'...
+[minqlx.late_init] INFO: Stats listener started on tcp://127.0.0.1:27960.
+[minqlx.late_init] INFO: We're good to go!
+zmq RCON socket: tcp://127.0.0.1:28960
+stdin is not a tty, tty console mode failed
+net_port will be changed to 27960 upon restarting.
+usage: set <variable> <value>
+execing duel.cfg
+sv_maxclients will be changed to 8 upon restarting.
+sv_warmupReadyPercentage will be changed to 1 upon restarting.
+sv_maxclients will be changed to 2 upon restarting.
+------ Server Initialization ------
+Server: thunderstruck
+zmq PUB socket: tcp://0.0.0.0:27960
+Hunk_Clear: reset the hunk ok
+----- FS_Startup -----
+Current search path:
+/ql/home/baseq3
+/ql/baseq3/pak00.pk3 (0x15a37833 - 9285 files)
+/ql/baseq3/bin.pk3 (0x7c1d0d5e - 5 files)
+/ql/baseq3
+./qzeroded.x64/baseq3
+
+----------------------
+9290 files in pk3 files
+Loading dll file qagame
+Sys_LoadDll(qagame) found **dllEntry** at  0x77f34c47f180  
+Sys_LoadDll(qagame) succeeded!
+[minqlx] Got qagame: 0x4c400000
+Sys_SetModuleOffset: qagame 0x77F34C47F180
+[minqlx] G_AddEvent: 0x77f34c4982f0
+[minqlx] CheckPrivileges: 0x77f34c48db50
+[minqlx] ClientConnect: 0x77f34c462330
+[minqlx] ClientSpawn: 0x77f34c462cf0
+[minqlx] G_Damage: 0x77f34c472010
+[minqlx] Touch_Item: 0x77f34c4787c0
+[minqlx] LaunchItem: 0x77f34c479ae0
+[minqlx] Drop_Item: 0x77f34c479d10
+[minqlx] G_StartKamikaze: 0x77f34c49ba30
+[minqlx] G_FreeEntity: 0x77f34c497f90
+[minqlx] Hooking VM functions...
+[minqlx] Initializing VM pointers...
+------- Game Initialization -------
+gamename: baseqz
+gamedate: May 25 2016
+initializing access list...
+loaded 0 steam ids into the access list
+Not logging to disk.
+Gametype changed, clearing session data.
+0 teams with 0 entities
+0 items registered
+-----------------------------------
+------- BotLib Initialization -------
+loaded weapons.c
+loaded items.c
+loaded syn.c
+loaded rnd.c
+loaded match.c
+loaded rchat.c
+------------ Map Loading ------------
+trying to load maps/thunderstruck.aas
+loaded maps/thunderstruck.aas
+found 13 level items
+-------------------------------------
+34 bots parsed
+AAS initialized.
+-----------------------------------
+[duelbot] plugin loaded: qlbot2 server/, save /kinesis/config.json, run kinesis_lg_v9_duel
+
+==== ShutdownGame ====
+AAS shutdown.
+------ Server Initialization ------
+Server: thunderstruck
+Hunk_Clear: reset the hunk ok
+----- FS_Startup -----
+I: 26-12-26 13:39:34 zauth: ZAP request mechanism=PLAIN ipaddress=127.0.0.1
+I: 26-12-26 13:39:34 zauth: - allowed (PLAIN) username=stats_stats password=lab
+I: 26-12-26 13:39:34 zauth: - ZAP reply status_code=200 status_text=OK
+Current search path:
+/ql/home/baseq3
+/ql/baseq3/pak00.pk3 (0x15a37833 - 9285 files)
+/ql/baseq3/bin.pk3 (0x7c1d0d5e - 5 files)
+/ql/baseq3
+./qzeroded.x64/baseq3
+
+----------------------
+9290 files in pk3 files
+Loading dll file qagame
+Sys_LoadDll(qagame) found **dllEntry** at  0x77f34c47f180  
+Sys_LoadDll(qagame) succeeded!
+[minqlx] Got qagame: 0x4c400000
+Sys_SetModuleOffset: qagame 0x77F34C47F180
+[minqlx] G_AddEvent: 0x77f34c4982f0
+[minqlx] CheckPrivileges: 0x77f34c48db50
+[minqlx] ClientConnect: 0x77f34c462330
+[minqlx] ClientSpawn: 0x77f34c462cf0
+[minqlx] G_Damage: 0x77f34c472010
+[minqlx] Touch_Item: 0x77f34c4787c0
+[minqlx] LaunchItem: 0x77f34c479ae0
+[minqlx] Drop_Item: 0x77f34c479d10
+[minqlx] G_StartKamikaze: 0x77f34c49ba30
+[minqlx] G_FreeEntity: 0x77f34c497f90
+[minqlx] Hooking VM functions...
+[minqlx] Initializing VM pointers...
+------- Game Initialization -------
+gamename: baseqz
+gamedate: May 25 2016
+initializing access list...
+loaded 0 steam ids into the access list
+Not logging to disk.
+0 teams with 0 entities
+0 items registered
+-----------------------------------
+------- BotLib Initialization -------
+loaded weapons.c
+loaded items.c
+loaded syn.c
+loaded rnd.c
+loaded match.c
+loaded rchat.c
+------------ Map Loading ------------
+trying to load maps/thunderstruck.aas
+loaded maps/thunderstruck.aas
+found 13 level items
+-------------------------------------
+34 bots parsed
+AAS initialized.
+-----------------------------------
+Hitch warning: 1828 msec frame time
+[duelbot] brain starting: map thunderstruck
+
+[duelbot] brain ready in 1.1 s: {"run": "kinesis_lg_v9_duel", "map": "thunderstruck", "inputs": "human-grounded-coupled-2d-v9-duel-coach", "list": "coupled-2d-v9-duel", "react_ms": 150, "acquire_ms": 75, "auto_hop": false, "weapons": ["lg"], "loadout": {"owned": ["lg"], "ammo": {"lg": -1}, "hold": "lg"}, "bsp_sha256": "dde920a4c1940cf98a59fa52e3ea281997765d2222574431cdf255026b81664b", "device": "CPU rule-based", "ways": [], "level": 4, "mode": "duel", "style": "wide", "style_choice": "mix", "seed": 92376}
+
+[duelbot] map file check thunderstruck: the game's dde920a4c1940cf9 his game's dde920a4c1940cf9: same
+
+[duelbot] gc: 34287 objects frozen after the load (9 ms)
+
+loaded skill 5 from bots/default_c.c
+loaded skill 5 from bots/bones_c.c
+loaded bots/bones_i.c
+loaded bots/bones_w.c
+loaded bones from bots/bones_t.c
+[duelbot] KinesisLG added
+
+[duelbot] cg_autoHop 0 given to client 0
+
+loaded skill 4 from bots/default_c.c
+loaded skill 4 from bots/sarge_c.c
+loaded bots/sarge_i.c
+loaded bots/sarge_w.c
+loaded sarge from bots/sarge_t.c
+broadcast: print "Sarge^7 connected\n"
+[duelbot] session 20261226-133942_thunderstruck_spar
+
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range
+^1Error: weapon number (0) out of range

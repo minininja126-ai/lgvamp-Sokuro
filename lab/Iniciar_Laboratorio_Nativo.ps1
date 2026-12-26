@@ -5,7 +5,7 @@ $docker=Join-Path $env:ProgramFiles 'Docker\Docker\resources\bin\docker.exe'
 if(!(Test-Path -LiteralPath $docker)){throw 'Docker Desktop nao instalado.'}
 & $docker info | Out-Null
 if($LASTEXITCODE -ne 0){throw 'Inicie Docker Desktop antes do teste.'}
-$name='kinesis-lg-lab-native-v8'
+$name='kinesis-lg-lab-native-v9'
 if((& $docker ps -a --filter "name=^/$name$" --format '{{.Names}}') -contains $name){throw 'Container de laboratorio existente; preservar dados e resolver antes de continuar.'}
 $img='qlbot:b736ae0'
 & $docker image inspect $img | Out-Null

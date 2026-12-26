@@ -1,0 +1,8 @@
+13:39:34 plugin loaded: qlbot2 server/, save /kinesis/config.json, run kinesis_lg_v9_duel
+13:39:35 brain starting: map thunderstruck
+13:39:36 brain ready in 1.1 s: {"run": "kinesis_lg_v9_duel", "map": "thunderstruck", "inputs": "human-grounded-coupled-2d-v9-duel-coach", "list": "coupled-2d-v9-duel", "react_ms": 150, "acquire_ms": 75, "auto_hop": false, "weapons": ["lg"], "loadout": {"owned": ["lg"], "ammo": {"lg": -1}, "hold": "lg"}, "bsp_sha256": "dde920a4c1940cf98a59fa52e3ea281997765d2222574431cdf255026b81664b", "device": "CPU rule-based", "ways": [], "level": 4, "mode": "duel", "style": "wide", "style_choice": "mix", "seed": 92376}
+13:39:36 map file check thunderstruck: the game's dde920a4c1940cf9 his game's dde920a4c1940cf9: same
+13:39:36 gc: 34287 objects frozen after the load (9 ms)
+13:39:37 KinesisLG added
+13:39:37 cg_autoHop 0 given to client 0
+13:39:42 session 20261226-133942_thunderstruck_spar

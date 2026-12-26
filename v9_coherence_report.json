@@ -1,0 +1,60 @@
+﻿{
+  "candidate": {
+    "stale_cue_flips": 0,
+    "stale_cue_cases": 80,
+    "far_lateral_missing": 0,
+    "far_lateral_cases": 1296,
+    "cache_first": [
+      0,
+      127,
+      0
+    ],
+    "cache_after_90deg": [
+      127,
+      0,
+      0
+    ],
+    "ramp_jump": false,
+    "step_jump": false,
+    "gap_jump": true,
+    "high_jump": false,
+    "cue_before": -0.7017901327577544,
+    "cue_after_reversal": null
+  },
+  "verification": {
+    "invariants": "PASS",
+    "synthetic_frames": 27300,
+    "quadrant_cases": 8,
+    "known_geometry_cases": 4
+  },
+  "baseline": {
+    "stale_cue_flips": 0,
+    "stale_cue_cases": 80,
+    "far_lateral_missing": 0,
+    "far_lateral_cases": 1296,
+    "cache_first": [
+      0,
+      127,
+      0
+    ],
+    "cache_after_90deg": [
+      127,
+      0,
+      0
+    ],
+    "ramp_jump": false,
+    "step_jump": false,
+    "gap_jump": true,
+    "high_jump": false,
+    "cue_before": -0.7017901327577544,
+    "cue_after_reversal": null
+  },
+  "unchanged_modes": {
+    "coach": "3/3 identical synthetic sequences",
+    "fixed": "3/3 identical synthetic sequences"
+  },
+  "median_step_ms": {
+    "baseline": 0.0764,
+    "candidate": 0.116
+  }
+}

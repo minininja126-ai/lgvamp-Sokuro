@@ -1,0 +1,151 @@
+(2026-12-26 13:39:34) [INFO @ minqlx._configure_logger] ============================= minqlx run @ 2026-12-26 13:39:34.918190 =============================
+(2026-12-26 13:39:34) [INFO @ minqlx.late_init] Loading preset plugins...
+(2026-12-26 13:39:34) [INFO @ minqlx.load_plugin] Loading plugin 'botctl'...
+(2026-12-26 13:39:34) [INFO @ minqlx.load_plugin] Loading plugin 'botmode'...
+(2026-12-26 13:39:34) [INFO @ minqlx.load_plugin] Loading plugin 'duelbot'...
+(2026-12-26 13:39:34) [DEBUG @ minqlx.handle_console_print] [duelbot] plugin loaded: qlbot2 server/, save /kinesis/config.json, run kinesis_lg_v9_duel
+(2026-12-26 13:39:34) [INFO @ minqlx.late_init] Stats listener started on tcp://127.0.0.1:27960.
+(2026-12-26 13:39:34) [INFO @ minqlx.late_init] We're good to go!
+(2026-12-26 13:39:34) [DEBUG @ minqlx.dispatch] map('thunderstruck', 'lg_vamp_bobby')
+(2026-12-26 13:39:34) [DEBUG @ minqlx.dispatch] new_game()
+(2026-12-26 13:39:34) [DEBUG @ minqlx.handle_console_print] ==== ShutdownGame ====
+(2026-12-26 13:39:34) [DEBUG @ minqlx.handle_console_print] AAS shutdown.
+(2026-12-26 13:39:34) [DEBUG @ minqlx.handle_console_print] ------ Server Initialization ------
+(2026-12-26 13:39:34) [DEBUG @ minqlx.handle_console_print] Server: thunderstruck
+(2026-12-26 13:39:34) [DEBUG @ minqlx.handle_console_print] Hunk_Clear: reset the hunk ok
+(2026-12-26 13:39:34) [DEBUG @ minqlx.handle_console_print] ----- FS_Startup -----
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] Current search path:
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] /ql/home/baseq3
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] /ql/baseq3/pak00.pk3 (0x15a37833 - 9285 files)
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] /ql/baseq3/bin.pk3 (0x7c1d0d5e - 5 files)
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] /ql/baseq3
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] ./qzeroded.x64/baseq3
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] 
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] ----------------------
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] 9290 files in pk3 files
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] Loading dll file qagame
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] Sys_LoadDll(qagame) found **dllEntry** at  0x77f34c47f180  
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] Sys_LoadDll(qagame) succeeded!
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] Sys_SetModuleOffset: qagame 0x77F34C47F180
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] ------- Game Initialization -------
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] gamename: baseqz
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] gamedate: May 25 2016
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] initializing access list...
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] loaded 0 steam ids into the access list
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] Not logging to disk.
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] 0 teams with 0 entities
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] 0 items registered
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] -----------------------------------
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] ------- BotLib Initialization -------
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] loaded weapons.c
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] loaded items.c
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] loaded syn.c
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] loaded rnd.c
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] loaded match.c
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] loaded rchat.c
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] ------------ Map Loading ------------
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] trying to load maps/thunderstruck.aas
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] loaded maps/thunderstruck.aas
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] found 13 level items
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] -------------------------------------
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] 34 bots parsed
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] AAS initialized.
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] -----------------------------------
+(2026-12-26 13:39:35) [DEBUG @ minqlx.dispatch] map('thunderstruck', 'lg_vamp_bobby')
+(2026-12-26 13:39:35) [DEBUG @ minqlx.dispatch] new_game()
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] Hitch warning: 1828 msec frame time
+(2026-12-26 13:39:35) [DEBUG @ minqlx.handle_console_print] [duelbot] brain starting: map thunderstruck
+(2026-12-26 13:39:36) [DEBUG @ minqlx.handle_console_print] [duelbot] brain ready in 1.1 s: {"run": "kinesis_lg_v9_duel", "map": "thunderstruck", "inputs": "human-grounded-coupled-2d-v9-duel-coach", "list": "coupled-2d-v9-duel", "react_ms": 150, "acquire_ms": 75, "auto_hop": false, "weapons": ["lg"], "loadout": {"owned": ["lg"], "ammo": {"lg": -1}, "hold": "lg"}, "bsp_sha256": "dde920a4c1940cf98a59fa52e3ea281997765d2222574431cdf255026b81664b", "device": "CPU rule-based", "ways": [], "level": 4, "mode": "duel", "style": "wide", "style_choice": "mix", "seed": 92376}
+(2026-12-26 13:39:36) [DEBUG @ minqlx.handle_console_print] [duelbot] map file check thunderstruck: the game's dde920a4c1940cf9 his game's dde920a4c1940cf9: same
+(2026-12-26 13:39:36) [DEBUG @ minqlx.handle_console_print] [duelbot] gc: 34287 objects frozen after the load (9 ms)
+(2026-12-26 13:39:37) [DEBUG @ minqlx.dispatch] player_connect(Player(0:'BOT KinesisLG':90071996842377216),)
+(2026-12-26 13:39:37) [DEBUG @ minqlx.handle_console_print] loaded skill 5 from bots/default_c.c
+(2026-12-26 13:39:37) [DEBUG @ minqlx.handle_console_print] loaded skill 5 from bots/bones_c.c
+(2026-12-26 13:39:37) [DEBUG @ minqlx.handle_console_print] loaded bots/bones_i.c
+(2026-12-26 13:39:37) [DEBUG @ minqlx.handle_console_print] loaded bots/bones_w.c
+(2026-12-26 13:39:37) [DEBUG @ minqlx.handle_console_print] loaded bones from bots/bones_t.c
+(2026-12-26 13:39:37) [DEBUG @ minqlx.dispatch] player_spawn(Player(0:'BOT KinesisLG':90071996842377216),)
+(2026-12-26 13:39:37) [DEBUG @ minqlx.dispatch] player_spawn(Player(0:'BOT KinesisLG':90071996842377216),)
+(2026-12-26 13:39:37) [DEBUG @ minqlx.handle_console_print] [duelbot] KinesisLG added
+(2026-12-26 13:39:37) [DEBUG @ minqlx.dispatch] client_command(Player(0:'BOT KinesisLG':90071996842377216), 'userinfo "\\team\\free\\skill\\ 5.00\\)
+(2026-12-26 13:39:37) [DEBUG @ minqlx.dispatch] userinfo(Player(0:'BOT KinesisLG':90071996842377216), {'cg_autoHop': '0'})
+(2026-12-26 13:39:37) [DEBUG @ minqlx.handle_console_print] [duelbot] cg_autoHop 0 given to client 0
+(2026-12-26 13:39:37) [DEBUG @ minqlx.dispatch] team_switch(Player(0:'BOT KinesisLG':90071996842377216), 'spectator', 'free')
+(2026-12-26 13:39:42) [DEBUG @ minqlx.dispatch] player_connect(Player(1:'Sarge':90071996842377217),)
+(2026-12-26 13:39:42) [DEBUG @ minqlx.handle_console_print] loaded skill 4 from bots/default_c.c
+(2026-12-26 13:39:42) [DEBUG @ minqlx.handle_console_print] loaded skill 4 from bots/sarge_c.c
+(2026-12-26 13:39:42) [DEBUG @ minqlx.handle_console_print] loaded bots/sarge_i.c
+(2026-12-26 13:39:42) [DEBUG @ minqlx.handle_console_print] loaded bots/sarge_w.c
+(2026-12-26 13:39:42) [DEBUG @ minqlx.handle_console_print] loaded sarge from bots/sarge_t.c
+(2026-12-26 13:39:42) [DEBUG @ minqlx.handle_console_print] broadcast: print "Sarge^7 connected\n"
+(2026-12-26 13:39:42) [DEBUG @ minqlx.dispatch] player_spawn(Player(1:'Sarge':90071996842377217),)
+(2026-12-26 13:39:42) [DEBUG @ minqlx.dispatch] player_spawn(Player(1:'Sarge':90071996842377217),)
+(2026-12-26 13:39:42) [DEBUG @ minqlx.dispatch] game_countdown()
+(2026-12-26 13:39:42) [DEBUG @ minqlx.handle_console_print] [duelbot] session 20261226-133942_thunderstruck_spar
+(2026-12-26 13:39:42) [DEBUG @ minqlx.dispatch] team_switch(Player(1:'Sarge':90071996842377217), 'spectator', 'free')
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:45) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:46) [DEBUG @ minqlx.handle_console_print] ^1Error: weapon number (0) out of range
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] ==== ShutdownGame ====
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] Loading dll file qagame
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] Sys_LoadDll(qagame) found **dllEntry** at  0x77f34c47f180  
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] Sys_LoadDll(qagame) succeeded!
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] Sys_SetModuleOffset: qagame 0x77F34C47F180
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] ------- Game Initialization -------
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] gamename: baseqz
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] gamedate: May 25 2016
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] initializing access list...
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] loaded 0 steam ids into the access list
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] Not logging to disk.
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] 0 teams with 0 entities
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] 0 items registered
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] -----------------------------------
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] 34 bots parsed
+(2026-12-26 13:39:52) [DEBUG @ minqlx.dispatch] new_game()
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] loaded cached skill 5.000000 from bots/default_c.c
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] loaded cached skill 5.000000 from bots/bones_c.c
+(2026-12-26 13:39:52) [DEBUG @ minqlx.dispatch] player_spawn(Player(0:'BOT KinesisLG':90071996842377216),)
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] loaded cached skill 4.000000 from bots/default_c.c
+(2026-12-26 13:39:52) [DEBUG @ minqlx.handle_console_print] loaded cached skill 4.000000 from bots/sarge_c.c
+(2026-12-26 13:39:52) [DEBUG @ minqlx.dispatch] player_spawn(Player(1:'Sarge':90071996842377217),)
+(2026-12-26 13:39:52) [DEBUG @ minqlx.dispatch] game_start({'CAPTURE_LIMIT': 8, 'FACTORY': 'lg_vamp_bobby', 'FACTORY_TITLE': 'Kinesis LG Vamp 1v1',)
+(2026-12-26 13:40:13) [DEBUG @ minqlx.dispatch] player_spawn(Player(1:'Sarge':90071996842377217),)

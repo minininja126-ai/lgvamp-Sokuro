@@ -1,22 +1,20 @@
-KINESIS LG VAMP V8 — DUEL CONTEXTUAL HUMANO-CENTRADO
-1. Esta pasta (D:\Gaymes\Kinesis-LG-V8-Lab) e uma copia independente; preserva integralmente V5, V6 e V7.
-2. Abra "Iniciar Kinesis LG.bat". Usa a imagem Docker qlbot:b736ae0 ja instalada, container kinesis-lg-v8-duel e porta UDP 27980 (V7 continua intacta na 27979).
-3. Se nao conectar automaticamente: \connect 127.0.0.1:27980
+KINESIS LG VAMP V9 — MOVIMENTACAO E DECISAO 2D ACOPLADA (HUMANO-CENTRADA)
+1. Esta pasta (D:\Gaymes\Kinesis-LG-V9-Lab) e uma copia independente; preserva integralmente V5, V6, V7 e V8.
+2. Abra "Iniciar Kinesis LG.bat". Usa a imagem Docker qlbot:b736ae0 ja instalada, container kinesis-lg-v9-duel e porta UDP 27981 (V8 continua intacta na 27980 e V7 na 27979).
+3. Se nao conectar automaticamente: \connect 127.0.0.1:27981
 4. Para parar: Parar Kinesis LG.bat.
 5. Comandos no chat:
    - !klevel 1 a 5 (dificuldade sem buff de mira ou reflexos)
    - !kstyle mix | wide | tight | close | reactive | variable | patient
      (aliases opcionais: !kstyle bulletin -> wide | !kstyle raiz -> tight)
-   - !ktrain duel | coach | fixed (Coach e Fixed identicos a V5/V7)
+   - !ktrain duel | coach | fixed (Coach e Fixed bit-a-bit identicos a V5/V7/V8)
    - !kstats
 
-Principais evolucoes no modo Duel (duel_v8.py):
-- Fusao somatica de dano recebido atrasado + visao (elimina cegueira de g_unlagged em close).
-- Desacoplamento puro A<->D no cruzamento de zero + piso anticolisao rigido (<120u).
-- Compromisso anti-wiggle (permite cortes curtos unicos sem correntes consec2/consec3) e cauda longa de duracoes.
-- Polaridade contextual por faixa (mirror em close com anti_pulse limitado; anti-mirror/hibrido em mid) e economia de cap 200 HP.
-- Primitivas motoras nativas de 25ms (stutter em mid, overshoot double-cut, anti_pulse em close) e Wall-Lookahead (corte proativo + curva diagonal em passarelas/corredores).
-- Modelo online leve do adversario (sem ler opp["health"] nem dados futuros).
+Principais evolucoes no modo Duel (duel_v9.py):
+- Controle lateral em dois niveis (plano motor aberto para cortes curtos nitidos de 105-175ms + interrupcoes sensoriais atrasadas para dano somatico, corte para dentro do feixe e Ride-the-Miss), calibrado pela fisica real do Quake Live (substeps=3, 40 Hz e 125 Hz).
+- Controlador radial Semi-Markov acoplado com GLM hierarquico de 8 features causais (calibrado em 70% de treino das demos humanas), substituindo o congelamento em 1D e o jitter de W/S da V8 por fases radiais comprometidas (aproximacao, neutro e recuo) sincronizadas ao corte lateral conforme o arquetipo.
+- Leis acopladas 2D (distancia -> duracao, diagonal -> perna mais longa vs lateral puro -> corte nitido, cadencia S/M/L por estilo) com separacao real entre os 6 arquetipos e zero micro-wiggle lento em close.
+- Deteccao automatica do teto de vida do servidor (funciona tanto em teto 200 HP quanto em overheal 400 HP da factory lg_vamp_bobby) e fusao somatica calibrada para LG humano real (35-50%).
 
-Relatorio completo e evidencias: lab/RELATORIO_V8.md.
-IMPORTANTE: A validacao automatizada cobre invariantes, simulador qsim com colisao corporal e testes nativos em qzeroded, mas a naturalidade subjetiva e o valor de treino dependem de teste humano A/B real.
+Relatorio completo e evidencias: lab/RELATORIO_V9.md.
+IMPORTANTE: A validacao automatizada cobre 23 invariantes, 288 duelos pareados no simulador qsim (seeds ineditas vs holdout humano de 30%), sonda estacionaria no BSP real e duelos nativos em qzeroded, mas a naturalidade percebida e o valor real de treino ainda dependem de teste humano A/B contra a V8.

@@ -1,41 +1,45 @@
-# Kinesis LG Vamp V8 — Decisão e Movimentação Contextual (Duel)
+# Kinesis LG Vamp V9 — Arquitetura Acoplada 2D (Semi-Markov + GLM Hierárquico)
 
-Bot local de treino 1v1 de Lightning Gun no Quake Live (`thunderstruck`, factory `lg_vamp_bobby`: 200 HP, vampirismo 100%, knockback LG zero, sem medkits). Projeto independente baseado em regras e física nativa do jogo (não é rede neural); utiliza apenas a infraestrutura de servidor/física da imagem `qlbot:b736ae0` (BobbyBones Quake), sem sua policy neural.
+Bot local de treino 1v1 de Lightning Gun no Quake Live (`thunderstruck`, factory `lg_vamp_bobby`: vampirismo 100%, knockback LG zero, sem medkits). Projeto independente baseado em política interpretável de baixa latência (`~0,25 ms/tick`, sem rede neural em runtime); utiliza apenas a infraestrutura de servidor/física da imagem `qlbot:b736ae0` (BobbyBones Quake), sem sua policy neural.
 
-Esta versão V8 vive em pasta isolada (`D:\Gaymes\Kinesis-LG-V8-Lab`), container separado (`kinesis-lg-v8-duel`) e porta UDP `27980`, preservando integralmente a V7 (`27979`) e a V5 (`27972`).
+Esta versão **V9** vive em pasta isolada (`D:\Gaymes\Kinesis-LG-V9-Lab`), container separado (`kinesis-lg-v9-duel`) e porta UDP **`27981`**, preservando integralmente a V8 (`27980`), a V7 (`27979`) e a V5 (`27972`).
 
 ## Início rápido (Windows)
-1. Pré-requisitos: Quake Live (Steam), Docker Desktop e a imagem local `qlbot:b736ae0` já compilada.
+1. Pré-requisitos: Quake Live (Steam), Docker Desktop e a imagem local `qlbot:b736ae0`.
 2. Abra `Iniciar Kinesis LG.bat` dentro desta pasta.
-3. No console do Quake Live: `connect 127.0.0.1:27980`.
-4. Para encerrar a sala: `Parar Kinesis LG.bat` (não interfere nos containers da V5/V7).
+3. No console do Quake Live: `connect 127.0.0.1:27981`.
+4. Para encerrar a sala: `Parar Kinesis LG.bat` (não interfere nos containers das versões anteriores).
 
 ## Comandos no chat
-- `!ktrain duel | coach | fixed`: modo de treino (`duel` usa a arquitetura V8; `coach` e `fixed` permanecem bit-a-bit idênticos à V5/V7).
-- `!klevel 1..5`: perfil de reação/mira (`PROFILES` idênticos à V7; zero redução de `delay` e zero alteração em `_aim`).
-- `!kstyle mix | wide | tight | close | reactive | variable | patient`: arquétipos coerentes multi-eixo ancorados em jogadores humanos reais (`wide` = `bulletin`, `tight` = `raiz`, `close` = `Go figure`, `reactive` = `ya/xxet`, `variable` = `qqqq`, `patient` = contraste lento). Aliases opcionais no chat: `!kstyle bulletin` e `!kstyle raiz`.
-- `!kstats`: métricas de sessão, arquétipo ativo e telemetria do modelo online do adversário.
+- `!ktrain duel | coach | fixed`: modo de treino (`duel` usa a arquitetura V9; `coach` e `fixed` permanecem bit-a-bit idênticos à V5/V7/V8).
+- `!klevel 1..5`: perfil de reação/mira (`PROFILES` idênticos à V7/V8; zero redução de `delay` e zero alteração em `_aim`).
+- `!kstyle mix | wide | tight | close | reactive | variable | patient`: 6 arquétipos genuinamente distintos ancorados nos dados humanos (`wide` = `bulletin`, `tight` = `raiz`, `close` = `Go figure`, `reactive` = `xxet/я`, `variable` = `qqqq`, `patient` = contraste lento). Aliases opcionais no chat: `!kstyle bulletin` e `!kstyle raiz`.
+- `!kstats`: métricas da sessão, versão do cérebro (`V9`), arquétipo ativo, teto de HP detectado e telemetria do modelo online.
 
-## Arquitetura V8 (isolada em `mode == "duel"`)
-A lógica do modo `duel` fica modularizada em `duel_v8.py` e integrada por hooks mínimos em `kinesis_brain.py`:
-- **Percepção atrasada + fusão somática (`DuelBeliefState`)**: combina contato visual atrasado com taxa de dano recebido atrasado (`post_dmg_rate_in`, `recent_dmg_in`, `recent_dmg_net`) filtrada estritamente para eventos posteriores à reversão física real (`t_vel_reversed`), sem ler `opp["health"]` nem informação futura.
-- **Cinemática limpa e desacoplamento `A↔D`**: suprime teclas `W`/`S` durante o cruzamento de zero até `0.78 * v_max_est`, aplica piso anticolisão rígido (`~118–130u`, exceto regime `finish`) e elimina correntes artificiais de micro-wiggle (`consec2/consec3`), preservando cortes curtos isolados e cauda longa de durações (`p90/p10 >= 3x`).
-- **Primitivas motoras de 25ms**: `stutter` (freio ativo de 50–75ms + reaceleração em `mid`), `feint` (overshoot double-cut com registro em `action_memory`), `anti_pulse` (quebra anti-mirror limitada a 125–175ms em `close`) e `burst` restrito a `far`/alta pressão (proibido em `close`).
-- **Polaridade e Economia 200 HP**: condiciona mirror/anti-mirror por distância (`close` mirror com `sync` desbloqueado sob pressão; `mid` adaptativo por arquétipo e economia) e modela a assimetria do cap de 200 HP (`capped_protect`, `advantage_compress`, `disadvantage_disrupt`, `finish`, com abertura neutra em `200 vs 200`).
-- **Wall-Lookahead e corredores angulados (`LocalGeometrySensor`)**: lê folgas reais no BSP (200u) com cache sincronizado por lado, corta proativamente antes do `safety_redirect`, segue passarelas/corredores diagonais em modo `combat` e prioriza reversão lateral antes de deslizamento puro em `W`/`S`.
-- **Modelo online leve do adversário (`OpponentOnlineModel`)**: detecta micro-wiggle adversário, taxa de mirror-follow, tendência radial (`push_ema`) e ameaça líquida por faixa (`range_shift_u`) usando apenas amostras atrasadas.
+## Arquitetura V9 (isolada em `mode == "duel"` em `duel_v9.py`)
+Construída diretamente a partir da auditoria forense da V8, da separação rigorosa 70% treino / 30% holdout das demos humanas (`demo0004.csv` e `demo0005.csv`) e da física medida em `qsim`/`qzeroded` (`substeps=3`, `40 Hz` e `125 Hz`):
+- **Controle lateral em dois níveis (`intent_duel_v9`)**:
+  - *Plano motor aberto (open-loop)*: executa cortes curtos nítidos (`115–175 ms` físicos a `190–260 u/s`) e fakes direcionais isolados usando inversão exata da inércia do Pmove (`phys_to_key_hold`) em função da própria velocidade lateral (`v_lat`), sem ser travado pela barreira reativa de `275 ms` da V8 e sem gerar stubs lentos de `50 ms`.
+  - *Interrupções sensoriais atrasadas*: respeitam estritamente `PROFILES[level]["delay"]` e `post_settled` — incluem fuga de entrada no feixe (`into_beam`), quebra somática calibrada para LG humano real (`35–50%`, funcionando mesmo em troca 1:1), paciência sensível ao gesto/distância (protegendo varreduras diagonais e holds calmos em close) e extensão `Ride-the-Miss` sob mira atrasada.
+- **Controlador radial Semi-Markov + GLM hierárquico (`RadialPhaseController`)**:
+  - Substitui a banda morta radial stateless da V8 (que congelava em 1D e oscilava `W/S` em 25 ms) por fases comprometidas (`-1` recuo, `0` neutro, `+1` aproximação) amostradas via softmax de um GLM causal de 8 features (treinado em 70% das demos, sem `vrad_now` nem `opp["health"]`), sincronizadas no corte lateral segundo a taxa real de cada arquétipo (`~12–50%`) e respirando naturalmente durante pernas longas.
+  - Desacoplamento parcial inteligente `A↔D` (`0,60 * v_max`, máx. `140 ms`) preserva alta velocidade lateral no cruzamento de zero sem matar as varreduras diagonais.
+- **Leis acopladas 2D e 6 estilos distintos**:
+  - Encurtamento monotônico da duração do strafe com a distância (`dist -> dur`), alongamento de pernas diagonais em relação a cortes puramente laterais (`diag > neu`), matriz de transição `S/M/L` por arquétipo e trava anti-wiggle específica para micro-oscilação lenta em close (`<165 ms` e `<200 u/s` em `<180u`).
+- **Agnóstica ao teto de HP e ao tickrate (`40 Hz` / `125 Hz`)**:
+  - Detecta empiricamente pela própria vida atrasada se o servidor tem teto rígido em `200 HP` ou permite overheal até `400 HP` (eliminando o falso `capped_protect` da V8 em `lg_vamp_bobby`), e quantiza temporizadores no `dt` ativo.
 
 ## Garantias preservadas
-- `coach` e `fixed`: equivalência exata verificada por testes automatizados contra a V7 congelada (`lab/baseline/kinesis_brain_v7.py`).
-- `_aim`, `PROFILES`, `LG_STYLES`, `Metrics`, `_diagnostic` e `frames.csv` (`SCHEMA = 3`, 52 colunas): preservados intactos.
+- `coach` e `fixed`: equivalência bit-a-bit verificada contra V7 e V8 congeladas.
+- `_aim`, `_sample`, `_diagnostic`, `_coach_*`, `PROFILES`, `LG_STYLES`, `Metrics` e `frames.csv` (`SCHEMA = 3`, 52 colunas): preservados intactos.
 - Anti-trapaça: saída bit-idêntica com `opp["health"] = 1` vs `200` e `0/25` vazamentos antes de `PROFILES[level]["delay"]`.
 
 ## Validação e limites
-Ver relatório detalhado em `lab/RELATORIO_V8.md`.
-- **Suíte determinística (Camada 1):** `python test_duel_v8_invariants.py --baseline D:\Gaymes\Kinesis-LG-V7-Lab --verify` (16/16 probes), `python test_duel_coherence.py --baseline D:\Gaymes\Kinesis-LG-V7-Lab --verify` (27.300 frames + 3/3 modos), `python test_kinesis_v5.py`, `python -m unittest lab.tests.test_v8_regression lab.tests.test_lab -v`, e `test_kinesis.py` com `thunderstruck.bsp`.
-- **Laboratório `qsim` com colisão corporal (Camada 2):** `lab/v8_eval.py` em lotes independentes com seeds inéditas (`v8_heldout_styles` e `v8_heldout_mix`, 540 bouts pareados contra V7).
-- **Motor nativo `qzeroded + minqlx` (Camada 3):** duelos nativos contrabalanceados V7 vs V8 e V8 vs V7 em Thunderstruck + boot real da pilha `duelbot.py`.
-- **Limite explícito:** nenhuma validação automatizada substitui partidas humanas A/B (V7 vs V8) para certificar naturalidade percebida, leitura humana de ritmo e qualidade subjetiva de treino.
+Ver relatório detalhado em `lab/RELATORIO_V9.md`.
+- **Camada 1 (determinística + BSP):** `test_duel_v9_invariants.py` (`23/23` probes), `test_duel_coherence.py` (`27.300` frames + `3/3` Coach/Fixed), `test_kinesis_v5.py`, `lab.tests.test_v9_regression` + `lab.tests.test_lab`, e `test_kinesis.py` em `thunderstruck.bsp`.
+- **Camada 2 (`qsim` held-out com colisão corporal):** `lab/human_fidelity_eval.py` em seeds inéditas (`9600+`, `288` duelos pareados V8 vs V9 contra o holdout humano intocado de 30%) + sonda contra observador estacionário no BSP real + checagem `mix` L1–L5.
+- **Camada 3 (nativo `qzeroded + minqlx`):** duelos nativos contrabalanceados V8 vs V9 (`wide` e `tight`) + boot real descartável da pilha `duelbot.py`.
+- **Limite explícito:** a convergência comportamental medida em simulador, demos e duelos bot-vs-bot não substitui o teste humano A/B real em servidor jogável para certificar sensação subjetiva, leitura de ritmo e qualidade de treino.
 
 ## Créditos e licença
 Controlador Kinesis LG de autoria própria. Adaptadores de servidor derivados de BobbyBones Quake (`dclark202/bobbybones-quake`, commit `b736ae0`), sob GPL-3.0 conforme `LICENSE`.
