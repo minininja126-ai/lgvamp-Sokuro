@@ -1,0 +1,15 @@
+{
+  "backend": "qsim_body_collision_counterbalanced_unvalidated",
+  "files": {
+    "bsp": "dde920a4c1940cf98a59fa52e3ea281997765d2222574431cdf255026b81664b",
+    "duel_v8": "5bd977c24addc622b783177f1077836fddd1293f926c5342d2ff18a59c40918e",
+    "lib": "c26ef791de19eb178ef92f2d7a54c865c316f79470b109287573b5c17cb14d03",
+    "v7": "280feb0289c54df10daa4239e0dfac66333817e760a984102f03f16fb9c82026",
+    "v8": "273b244b560ce313529f14187d90b6f85185a61ba2380f4ab513420f0df915c1"
+  },
+  "mode": "styles",
+  "n_tasks": 240,
+  "seconds": 20.0,
+  "seed_start": 81000,
+  "seeds": 2
+}

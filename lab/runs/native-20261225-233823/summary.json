@@ -1,0 +1,22 @@
+{
+  "backend": "native_qzeroded",
+  "exposure_proxy_s": [
+    50.07499999999823,
+    50.14999999999822
+  ],
+  "frames": 2397,
+  "limitations": [
+    "verify native gross damage counter and vamp cap",
+    "exposure proxy not authoritative",
+    "native initialization/restarts need separate validation"
+  ],
+  "missing_ms": 100,
+  "raw_damage_counter_delta": [
+    1674,
+    1680
+  ],
+  "seconds": 60.0,
+  "status": "native_smoke_pending_review",
+  "termination": "timeout",
+  "wall_seconds": 58.996007457000815
+}

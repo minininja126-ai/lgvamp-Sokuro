@@ -1,11 +1,21 @@
-"""Kinesis LG V5: specialized, rule-based sparring brain for the Quake Live game.
-Behavioral references: Kinesis Workshop 8.2V3 trajectory/coach, Unity V4
-BotTacticalBrain, PracticeOpponent, KinematicAnalyzer; native Quake physics and
-BobbyBones' botctl/frame protocol. No neural weights, no external service.
+"""Kinesis LG V8 Duel: contextual human-grounded sparring brain for Quake Live.
+Duel mode uses V8 architecture (duel_v8.py); Coach, Fixed, _aim, PROFILES,
+LG_STYLES, Metrics and _diagnostic remain strictly preserved from V5/V7.
 The engine owns movement, damage and collision; this process issues key commands.
 """
-import argparse, collections, hashlib, heapq, json, math, os, pickle, random, struct, sys, time, traceback
+import argparse, collections, hashlib, heapq, importlib.util, json, math, os, pickle, random, struct, sys, time, traceback
 from pathlib import Path
+
+
+def _load_duel_v8():
+    p = Path(__file__).resolve().parent / "duel_v8.py"
+    spec = importlib.util.spec_from_file_location("_kinesis_duel_v8_" + str(abs(hash(str(p)))), p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+duel_v8 = _load_duel_v8()
 
 TAU = 2 * math.pi
 # Calibration from demo0000.dm_91 (Thunderstruck, 2026-12-24), conditional on observed LG duels.
@@ -71,6 +81,31 @@ def keys_for_world(dx,dy,yaw):
     f=dx*math.cos(a)+dy*math.sin(a); right=dx*math.sin(a)-dy*math.cos(a)
     # keyboard-like commands; no arbitrary movement speed scaling
     return (127*sign(f) if abs(f)>=.38 else 0,127*sign(right) if abs(right)>=.38 else 0)
+
+def duel_native_directions(yaw):
+    """World vectors corresponding to the eight legal keyboard combinations."""
+    a=math.radians(yaw); fx,fy=math.cos(a),math.sin(a);rx,ry=fy,-fx
+    for f,r in ((1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1),(0,-1),(1,-1)):
+        x,y=unitxy(f*fx+r*rx,f*fy+r*ry)
+        yield (x,y,127*f,127*r)
+
+def duel_direction_choices(dx,dy,yaw,lateral=None,side=0):
+    """Rank feasible native directions in world space.
+    In combat (lateral & side):
+    1) Preserve +side aligned to desired vector;
+    2) If +side is blocked by wall/ledge, prioritize -side (clean lateral reversal)
+       BEFORE falling back to pure forward/back (+-127, 0) down the opponent's beam;
+    3) Use pure radial only if both lateral directions are blocked."""
+    choices=list(duel_native_directions(yaw))
+    def alignment(q):return dx*q[0]+dy*q[1]
+    def lat_proj(q):return q[0]*lateral[0]+q[1]*lateral[1]
+    ordered=sorted(choices,key=alignment,reverse=True)
+    if not lateral or not side:return ordered
+    primary=[q for q in ordered if side*lat_proj(q)>=.10 and alignment(q)>=.4]
+    opp_lat=[q for q in ordered if (-side)*lat_proj(q)>=.10 and q not in primary]
+    opp_lat.sort(key=lambda q:(abs(lat_proj(q))>=.65,alignment(q)),reverse=True)
+    rest=[q for q in ordered if q not in primary and q not in opp_lat]
+    return primary+opp_lat+rest
 
 class Arena:
     def __init__(self,bsp):
@@ -195,6 +230,67 @@ class Arena:
         a=self.world.trace((p[0],p[1],p[2]+3),(p[0],p[1],z),mins=(-15,-15,-23),maxs=(15,15,30))
         b=self.world.trace((p[0],p[1],z),(target[0],target[1],z),mins=(-15,-15,-23),maxs=(15,15,30))
         return not a["startsolid"] and a["fraction"]>.85 and b["fraction"]>.85
+    def _duel_floor(self,x,y,reference,above=44,below=90):
+        """Probe support, not just horizontal collision. Distances are
+        conservative geometric hypotheses pending native Thunderstruck tests."""
+        tr=self.world.trace((x,y,reference+above),(x,y,reference-below))
+        if tr["startsolid"] or tr["allsolid"] or tr["fraction"]>=.99 or tr["normal"][2]<.60:return None
+        z=float(tr["endpos"][2])
+        if self.hazard and int(self.world.contents_n([(x,y,z+5)])[0])&self.hazard:return None
+        return z
+
+    def _duel_walk_profile(self,p,target):
+        start=self._duel_floor(p[0],p[1],p[2],16,90)
+        if start is None or not 0<=p[2]-start<=42:return None
+        span=normxy(target[0]-p[0],target[1]-p[1])
+        n=max(2,math.ceil(span/20))
+        offset=p[2]-start
+        points=[(p[0],p[1],start)]
+        missing=False; walk=True
+        for i in range(1,n+1):
+            x=p[0]+(target[0]-p[0])*i/n;y=p[1]+(target[1]-p[1])*i/n
+            z=self._duel_floor(x,y,p[2],48,90)
+            prev=points[-1]
+            if z is None:
+                missing=True;walk=False
+            elif prev[2] is None or abs(z-prev[2])>18:
+                walk=False
+            elif walk:
+                h=max(z,prev[2])+offset+3
+                lift=self.world.trace((prev[0],prev[1],prev[2]+offset+3),(prev[0],prev[1],h),mins=(-15,-15,-23),maxs=(15,15,30))
+                across=self.world.trace((prev[0],prev[1],h),(x,y,h),mins=(-15,-15,-23),maxs=(15,15,30))
+                if lift["startsolid"] or across["startsolid"] or min(lift["fraction"],across["fraction"])<.98:walk=False
+            points.append((x,y,z))
+        return start,points[-1][2],offset,walk,missing
+
+    def duel_safe(self,p,direction,distance=100):
+        # Retain the inexpensive V5 path; when a low obstacle is rejected,
+        # test continuous step/ramp support rather than assuming a gap.
+        if self.safe(p,direction,distance):return True
+        target=(p[0]+direction[0]*distance,p[1]+direction[1]*distance,p[2])
+        profile=self._duel_walk_profile(p,target)
+        return bool(profile and profile[3])
+
+    def duel_safe_jump(self,p,target):
+        span=normxy(target[0]-p[0],target[1]-p[1])
+        if not 35<=span<=155:return False
+        profile=self._duel_walk_profile(p,target)
+        if not profile:return False
+        start,landing,offset,walk,missing=profile
+        if landing is None or walk:return False
+        rise=landing-start
+        # 42 is a conservative candidate rise, not a verified server limit.
+        # Flat/ramped surfaces and generic horizontal trace failure are NOT gaps.
+        stepped=18<rise<=42 and not missing
+        gap=abs(rise)<=18 and missing and 60<=span<=145
+        if not (stepped or gap):return False
+        land_z=landing+offset+3
+        z=max(p[2]+24,land_z)
+        a=self.world.trace((p[0],p[1],p[2]+3),(p[0],p[1],z),mins=(-15,-15,-23),maxs=(15,15,30))
+        b=self.world.trace((p[0],p[1],z),(target[0],target[1],z),mins=(-15,-15,-23),maxs=(15,15,30))
+        c=self.world.trace((target[0],target[1],z),(target[0],target[1],land_z),mins=(-15,-15,-23),maxs=(15,15,30))
+        return not any(q["startsolid"] for q in (a,b,c)) and min(q["fraction"] for q in (a,b,c))>=.98
+
     def safe(self, p, direction, distance=105):
         dx,dy=direction
         ahead=(p[0]+dx*distance,p[1]+dy*distance,p[2]+3)
@@ -247,13 +343,17 @@ class Kinesis:
     def __init__(self, arena, level=3, mode="duel", seed=1901, style="mix"):
         self.arena=arena; self.rng=random.Random(seed)
         self.level=int(clamp(level,1,5));self.mode=mode
+        style=duel_v8.STYLE_ALIASES.get(style,style)
         self.move_rng=random.Random(seed ^ 0x51ACEE);self.style_choice=style if style in STYLE_NAMES else "mix";self.style=self._pick_style();self.spacing=self._pick_spacing()
         self.metrics=Metrics();self.level_bias=0.;self.last_metrics=0.;self.was_alive=False
+        self.belief=duel_v8.DuelBeliefState();self.geom=duel_v8.LocalGeometrySensor(arena);self.opp_model=duel_v8.OpponentOnlineModel()
         self.reset_life()
     def _pick_style(self):
         if self.style_choice!="mix":return self.style_choice
         # Mixed style selection is independent of opponent observation and persists for an encounter.
         choices=[q for q in STYLE_NAMES if q!=getattr(self,"style",None)]
+        if self.mode=="duel":
+            return weighted(self.move_rng,[(q,duel_v8.DUEL_ARCHETYPES[q]["mix_w"]) for q in choices])
         return self.move_rng.choice(choices)
     def _pick_spacing(self):
         return weighted(self.move_rng,list(zip(("press","balanced","guard"),SPACING_WEIGHTS[self.style])))
@@ -280,6 +380,20 @@ class Kinesis:
         self.burst_flip_count=0;self.health=200.;self.last_jump=-100.;self.last_hit_cue=-100.
         self.direction_since=None;self.intent_started=0.;self.recent=collections.deque(maxlen=6)
         self.response=None;self.pursuing=False;self.fixed_index=0;self.search_epoch=0;self.search_next=0.;self.search_patrol=None
+        # Duel-only state; other modes retain V5 decision/command paths.
+        self.duel_lead_side=0;self.duel_lead_valid=False;self.duel_trailing_s=0.
+        self.duel_feedback_epoch=-100.;self.duel_applied_side=0
+        self.duel_move_state="initial";self.duel_last_request=(0.,0.)
+        self.duel_last_command=(0,0);self.duel_burst_scale=1.
+        self.duel_jump_origin=None;self.duel_jump_target=None;self.duel_jump_block_until=-100.
+        self.duel_jump_block_target=None
+        self.duel_jump_probe=None;self.duel_jump_probe_until=0.
+        self.urgent_cooldown=0.;self.feint_cooldown=0.;self.stutter_phase=None;self.stutter_brake_until=0.
+        self.crouch_delay_until=0.;self.last_wall_flip=-100.;self.duel_rad_cmd=0
+        self.duel_band="mid";self.duel_economy="neutral";self.duel_lag_active=False
+        if hasattr(self,"belief"):self.belief.reset_life()
+        if hasattr(self,"geom"):self.geom.reset();self.duel_clear=self.geom.neutral()
+        else:self.duel_clear=dict(curr=200.,opp=200.,fwd=200.,back=200.,diag_fwd=200.,diag_back=200.)
         if not hasattr(self,"coach_prev"):self._reset_coach()
         if not hasattr(self,"action_memory"):self.action_memory=collections.defaultdict(lambda:[0.,0.])
         if not hasattr(self,"pattern_evidence"):self.pattern_evidence=collections.defaultdict(lambda:[0.,0.])
@@ -294,10 +408,19 @@ class Kinesis:
     def configure(self, level=None,mode=None,style=None):
         if level is not None:self.level=int(clamp(int(level),1,5))
         if mode in ("duel","coach","fixed"):self.mode=mode
+        if style is not None:style=duel_v8.STYLE_ALIASES.get(style,style)
         if style=="mix" or style in STYLE_NAMES:
             self.style_choice=style;self.style=self._pick_style();self.spacing=self._pick_spacing()
-        self.level_bias=0.; self.metrics=Metrics(); self.last_metrics=0.; self.action_memory.clear();self.pattern_evidence.clear();self._reset_coach();self.reset_life()
+        self.level_bias=0.; self.metrics=Metrics(); self.last_metrics=0.; self.action_memory.clear();self.pattern_evidence.clear();self._reset_coach()
+        if hasattr(self,"opp_model"):self.opp_model.reset()
+        self.reset_life()
         return {"level":self.level,"mode":self.mode,"style":self.style_choice,"active_style":self.style}
+    def _commit_reversal(self,now,prev_dur,new_side,delay):
+        if new_side==self.strafe:return
+        self.strafe=new_side;self.direction_since=now;self.last_reversal=now
+        self.lock_s=0.;self.duel_trailing_s=0.
+        self.belief.on_reversal(now,prev_dur)
+        self.opp_model.on_bot_reversal(now,new_side,delay)
     def profile(self):
         # Fixed and duel remain unaffected. Coach uses a bounded continuous interpolation
         # of existing human-limited difficulty profiles; never alters health or damage.
@@ -434,12 +557,26 @@ class Kinesis:
         pattern="none"; contact=False
         if not (mem and seen):
             self.cue_contact*=math.exp(-dt/.15);self.threat=max(0.,self.threat-dt*1.15)
-            self.lock_s=0.;self.miss_s+=dt;self.cue_damage=None;self.cue_own_damage=None;self.trade_balance*=math.exp(-dt/1.5)
-            self.last_opp_side=0;self.relative_side=None;self.relative_changes.clear()
-            self.opp_reversals.clear();self.last_opp_turn=None
+            self.miss_s+=dt;self.trade_balance*=math.exp(-dt/1.5)
+            if self.mode=="duel":
+                self.duel_lead_valid=False;self.duel_trailing_s=0.
+                self.belief.decay_occluded(now,dt,self.cue_contact)
+                self.belief.update_lead_rate(dt,0.,False)
+                if now-self.last_visible>duel_v8.V8_DUEL_PRIORS["occlusion_reset_s"]:
+                    self.lock_s=0.;self.cue_damage=None;self.cue_own_damage=None
+                    self.last_opp_side=0;self.relative_side=None;self.relative_changes.clear()
+                    self.opp_reversals.clear();self.last_opp_turn=None
+                else:
+                    self.lock_s=max(0.,self.lock_s-dt*2.6)
+            else:
+                self.lock_s=0.;self.cue_damage=None;self.cue_own_damage=None
+                self.last_opp_side=0;self.relative_side=None;self.relative_changes.clear()
+                self.opp_reversals.clear();self.last_opp_turn=None
         if mem and seen:
             ts,b,o=mem
-            if ts<=self.last_cue:return self.pattern,self.cue_contact>=.55
+            if ts<=self.last_cue:
+                eff=self.belief.effective_contact if self.mode=="duel" else self.cue_contact
+                return self.pattern,eff>=.55
             dt=clamp(ts-self.last_cue,.005,.08);self.last_cue=ts;self.last_visible=now
             ux,uy=unitxy(o["pos"][0]-b["pos"][0],o["pos"][1]-b["pos"][1])
             rx,ry=uy,-ux
@@ -474,8 +611,6 @@ class Kinesis:
             self.aim_lead=clamp(((o["pos"][0]+math.cos(a)*dist-b["pos"][0])*rx+
                 (o["pos"][1]+math.sin(a)*dist-b["pos"][1])*ry)/48.,-2,2)
             self.cue_contact+=(float(contact)-self.cue_contact)*(1-math.exp(-dt/.12))
-            self.lock_s=self.lock_s+dt if contact else max(0.,self.lock_s-dt*2.6)
-            self.miss_s=0. if contact else self.miss_s+dt
             dmg=float(o.get("dmg_dealt",0))
             dd=clamp(dmg-self.cue_damage,0,60) if self.cue_damage is not None else 0.
             self.cue_damage=dmg;self.beam=max(0.,self.beam-dt*45)+dd
@@ -484,20 +619,63 @@ class Kinesis:
             self.cue_own_damage=own
             # Rolling net exchange, not the other player's private health; delayed same as visual cues.
             self.trade_balance=clamp(self.trade_balance*math.exp(-dt/1.5)+own_delta-dd,-120,120)
-            self.threat=max(0.,self.threat-dt*1.15)
-            if self.lock_s>=.22 or self.beam>=24:self.threat=max(self.threat,.80)
-            if pattern in ("mirror","opposite","adad","alternate"):
-                e=self.pattern_evidence[pattern];decay=math.exp(-dt/25.)
-                e[0]=e[0]*decay+dt;e[1]=e[1]*decay+(dt if contact else 0.)
+            if self.mode=="duel":
+                P=duel_v8.V8_DUEL_PRIORS
+                post_settled=(ts>=max(self.duel_feedback_epoch,self.last_reversal,self.belief.t_vel_reversed)-1e-6 and bside==self.strafe)
+                if post_settled and not self.belief.post_rev_visual_seen:
+                    # Drop stale pre-reversal lock EMA on the very first post-reversal visual sample
+                    self.cue_contact=0.25*self.cue_contact+0.75*float(contact)
+                    self.belief.post_rev_visual_seen=True
+                self.belief.update_delayed_damage(now,dt,ts,b,dd,own_delta,self.cue_contact)
+                self.opp_model.update(now,dt,dist,b,o,ov,oside,changed,dd,own_delta)
+                cone=clamp(math.degrees(math.atan2(19,max(60,dist)))+1,2.2,9)
+                self.duel_lead_side=bside
+                self.duel_lead_valid=bool(bside and o["buttons"]&1 and dist<765
+                    and abs(angle_diff(o["view"][1],vy))<=55
+                    and abs(angle_diff(o["view"][0],vp))<=max(8.,2*cone))
+                self.belief.update_lead_rate(dt,self.aim_lead*bside,self.duel_lead_valid and bside==self.strafe)
+                no_recent_hit=(self.belief.post_dmg_rate_in<P["trailing_max_dps"] and now-self.belief.post_last_hit_t>P["trailing_hit_quiet_s"])
+                trailing=self.duel_lead_valid and self.aim_lead*bside<-.42 and not contact and no_recent_hit
+                self.duel_trailing_s=self.duel_trailing_s+dt if trailing and post_settled else 0.
+                post_dd=dd if ts>=self.belief.t_vel_reversed-1e-6 else 0.
+                eff_hit=contact or self.belief.post_dmg_rate_in>=35.0 or post_dd>0
+                self.lock_s=min(1.2,self.lock_s+dt) if eff_hit else max(0.,self.lock_s-dt*2.6)
+                self.miss_s=0. if eff_hit else self.miss_s+dt
+                self.threat=max(0.,self.threat-dt*1.15)
+                if self.lock_s>=.22 or self.belief.recent_dmg_in>=P["somatic_urgent_in"] or (post_settled and self.belief.effective_contact>=.52):
+                    self.threat=max(self.threat,.80)
+                if pattern in ("mirror","opposite","adad","alternate"):
+                    e=self.pattern_evidence[pattern];decay=math.exp(-dt/25.)
+                    e[0]=e[0]*decay+dt;e[1]=e[1]*decay+(dt if eff_hit else 0.)
+            else:
+                self.lock_s=self.lock_s+dt if contact else max(0.,self.lock_s-dt*2.6)
+                self.miss_s=0. if contact else self.miss_s+dt
+                self.threat=max(0.,self.threat-dt*1.15)
+                if self.lock_s>=.22 or self.beam>=24:self.threat=max(self.threat,.80)
+                if pattern in ("mirror","opposite","adad","alternate"):
+                    e=self.pattern_evidence[pattern];decay=math.exp(-dt/25.)
+                    e[0]=e[0]*decay+dt;e[1]=e[1]*decay+(dt if contact else 0.)
         if pattern!=self.pattern:
             self.pattern=pattern;self.pattern_s=self.contact_s=0.
         self.pattern_s+=dt
         # Damage is an additional delayed cue, not instant precise knowledge of the player's reticle.
-        self.contact_s+=dt if contact else 0
+        if self.mode=="duel":
+            self.contact_s+=dt*self.belief.effective_contact if seen else 0.
+        else:
+            self.contact_s+=dt if contact else 0
         return pattern,contact
-    def _intent(self,now,dist,contact,aimerr=0.,seen=True):
+    def _duel_lead(self):
+        if (not self.duel_lead_valid or self.duel_lead_side!=self.strafe
+            or self.last_cue<max(self.duel_feedback_epoch,self.last_reversal,self.belief.t_vel_reversed)-1e-6
+            or self.duel_move_state!="combat" or self.duel_applied_side!=self.strafe):
+            return None
+        return self.aim_lead*self.duel_lead_side
+
+    def _intent(self,now,dist,contact,aimerr=0.,seen=True,dt=DT):
         """Unity utility/intention hysteresis; Workshop contextual action and bounded memory.
         Fixed mode uses an open-loop schedule, never enemy contact or pattern."""
+        if self.mode=="duel":
+            return duel_v8.intent_duel_v8(self,now,dist,contact,aimerr,seen,dt,self.duel_clear)
         r=self.move_rng;p=self.profile();style=LG_STYLES[self.style]
         if self.direction_since is None:self.direction_since=now
         age=now-self.direction_since
@@ -511,7 +689,8 @@ class Kinesis:
         if self.response is not None:
             ctx,act,start,pre,n,post=self.response
             if .192<=now-start<=.56 and seen:
-                self.response=(ctx,act,start,pre,n+DT,post+DT*self.cue_contact)
+                interval=dt if self.mode=="duel" else DT
+                self.response=(ctx,act,start,pre,n+interval,post+interval*self.cue_contact)
             elif now-start>.56:
                 if n>=.17:
                     e=self.action_memory[(ctx,act)];e[0]=min(12.,e[0]*.88+1)
@@ -521,18 +700,35 @@ class Kinesis:
         # every key change is a conscious response to a new stimulus. Only delayed evidence aborts it.
         if self.style_until<=0.:self.style_until=now+r.uniform(30,50)
         # Never change personality in a running exchange. Rotate when a new encounter starts.
-        if self.mode=="duel" and self.style_choice=="mix" and now>=self.style_until and not self.burst_left and not seen:
+        if self.mode=="duel" and self.style_choice=="mix" and now>=self.style_until and not self.burst_left and not seen and self.pursuing and now-self.last_visible>.38:
             self.style=self._pick_style();self.spacing=self._pick_spacing();self.style_until=now+r.uniform(30,50);style=LG_STYLES[self.style]
+        if self.mode=="duel" and self.pursuing:
+            if self.burst_left:self.burst_cooldown=now+.5
+            self.burst_left=0;self.response=None;self.intent="hold"
+            self.intent_until=now+.10;self.commit=now+.10
+            return
         if self.burst_left:
-            if not seen or dist>style["engage"]+140:
+            if not seen or dist>style["engage"]+140 or (self.mode=="duel" and not style["near"]<=dist<=style["engage"]):
                 self.burst_left=0;self.burst_cooldown=now+.5
-            elif self.burst_flip_count>=2 and self.miss_s>.22 and self.aim_lead*self.strafe<-.45:
+            elif self.burst_flip_count>=2 and ((self.mode=="duel" and self.duel_trailing_s>.22 and (self._duel_lead() or 0)<-.45) or (self.mode!="duel" and self.miss_s>.22 and self.aim_lead*self.strafe<-.45)):
                 self.burst_left=0;self.intent="hold";self.intent_until=now+r.uniform(.24,.38);self.commit=now+.15;self.burst_cooldown=now+.5
+            elif (self.mode=="duel" and self.burst_flip_count>=2 and
+                  now>=self.burst_started+p["delay"]+.10 and
+                  self.last_cue>=self.burst_started and self.duel_lead_valid and
+                  self.miss_s>=.22 and self.cue_contact<.30 and self.beam<12 and
+                  self.threat<.55):
+                # A measured loss of contact while the rival is firing can end
+                # a planned series. The earlier same-direction trailing gate
+                # is rarely reachable during rapid open-loop flips.
+                self.burst_left=0;self.intent="hold";self.intent_started=now
+                self.intent_until=now+r.uniform(.24,.38);self.commit=now+.15
+                self.burst_cooldown=now+.5
+                return
             elif now>=self.burst_due:
                 self.strafe*=-1;self.direction_since=now;self.last_reversal=now;self.burst_left-=1;self.burst_flip_count+=1
                 lo,hi=style["micro"];scale=1.0+.07*(5-self.level)
                 # Timings quantized to the native 25ms tick; no teleport or custom velocity.
-                hold=max(.075,round(r.uniform(lo,hi)*scale/DT)*DT)
+                hold=max(.075,round(r.uniform(lo,hi)*scale*(self.duel_burst_scale if self.mode=="duel" else 1.)/DT)*DT)
                 self.burst_due=now+hold;self.intent_until=self.burst_due;self.commit=self.burst_due
                 if not self.burst_left:self.burst_cooldown=now+r.uniform(.40,.80)
                 return
@@ -545,6 +741,14 @@ class Kinesis:
         lead=self.aim_lead*self.strafe
         lag=self.miss_s>=.12 and lead<-.28
         ahead=lead>.42 and self.cue_contact<.55
+        if self.mode=="duel":
+            cue=self._duel_lead()
+            lag=cue is not None and self.duel_trailing_s>=.12 and cue<-.42
+            ahead=cue is not None and cue>.42 and self.cue_contact<.55
+            # Do not initiate a new reactive choice before a post-action sample
+            # exists. Scheduled ADAD flips above are intentionally open-loop.
+            if self.last_cue<max(self.last_reversal,self.duel_feedback_epoch) and age<p["delay"]+.075:
+                return
         own_lock=aimerr<clamp(math.degrees(math.atan2(18,max(60,dist)))+1.5,2,9)
         ctx=self.pattern;ev=self.pattern_evidence.get(ctx,[0.,0.])
         confirmed=(ctx in ("mirror","opposite","adad","alternate") and self.pattern_s>=.4
@@ -557,8 +761,19 @@ class Kinesis:
         # Repeated across almost all selected players: when the rival's reticle trails,
         # maintain the strafe instead of gifting an immediate reversal. A bounded exception
         # protects a bot under real recent beam contact; the patient archetype remains distinct.
+        if self.mode=="duel":
+            fresh=self.last_cue>=max(self.last_reversal,self.duel_feedback_epoch)
+            confirmed=confirmed and fresh;urgent=urgent and fresh
+            if not fresh:pressure=min(pressure,.54)
+            # A feint is a cut followed by a deliberate return, not an
+            # accidental straight-line interval or an indefinitely extended cut.
+            if self.intent=="feint" and now>=self.intent_until and not urgent:
+                self.strafe*=-1;self.direction_since=now;self.last_reversal=now
+                self.intent="hold";self.intent_started=now;self.intent_until=now+r.uniform(.18,.30)
+                self.commit=now+min(.18,minhold);self.response=None
+                return
         hold_limit=style["trailing"]+(.08 if self.style=="patient" else .14)
-        if lag and self.cue_contact<.38 and age<hold_limit and not urgent and dist>style["near"]:
+        if lag and self.cue_contact<.38 and age<hold_limit and not urgent and dist>style["near"] and not (self.mode=="duel" and self.intent=="feint"):
             self.intent_until=max(self.intent_until,now+.10);return
         if now<self.intent_until and not (confirmed or urgent or (ahead and age>=.38)):return
         c=clamp(p["entropy"]+self.level_bias,.15,.85)
@@ -609,6 +824,17 @@ class Kinesis:
         if self.spacing=="guard" and dist<style["range"]+25 and pressure>.45:scores["diagonal"]+=.14
         if lag and self.style!="patient":scores["hold"]+=.15;scores["short"]-=.08;scores["burst"]-=.18
         if self.intent=="pause":scores["pause"]=-2.
+        if self.mode=="duel":
+            if not style["near"]<=dist<=style["range"]+45:scores["pause"]=-2.
+            if not style["near"]<=dist<=style["engage"]:scores["burst"]=-2.
+            # Prefer purposeful bursts: under weak measured pressure, reduce
+            # the utility of a rapid sequence, not the ability to choose it.
+            # Leave strong pressure, confirmed/urgent responses and all styles intact.
+            if not (urgent or confirmed):
+                scores["burst"]-=.30*clamp((.55-pressure)/.55,0.,1.)
+            # Do not overturn the ADAD anti-rhythm hold preference on pattern
+            # alone. Truly urgent beam pressure can still justify a break.
+            if ctx=="adad" and not urgent:scores["break"]=-2.
         if age>=1.55:scores["hold"]=-2.
         for act in scores:
             m=self.action_memory.get((ctx,act),[0.,0.])
@@ -620,6 +846,8 @@ class Kinesis:
         # Feint is a short cut with a purposeful return if no urgent break supersedes it.
         if self.intent=="feint" and now>=self.intent_until and act in ("hold","diagonal","sync"):
             self.strafe*=-1
+        if self.mode=="duel" and self.response and act!=self.intent:
+            self.response=None # do not credit an earlier action for a new one
         self.intent=act;self.intent_started=now;self.recent.append(act)
         duration_scale=1.0
         if self.style=="reactive":duration_scale=.87 if dist>=280 else 1.18 if dist<180 else 1.0
@@ -633,6 +861,7 @@ class Kinesis:
             self.strafe*=-1;self.burst_left=r.randint(*style["burst"])-1;self.burst_flip_count=1;self.burst_started=now
             dur=max(.075,round(r.uniform(*style["micro"])*(1.0+.07*(5-self.level))*duration_scale/DT)*DT)
             self.burst_due=now+dur
+            if self.mode=="duel":self.duel_burst_scale=duration_scale
         elif act=="break":
             self.strafe*=-1
             dur=r.uniform(*{"mirror":(.27,.54),"opposite":(.20,.36),"adad":(.45,.72),"alternate":(.22,.47)}.get(ctx,(.29,.58)))
@@ -651,10 +880,68 @@ class Kinesis:
         if act=="break" and self.level>=3 and now-self.last_crouch>3.5 and r.random()<.12:
             self.crouch_until=now+r.uniform(.13,.20);self.last_crouch=now
 
-    def _move(self,now,me,mem,dist,seen):
-        jump=False;drop=False
-        if seen and dist<535:self.pursuing=False
+    def _update_pursuit(self,now,mem,dist,seen):
+        if seen and (dist<535 or (self.mode=="duel" and dist<620 and self.belief.dmg_rate_in>10.0)):self.pursuing=False
         elif dist>650 or not mem or now-self.last_visible>.38:self.pursuing=True
+
+    def _duel_record_move(self,now,state,cmd,axis=None):
+        applied=0
+        if axis is not None:
+            f,r=cmd[:2];a=math.radians(self.yaw)
+            x=f*math.cos(a)+r*math.sin(a);y=f*math.sin(a)-r*math.cos(a)
+            proj=x*axis[0]+y*axis[1]
+            applied=sign(proj) if abs(proj)>=.10*normxy(x,y) and normxy(x,y)>0 else 0
+        if state!=self.duel_move_state or applied!=self.duel_applied_side:
+            self.duel_feedback_epoch=now;self.duel_trailing_s=0.
+            if state not in ("combat","stutter_brake"):self.response=None
+            if state=="safety_redirect" and applied==-self.strafe and (now-self.last_wall_flip>=duel_v8.V8_DUEL_PRIORS["wall_flip_cooldown_s"]):
+                # Synchronize decision strafe immediately with lateral-first wall escape!
+                age=max(0.,now-(self.direction_since if self.direction_since is not None else now))
+                self._commit_reversal(now,age,-self.strafe,self.profile()["delay"])
+                self.last_wall_flip=now
+                if self.burst_left:self.burst_cooldown=now+.5
+                self.burst_left=0;self.stutter_phase=None
+                self.intent="hold";self.intent_started=now
+                esc=self.move_rng.uniform(.22,.32)
+                self.intent_until=now+esc;self.commit=now+min(.16,esc)
+                self.next_safety=now
+            elif state not in ("combat","stutter_brake") and (state!="safety_redirect" or applied!=self.strafe):
+                if self.burst_left:self.burst_cooldown=now+.5
+                self.burst_left=0;self.stutter_phase=None
+                if self.intent in ("burst","feint","stutter","anti_pulse"):
+                    self.intent="hold";self.intent_until=now+.15;self.commit=now+.15
+        self.duel_move_state=state;self.duel_applied_side=applied
+        return cmd
+
+    def _duel_command(self,now,me,dx,dy,axis=None,side=0):
+        q=duel_direction_choices(dx,dy,self.yaw,axis,side)
+        best=q[0];req=(best[0],best[1]);safe=getattr(self.arena,"duel_safe",self.arena.safe)
+        changed=(self.duel_last_command!=(best[2],best[3])
+                 or req[0]*self.duel_last_request[0]+req[1]*self.duel_last_request[1]<.98)
+        if now>=self.next_safety or changed:
+            self.next_safety=now+.08
+            self.duel_last_request=req;self.duel_last_command=(best[2],best[3])
+            # Check the trajectory that legal inputs actually request, rather
+            # than checking a continuous vector and then quantizing it.
+            self.last_safe=(0.,0.)
+            for x,y,f,r in q:
+                if safe(me["pos"],(x,y),100):
+                    self.last_safe=(x,y)
+                    return (f,r,0), (axis is not None and (f,r)!=(best[2],best[3]))
+            return (0,0,0),True
+        if self.last_safe==(0.,0.):return (0,0,0),True
+        # Yaw may have moved inside the short cache interval; choose the
+        # nearest current legal vector and only reuse if its direction is close.
+        old=duel_direction_choices(*self.last_safe,self.yaw)[0]
+        x,y,f,r=old
+        if x*self.last_safe[0]+y*self.last_safe[1]<.98:
+            self.next_safety=now
+            return self._duel_command(now,me,dx,dy,axis,side)
+        return (f,r,0),(axis is not None and (f,r)!=(best[2],best[3]))
+
+    def _move(self,now,me,mem,dist,seen):
+        jump=False;drop=False;axis=None;side=0;wp=None
+        self._update_pursuit(now,mem,dist,seen)
         if self.pursuing or not mem:
             last=self.memory[2]["pos"] if self.memory and now-self.memory[0]<=9.0 else None
             if hasattr(self.arena,"search_target"):
@@ -683,7 +970,31 @@ class Kinesis:
                 self.route.pop(0)
             wp=self.route[0] if self.route else goal
             dx,dy=wp[0]-me["pos"][0],wp[1]-me["pos"][1]
-            jump=hasattr(self.arena,"safe_jump") and self.arena.safe_jump(me["pos"],wp)
+            jump_fn=getattr(self.arena,"duel_safe_jump",None) if self.mode=="duel" else getattr(self.arena,"safe_jump",None)
+            if self.mode=="duel" and self.duel_jump_origin is not None and now-self.last_jump>=.65:
+                old=self.duel_jump_origin
+                # Repeated no-progress attempts invalidate the edge temporarily;
+                # jump pads remain under native physics.
+                if math.dist(old,me["pos"])<32:
+                    self.duel_jump_block_target=self.duel_jump_target;self.duel_jump_block_until=now+1.3
+                    self.route_due=0.
+                self.duel_jump_origin=None;self.duel_jump_target=None
+            blocked=(self.mode=="duel" and self.duel_jump_block_target is not None and now<self.duel_jump_block_until
+                     and math.dist(wp,self.duel_jump_block_target)<32)
+            if self.mode=="duel":
+                # Throttle repeated geometry queries during navigation; a
+                # moving origin or new waypoint invalidates the short cache.
+                cached=self.duel_jump_probe
+                if blocked or not jump_fn or abs(me["vel"][2])>20 or now-self.last_jump<.65:
+                    jump=False;self.duel_jump_probe=None
+                elif (cached is not None and now<self.duel_jump_probe_until
+                        and math.dist(cached[0],me["pos"])<12 and math.dist(cached[1],wp)<12):
+                    jump=cached[2]
+                else:
+                    jump=bool(jump_fn(me["pos"],wp))
+                    self.duel_jump_probe=(tuple(me["pos"]),tuple(wp),jump)
+                    self.duel_jump_probe_until=now+.08
+            else:jump=bool(jump_fn and jump_fn(me["pos"],wp))
             drop=hasattr(self.arena,"safe_drop") and self.arena.safe_drop(me["pos"],wp)
             if normxy(dx,dy)<35 and not (jump or drop):
                 # At the meeting point, search rather than walking off an edge.
@@ -692,43 +1003,77 @@ class Kinesis:
             target=mem[2]["pos"]
             ux,uy=unitxy(target[0]-me["pos"][0],target[1]-me["pos"][1])
             rx,ry=uy,-ux; radial=0.
-            style=LG_STYLES[self.style]
-            if self.mode=="fixed":
-                radial=.95 if dist>510 else -.58 if dist<130 else 0.
+            if self.mode=="duel":
+                axis=(rx,ry)
+                clear=self.geom.query(now,me["pos"],ux,uy,rx,ry,self.strafe)
+                self.duel_clear=clear
+                if self.intent=="stutter" and self.stutter_phase=="brake":
+                    self.duel_rad_cmd=0
+                    lat_sign=-self.strafe
+                    dx,dy=rx*lat_sign,ry*lat_sign
+                    dx,dy=unitxy(dx,dy)
+                    result,redirect=self._duel_command(now,me,dx,dy,axis,lat_sign)
+                    state="safety_redirect" if redirect else "stutter_brake"
+                    return self._duel_record_move(now,state,result,axis)
+                arch=duel_v8.DUEL_ARCHETYPES[self.style]
+                economy=self.belief.economy_regime(self.trade_balance)
+                rad_cmd=duel_v8.duel_discrete_radial(
+                    arch,dist,economy,self.intent,self.stutter_phase,self.strafe,
+                    self.belief,clear,self.duel_lag_active,self.belief.effective_contact,
+                    self.opp_model,now,self.last_reversal)
+                self.duel_rad_cmd=rad_cmd
+                side=self.strafe
+                dx,dy=rx*side+ux*rad_cmd,ry*side+uy*rad_cmd
             else:
-                if dist>style["engage"]+70:radial=1.5
-                elif dist>style["engage"]:radial=.95
-                elif dist>style["range"]+45:radial=.54
-                elif dist<style["near"]:radial=-.58
-                elif self.intent=="diagonal":
-                    # Approaching is normal in the recorded duels, even during an anti-mirror exchange.
-                    if dist>style["range"]+15:radial=.60
-                    elif dist<style["range"]-30:radial=-.42
-                    elif self.pattern=="mirror" and self.trade_balance>=0:radial=.50
-                    elif self.pattern=="opposite" and (self.trade_balance<0 or self.style=="patient"):radial=-.38
-                    elif self.spacing=="press" and dist>style["near"]+20 and self.trade_balance>-30:radial=.50
-                    elif self.spacing=="guard" and dist<style["range"]+25:radial=-.40
-                    elif self.trade_balance>20 or self.style=="close":radial=.42
-                    else:radial=0.
-                if self.intent=="burst" and style["near"]<=dist<=style["engage"]:radial=0.
-            side=0. if self.intent=="pause" else self.strafe
-            if radial>=1.4:side*=.45
-            if self.mode!="fixed" and abs(radial)<1.4:
-                forward_weight,back_weight=SPACING[self.spacing]
-                radial*=forward_weight if radial>0 else back_weight
-            if self.intent=="feint" and self.intent_until-now<.07:side=0.
-            dx,dy=rx*side+ux*radial,ry*side+uy*radial
-        if abs(dx)+abs(dy)<.01:return (0,0,0)
+                style=LG_STYLES[self.style]
+                if self.mode=="fixed":
+                    radial=.95 if dist>510 else -.58 if dist<130 else 0.
+                else:
+                    if dist>style["engage"]+70:radial=1.5
+                    elif dist>style["engage"]:radial=.95
+                    elif dist>style["range"]+45:radial=.54
+                    elif dist<style["near"]:radial=-.58
+                    elif self.intent=="diagonal":
+                        # Approaching is normal in the recorded duels, even during an anti-mirror exchange.
+                        if dist>style["range"]+15:radial=.60
+                        elif dist<style["range"]-30:radial=-.42
+                        elif self.pattern=="mirror" and self.trade_balance>=0:radial=.50
+                        elif self.pattern=="opposite" and (self.trade_balance<0 or self.style=="patient"):radial=-.38
+                        elif self.spacing=="press" and dist>style["near"]+20 and self.trade_balance>-30:radial=.50
+                        elif self.spacing=="guard" and dist<style["range"]+25:radial=-.40
+                        elif self.trade_balance>20 or self.style=="close":radial=.42
+                        else:radial=0.
+                    if self.intent=="burst" and style["near"]<=dist<=style["engage"]:radial=0.
+                side=0. if self.intent=="pause" else self.strafe
+                if radial>=1.4:side*=.45
+                if self.mode!="fixed" and abs(radial)<1.4:
+                    forward_weight,back_weight=SPACING[self.spacing]
+                    radial*=forward_weight if radial>0 else back_weight
+                if self.intent=="feint" and self.intent_until-now<.07:side=0.
+                dx,dy=rx*side+ux*radial,ry*side+uy*radial
+        if abs(dx)+abs(dy)<.01:
+            if self.mode=="duel":return self._duel_record_move(now,"pause",(0,0,0),axis)
+            return (0,0,0)
         dx,dy=unitxy(dx,dy)
         # Native jump only for navigation obstacles, never as a random LG evasion.
         # Same-floor visible opponents don't warrant a jump; don't repeat while airborne.
         if jump and (abs(me["vel"][2])>20 or now-self.last_jump<.65 or
             (seen and mem and abs(mem[2]["pos"][2]-me["pos"][2])<55 and dist<650)):
             jump=False
+        if self.mode=="duel" and jump and mem and now-mem[0]<self.profile()["delay"]+.25 and abs(mem[2]["pos"][2]-me["pos"][2])<55:
+            jump=False
         if jump or drop:
             f,r=keys_for_world(dx,dy,self.yaw)
-            if jump:self.last_jump=now
-            return f,r,127 if jump else 0
+            if jump:
+                self.last_jump=now
+                if self.mode=="duel":self.duel_jump_origin=tuple(me["pos"]);self.duel_jump_target=wp
+            result=(f,r,127 if jump else 0)
+            if self.mode=="duel":return self._duel_record_move(now,"navigation_jump" if jump else "navigation_drop",result)
+            return result
+        if self.mode=="duel":
+            result,redirect=self._duel_command(now,me,dx,dy,axis,sign(side))
+            state="navigation" if axis is None else "safety_redirect" if redirect else "combat"
+            return self._duel_record_move(now,state,result,axis)
         # Evaluate conservative hull-and-floor feasibility at 80 ms, not per client frame.
         if now>=self.next_safety or self.last_safe==(0.,0.):
             self.next_safety=now+.08
@@ -744,10 +1089,16 @@ class Kinesis:
         f,r=keys_for_world(*self.last_safe,self.yaw)
         return f,r,0
     def tactical_summary(self):
-        return dict(brain_version=5, style=self.style,style_choice=self.style_choice,spacing=self.spacing,coach_phase=self.coach_phase if self.mode=="coach" else None,coach_rating=round(self.coach_rating,2) if self.mode=="coach" else None,coach_last_win_share=self.coach_last_share,coach_result=self.coach_result,trade_balance=round(self.trade_balance,1), movement_bias=round(self.level_bias,3),
+        ev={":".join(str(x) for x in k):[round(x,3) for x in a] for k,a in self.action_memory.items()}
+        out=dict(brain_version=8 if self.mode=="duel" else 6, style=self.style,style_choice=self.style_choice,spacing=self.spacing,coach_phase=self.coach_phase if self.mode=="coach" else None,coach_rating=round(self.coach_rating,2) if self.mode=="coach" else None,coach_last_win_share=self.coach_last_share,coach_result=self.coach_result,trade_balance=round(self.trade_balance,1), movement_bias=round(self.level_bias,3),
             coaching_emphasis=self.coach_focus if self.metrics.t<self.coach_focus_until else None,
             intents_s={k:round(x,2) for k,x in self.intent_times.items()},
-            response_evidence={f"{k[0]}:{k[1]}":[round(x,3) for x in a] for k,a in self.action_memory.items()})
+            response_evidence=ev)
+        if self.mode=="duel":
+            out["archetype"]=duel_v8.DUEL_ARCHETYPES[self.style]["anchor"]
+            out["v_max_est"]=round(self.belief.v_max_est,1)
+            out["opp_model"]=self.opp_model.summary()
+        return out
     def _diagnostic(self,now,me,opp):
         # Diagnostic samples use measured motion; the opponent logic above only sees delayed cues.
         ux,uy=unitxy(opp["pos"][0]-me["pos"][0],opp["pos"][1]-me["pos"][1])
@@ -763,7 +1114,7 @@ class Kinesis:
     def step(self,snap):
         start=time.perf_counter(); now=float(snap["t"]);me,opp=snap["seats"]
         if snap.get("new_session"):
-            self.metrics=Metrics();self.last_metrics=0.;self.action_memory.clear();self.pattern_evidence.clear();self._reset_coach();self.reset_life()
+            self.metrics=Metrics();self.last_metrics=0.;self.action_memory.clear();self.pattern_evidence.clear();self._reset_coach();self.opp_model.reset();self.reset_life()
         self._coach_score(me,opp)
         if not me["alive"] or not opp["alive"]:
             if self.was_alive:
@@ -778,10 +1129,26 @@ class Kinesis:
         recv=clamp(oppd-self.last_opp_damage,0,60) if self.last_opp_damage is not None else 0.
         dealt=clamp(med-self.last_me_damage,0,60) if self.last_me_damage is not None else 0.
         self.last_opp_damage=oppd;self.last_me_damage=med
-        mem,seen=self._sample(now,me,opp); pattern,contact=self._pattern(now,dt,mem,seen,recv)
+        mem,seen=self._sample(now,me,opp)
+        if self.mode=="duel":
+            self.belief.update_proprioception(now,dt,me,mem,self.strafe,self.duel_last_command)
+        pattern,contact=self._pattern(now,dt,mem,seen,recv)
         aimerr,dist=self._aim(now,dt,me,mem,seen); prev=self.strafe
-        self._intent(now,dist,contact,aimerr,seen);f,r,u=self._move(now,me,mem,dist,seen)
-        if u==0 and now<self.crouch_until:u=-127
+        if self.mode=="duel":
+            self._update_pursuit(now,mem,dist,seen)
+            if not self.pursuing and mem:
+                target=mem[2]["pos"]
+                ux,uy=unitxy(target[0]-me["pos"][0],target[1]-me["pos"][1])
+                rx,ry=uy,-ux
+                self.duel_clear=self.geom.query(now,me["pos"],ux,uy,rx,ry,self.strafe)
+            else:
+                self.duel_clear=self.geom.neutral()
+        self._intent(now,dist,contact,aimerr,seen,dt);planned_intent=self.intent
+        f,r,u=self._move(now,me,mem,dist,seen)
+        if self.mode=="duel":
+            if u==0 and self.crouch_delay_until<=now<self.crouch_until:u=-127
+        else:
+            if u==0 and now<self.crouch_until:u=-127
         diag,actual_rev=self._diagnostic(now,me,opp)
         self.metrics.update(dt,diag,bool(opp["buttons"]&1),recv,dealt,actual_rev,now)
         if seen:self.intent_times[self.intent]+=dt
@@ -789,7 +1156,16 @@ class Kinesis:
         self._coach_tick()
         ms=(time.perf_counter()-start)*1000
         return dict(cmd=(f,r,u,int(self.fire),LG,self.pitch,self.yaw),visible=int(seen),pickups=[],
-                    ms_inputs=0.,ms_network=ms,ms=ms,pattern=pattern,intent=self.intent,aimerr=round(aimerr,2),pressure=round(self.threat,3),contact=round(self.cue_contact,3),lead=round(self.aim_lead,3))
+                    ms_inputs=0.,ms_network=ms,ms=ms,pattern=pattern,intent=self.intent,aimerr=round(aimerr,2),pressure=round(self.threat,3),contact=round(self.cue_contact,3),lead=round(self.aim_lead,3),
+                    duel_execution=self.duel_move_state if self.mode=="duel" else None,
+                    duel_applied_side=self.duel_applied_side if self.mode=="duel" else None,
+                    duel_planned_intent=planned_intent if self.mode=="duel" else None,
+                    duel_rad_cmd=self.duel_rad_cmd if self.mode=="duel" else None,
+                    duel_band=self.duel_band if self.mode=="duel" else None,
+                    duel_economy=self.duel_economy if self.mode=="duel" else None,
+                    duel_eff_contact=round(self.belief.effective_contact,3) if self.mode=="duel" else None,
+                    duel_clear_curr=round(self.duel_clear["curr"],1) if self.mode=="duel" else None,
+                    duel_disp=round(self.belief.displacement,1) if self.mode=="duel" else None)
 
 def read_msg(f):
     raw=f.read(4)
@@ -813,7 +1189,7 @@ def main():
     initial_cfg=runtime_cfg if runtime_cfg.is_file() else Path(args.save) if args.save else None
     config=json.loads(initial_cfg.read_text()) if initial_cfg and initial_cfg.is_file() else {}
     game=Kinesis(arena,config.get("level",3),config.get("mode","duel"),seed,config.get("style","mix"))
-    desc=dict(run="kinesis_lg_v5",map=args.map,inputs="four-demo-contextual-utility-coach",list="utility-v5",react_ms=round(game.profile()["delay"]*1000),acquire_ms=75,auto_hop=False,weapons=["lg"],loadout=dict(owned=["lg"],ammo={"lg":-1},hold="lg"),bsp_sha256=hashlib.sha256(bsp.read_bytes()).hexdigest(),device="CPU rule-based",ways=[],level=game.level,mode=game.mode,style=game.style,style_choice=game.style_choice,seed=seed)
+    desc=dict(run="kinesis_lg_v8_duel",map=args.map,inputs="human-grounded-contextual-v8-duel-coach",list="contextual-v8-duel",react_ms=round(game.profile()["delay"]*1000),acquire_ms=75,auto_hop=False,weapons=["lg"],loadout=dict(owned=["lg"],ammo={"lg":-1},hold="lg"),bsp_sha256=hashlib.sha256(bsp.read_bytes()).hexdigest(),device="CPU rule-based",ways=[],level=game.level,mode=game.mode,style=game.style,style_choice=game.style_choice,seed=seed)
     write_msg(f_out,("ready",desc))
     last_save=0;errs=0
     while True:

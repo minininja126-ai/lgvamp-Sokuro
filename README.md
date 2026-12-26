@@ -1,29 +1,41 @@
-# Kinesis LG Vamp V5
+# Kinesis LG Vamp V8 — Decisão e Movimentação Contextual (Duel)
 
-Bot local de treino 1v1 de Lightning Gun no Quake Live (Thunderstruck). Projeto independente de logica de treino, baseado em regras calibradas com demos de jogadores reais; nao e uma rede neural. Utiliza a infraestrutura de jogo e fisica do BobbyBones, sem usar sua policy neural.
+Bot local de treino 1v1 de Lightning Gun no Quake Live (`thunderstruck`, factory `lg_vamp_bobby`: 200 HP, vampirismo 100%, knockback LG zero, sem medkits). Projeto independente baseado em regras e física nativa do jogo (não é rede neural); utiliza apenas a infraestrutura de servidor/física da imagem `qlbot:b736ae0` (BobbyBones Quake), sem sua policy neural.
 
-## Instalar (Windows)
-1. Instale Quake Live via Steam, Git e Docker Desktop.
-2. Em Git Bash, obtenha a dependencia oficial (em pasta separada) e compile a imagem:
-   ```bash
-   git clone https://github.com/dclark202/bobbybones-quake.git
-   cd bobbybones-quake
-   git checkout b736ae0179173828e62a64196d5271fa207bac89
-   git -c core.autocrlf=false archive HEAD game settings teacher checks runtime server | docker build -f server/Dockerfile -t qlbot:b736ae0 -
-   ```
-3. Volte a pasta deste repositorio e abra Iniciar Kinesis LG.bat. A imagem oficial baixa o servidor via SteamCMD; o inicializador extrai o mapa localmente da imagem. Nenhum asset do Quake Live esta neste repositorio.
-4. No console do jogo: `connect 127.0.0.1:27972`. Use Parar Kinesis LG.bat para desligar a sala. Se ja tiver uma sala chamada kinesis-lg-v1 apontando para outra instalacao, preserve-a e verifique seus volumes antes de migrar.
+Esta versão V8 vive em pasta isolada (`D:\Gaymes\Kinesis-LG-V8-Lab`), container separado (`kinesis-lg-v8-duel`) e porta UDP `27980`, preservando integralmente a V7 (`27979`) e a V5 (`27972`).
+
+## Início rápido (Windows)
+1. Pré-requisitos: Quake Live (Steam), Docker Desktop e a imagem local `qlbot:b736ae0` já compilada.
+2. Abra `Iniciar Kinesis LG.bat` dentro desta pasta.
+3. No console do Quake Live: `connect 127.0.0.1:27980`.
+4. Para encerrar a sala: `Parar Kinesis LG.bat` (não interfere nos containers da V5/V7).
 
 ## Comandos no chat
-- !ktrain duel | coach | fixed: duelo com nivel fixo, treino adaptativo ou ritmo fixo.
-- !klevel 1 a 5: dificuldade.
-- !kstyle mix | wide | tight | reactive | variable | patient | close: estilos de movimentacao.
-- !kstats: metricas e fase de treino.
+- `!ktrain duel | coach | fixed`: modo de treino (`duel` usa a arquitetura V8; `coach` e `fixed` permanecem bit-a-bit idênticos à V5/V7).
+- `!klevel 1..5`: perfil de reação/mira (`PROFILES` idênticos à V7; zero redução de `delay` e zero alteração em `_aim`).
+- `!kstyle mix | wide | tight | close | reactive | variable | patient`: arquétipos coerentes multi-eixo ancorados em jogadores humanos reais (`wide` = `bulletin`, `tight` = `raiz`, `close` = `Go figure`, `reactive` = `ya/xxet`, `variable` = `qqqq`, `patient` = contraste lento). Aliases opcionais no chat: `!kstyle bulletin` e `!kstyle raiz`.
+- `!kstats`: métricas de sessão, arquétipo ativo e telemetria do modelo online do adversário.
 
-LG exclusiva, municao infinita, 200 HP, vampirismo 100%, knockback LG zero. O modo coach ajusta dificuldade por amostras de eliminacoes para a faixa experimental de 50-55% de vitorias e usa observacao, foco e reteste. Isso nao comprova eficacia de aprendizagem nem reproduz fielmente um profissional.
+## Arquitetura V8 (isolada em `mode == "duel"`)
+A lógica do modo `duel` fica modularizada em `duel_v8.py` e integrada por hooks mínimos em `kinesis_brain.py`:
+- **Percepção atrasada + fusão somática (`DuelBeliefState`)**: combina contato visual atrasado com taxa de dano recebido atrasado (`post_dmg_rate_in`, `recent_dmg_in`, `recent_dmg_net`) filtrada estritamente para eventos posteriores à reversão física real (`t_vel_reversed`), sem ler `opp["health"]` nem informação futura.
+- **Cinemática limpa e desacoplamento `A↔D`**: suprime teclas `W`/`S` durante o cruzamento de zero até `0.78 * v_max_est`, aplica piso anticolisão rígido (`~118–130u`, exceto regime `finish`) e elimina correntes artificiais de micro-wiggle (`consec2/consec3`), preservando cortes curtos isolados e cauda longa de durações (`p90/p10 >= 3x`).
+- **Primitivas motoras de 25ms**: `stutter` (freio ativo de 50–75ms + reaceleração em `mid`), `feint` (overshoot double-cut com registro em `action_memory`), `anti_pulse` (quebra anti-mirror limitada a 125–175ms em `close`) e `burst` restrito a `far`/alta pressão (proibido em `close`).
+- **Polaridade e Economia 200 HP**: condiciona mirror/anti-mirror por distância (`close` mirror com `sync` desbloqueado sob pressão; `mid` adaptativo por arquétipo e economia) e modela a assimetria do cap de 200 HP (`capped_protect`, `advantage_compress`, `disadvantage_disrupt`, `finish`, com abertura neutra em `200 vs 200`).
+- **Wall-Lookahead e corredores angulados (`LocalGeometrySensor`)**: lê folgas reais no BSP (200u) com cache sincronizado por lado, corta proativamente antes do `safety_redirect`, segue passarelas/corredores diagonais em modo `combat` e prioriza reversão lateral antes de deslizamento puro em `W`/`S`.
+- **Modelo online leve do adversário (`OpponentOnlineModel`)**: detecta micro-wiggle adversário, taxa de mirror-follow, tendência radial (`push_ema`) e ameaça líquida por faixa (`range_shift_u`) usando apenas amostras atrasadas.
 
-## Testes
-O teste de logica do coach roda com Python: `python test_kinesis_v5.py`. O teste de fisica e geometria usa a imagem e o mapa extraido (dentro dos volumes /kinesis e /qlbot2data), com `python /kinesis/test_kinesis.py`. A V5 original foi testada localmente; a instalacao a partir de um clone limpo ainda requer validacao.
+## Garantias preservadas
+- `coach` e `fixed`: equivalência exata verificada por testes automatizados contra a V7 congelada (`lab/baseline/kinesis_brain_v7.py`).
+- `_aim`, `PROFILES`, `LG_STYLES`, `Metrics`, `_diagnostic` e `frames.csv` (`SCHEMA = 3`, 52 colunas): preservados intactos.
+- Anti-trapaça: saída bit-idêntica com `opp["health"] = 1` vs `200` e `0/25` vazamentos antes de `PROFILES[level]["delay"]`.
 
-## Creditos e licenca
-O controlador Kinesis LG e uma implementacao propria. Adaptadores e scripts derivados de BobbyBones Quake por dclark202 (commit b736ae0): https://github.com/dclark202/bobbybones-quake. GPL-3.0 conforme LICENSE. O repositorio upstream e sua infraestrutura permanecem separados; nenhum peso de rede neural, demo, log pessoal, mapa ou binario do Quake Live e redistribuido.
+## Validação e limites
+Ver relatório detalhado em `lab/RELATORIO_V8.md`.
+- **Suíte determinística (Camada 1):** `python test_duel_v8_invariants.py --baseline D:\Gaymes\Kinesis-LG-V7-Lab --verify` (16/16 probes), `python test_duel_coherence.py --baseline D:\Gaymes\Kinesis-LG-V7-Lab --verify` (27.300 frames + 3/3 modos), `python test_kinesis_v5.py`, `python -m unittest lab.tests.test_v8_regression lab.tests.test_lab -v`, e `test_kinesis.py` com `thunderstruck.bsp`.
+- **Laboratório `qsim` com colisão corporal (Camada 2):** `lab/v8_eval.py` em lotes independentes com seeds inéditas (`v8_heldout_styles` e `v8_heldout_mix`, 540 bouts pareados contra V7).
+- **Motor nativo `qzeroded + minqlx` (Camada 3):** duelos nativos contrabalanceados V7 vs V8 e V8 vs V7 em Thunderstruck + boot real da pilha `duelbot.py`.
+- **Limite explícito:** nenhuma validação automatizada substitui partidas humanas A/B (V7 vs V8) para certificar naturalidade percebida, leitura humana de ritmo e qualidade subjetiva de treino.
+
+## Créditos e licença
+Controlador Kinesis LG de autoria própria. Adaptadores de servidor derivados de BobbyBones Quake (`dclark202/bobbybones-quake`, commit `b736ae0`), sob GPL-3.0 conforme `LICENSE`.

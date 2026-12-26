@@ -1,0 +1,151 @@
+{
+  "attempt": 1,
+  "backend": "qsim_body_collision_counterbalanced_unvalidated",
+  "body_step_order": "reversed",
+  "job": {
+    "band": "close",
+    "cohort": "v8_styles_eval",
+    "id": "1a8e903c9f3a6940",
+    "level": 4,
+    "opp_aim": "predictive",
+    "opp_level": 5,
+    "opstyle": "wide",
+    "rules": {
+      "fire_phase": [
+        1,
+        0
+      ],
+      "lg_damage": 6.0,
+      "lg_range": 768.0,
+      "lg_refire_ms": 50,
+      "max_hp": 200.0,
+      "substeps": 3,
+      "tick_ms": 25,
+      "vamp": 1.0
+    },
+    "seats": [
+      {
+        "aim": "native",
+        "level": 4,
+        "seed": 10201011,
+        "style": "tight",
+        "version": "v8"
+      },
+      {
+        "aim": "predictive",
+        "level": 5,
+        "seed": 10201033,
+        "style": "wide",
+        "version": "v5"
+      }
+    ],
+    "seconds": 20.0,
+    "seed": 101000,
+    "side": 1,
+    "style": "tight",
+    "variant": "v8"
+  },
+  "limitations": [
+    "not qzeroded",
+    "experimental sequential Pmove body traces; native Quake Live collision not validated",
+    "approximate hitscan, refire, simultaneous vampirism and hitbox timing",
+    "no network interpolation or lag compensation",
+    "single bout; no respawn"
+  ],
+  "seats": [
+    {
+      "accuracy": 0.3794037940379404,
+      "actual_reversals": 54,
+      "air_frames": 10,
+      "damage": 840.0,
+      "dps": 42.0,
+      "dps_exposed": 42.00000000000014,
+      "exposure_s": 19.999999999999932,
+      "exposure_share": 0.9999999999999967,
+      "fire_frames": 737,
+      "healing": 786.0,
+      "hits": 140,
+      "hp": 62.0,
+      "intents": {
+        "anti_pulse": 15,
+        "break": 43,
+        "feint": 4,
+        "hold": 73,
+        "long": 272,
+        "short": 372,
+        "stutter": 6,
+        "sync": 15
+      },
+      "jump_command_frames": 0,
+      "net_dps": -4.2,
+      "received": 924.0,
+      "right_key_frames": 797,
+      "safety_redirect_frames": 0,
+      "shots": 369,
+      "spec": {
+        "aim": "native",
+        "level": 4,
+        "seed": 10201011,
+        "style": "tight",
+        "version": "v8"
+      },
+      "step_median_ms": 0.2687500009415089,
+      "step_p99_ms": 5.88909999896714
+    },
+    {
+      "accuracy": 0.4031413612565445,
+      "actual_reversals": 60,
+      "air_frames": 4,
+      "damage": 924.0,
+      "dps": 46.2,
+      "dps_exposed": 46.20000000000016,
+      "exposure_s": 19.999999999999932,
+      "exposure_share": 0.9999999999999967,
+      "fire_frames": 762,
+      "healing": 840.0,
+      "hits": 154,
+      "hp": 200.0,
+      "intents": {
+        "break": 51,
+        "burst": 264,
+        "diagonal": 23,
+        "hold": 194,
+        "long": 135,
+        "short": 133
+      },
+      "jump_command_frames": 0,
+      "net_dps": 4.2,
+      "received": 840.0,
+      "right_key_frames": 788,
+      "safety_redirect_frames": 0,
+      "shots": 382,
+      "spec": {
+        "aim": "predictive",
+        "level": 5,
+        "seed": 10201033,
+        "style": "wide",
+        "version": "v5"
+      },
+      "step_median_ms": 0.140050000482006,
+      "step_p99_ms": 4.2180000000371365
+    }
+  ],
+  "seconds": 20.0,
+  "starts": [
+    [
+      512,
+      -448,
+      -61.875
+    ],
+    [
+      384,
+      -320,
+      -61.875
+    ]
+  ],
+  "status": "valid_exploratory",
+  "termination": "timeout",
+  "ticks": 800,
+  "trace_bytes": 199836,
+  "wall_seconds": 2.769345749000422
+}

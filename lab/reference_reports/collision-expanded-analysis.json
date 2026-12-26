@@ -1,0 +1,3682 @@
+{
+  "backend": "qsim_body_collision_counterbalanced_unvalidated",
+  "bootstrap_percentiles": [
+    -3.0117226690318066,
+    0.5678683680508118
+  ],
+  "by_opp": [
+    {
+      "aim": "center",
+      "level": 4,
+      "mean": -0.9272213828966454,
+      "n": 48
+    },
+    {
+      "aim": "predictive",
+      "level": 5,
+      "mean": -0.16020632539403354,
+      "n": 48
+    },
+    {
+      "aim": "reactive",
+      "level": 2,
+      "mean": -2.0609523201225484,
+      "n": 48
+    },
+    {
+      "aim": "reactive",
+      "level": 4,
+      "mean": -0.921558587328971,
+      "n": 48
+    },
+    {
+      "aim": "rhythm",
+      "level": 5,
+      "mean": -2.051360487030557,
+      "n": 48
+    }
+  ],
+  "caution": "valid-pair summary is exploratory and conditioned on joint model validity; invalid bouts can be informative and cannot be cured by dropping them. Do not use effect or bootstrap as causal evidence.",
+  "cluster_count": 20,
+  "cluster_sd": 4.077209458161547,
+  "excluded": [],
+  "gate": "STOP: no native equivalence or human validation; no promotion",
+  "illustrative_mde_80pct_power": 2.552736901947205,
+  "illustrative_required_clusters_for_2hp_s": 33,
+  "matched": [
+    {
+      "candidate": 5.117270788912579,
+      "exposure_difference": 1.3322676295501878e-15,
+      "key": [
+        "tight",
+        "wide",
+        "reactive",
+        4,
+        1042,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -14.830781159139368,
+      "ref": 19.948051948051948
+    },
+    {
+      "candidate": 5.905096660808435,
+      "exposure_difference": 2.220446049250313e-16,
+      "key": [
+        "tight",
+        "wide",
+        "reactive",
+        4,
+        1042,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -9.12252764858383,
+      "ref": 15.027624309392264
+    },
+    {
+      "candidate": -4.2,
+      "exposure_difference": 0.06951871657753073,
+      "key": [
+        "tight",
+        "wide",
+        "reactive",
+        4,
+        1043,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -24.093048128342247,
+      "ref": 19.893048128342247
+    },
+    {
+      "candidate": 12.053175775480058,
+      "exposure_difference": -0.1137370753323409,
+      "key": [
+        "tight",
+        "wide",
+        "reactive",
+        4,
+        1043,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 1.0112271963190302,
+      "ref": 11.041948579161028
+    },
+    {
+      "candidate": 8.503937007874015,
+      "exposure_difference": -8.992806499463768e-15,
+      "key": [
+        "tight",
+        "wide",
+        "reactive",
+        4,
+        1044,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -7.496062992125985,
+      "ref": 16.0
+    },
+    {
+      "candidate": 8.775834658187598,
+      "exposure_difference": 5.329070518200751e-15,
+      "key": [
+        "tight",
+        "wide",
+        "reactive",
+        4,
+        1044,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -20.024165341812402,
+      "ref": 28.8
+    },
+    {
+      "candidate": -0.9,
+      "exposure_difference": -1.9984014443252818e-15,
+      "key": [
+        "tight",
+        "wide",
+        "reactive",
+        4,
+        1045,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -11.524999999999999,
+      "ref": 10.624999999999998
+    },
+    {
+      "candidate": 4.2,
+      "exposure_difference": 0.0,
+      "key": [
+        "tight",
+        "wide",
+        "reactive",
+        4,
+        1045,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 1.8000000000000003,
+      "ref": 2.4
+    },
+    {
+      "candidate": -3.9,
+      "exposure_difference": 0.31374999999999276,
+      "key": [
+        "tight",
+        "tight",
+        "predictive",
+        5,
+        1142,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -0.6000000000000001,
+      "ref": -3.3
+    },
+    {
+      "candidate": 4.5,
+      "exposure_difference": -0.024453125000004294,
+      "key": [
+        "tight",
+        "tight",
+        "predictive",
+        5,
+        1142,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 16.21875,
+      "ref": -11.71875
+    },
+    {
+      "candidate": -6.0,
+      "exposure_difference": 0.0,
+      "key": [
+        "tight",
+        "tight",
+        "predictive",
+        5,
+        1143,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 1.5,
+      "ref": -7.5
+    },
+    {
+      "candidate": -16.85230024213075,
+      "exposure_difference": 1.0880185641326534e-14,
+      "key": [
+        "tight",
+        "tight",
+        "predictive",
+        5,
+        1143,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -7.2282400917548095,
+      "ref": -9.62406015037594
+    },
+    {
+      "candidate": -10.822281167108752,
+      "exposure_difference": -8.659739592076221e-15,
+      "key": [
+        "tight",
+        "tight",
+        "predictive",
+        5,
+        1144,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 6.613616268788682,
+      "ref": -17.435897435897434
+    },
+    {
+      "candidate": -7.659574468085106,
+      "exposure_difference": -7.105427357601002e-15,
+      "key": [
+        "tight",
+        "tight",
+        "predictive",
+        5,
+        1144,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 10.418347609836973,
+      "ref": -18.07792207792208
+    },
+    {
+      "candidate": -4.8,
+      "exposure_difference": -1.3100631690576847e-14,
+      "key": [
+        "tight",
+        "tight",
+        "predictive",
+        5,
+        1145,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 6.96470588235294,
+      "ref": -11.76470588235294
+    },
+    {
+      "candidate": -12.563176895306858,
+      "exposure_difference": 0.016250000000011755,
+      "key": [
+        "tight",
+        "tight",
+        "predictive",
+        5,
+        1145,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -9.26317689530686,
+      "ref": -3.3
+    },
+    {
+      "candidate": 16.8944099378882,
+      "exposure_difference": 1.1102230246251565e-15,
+      "key": [
+        "tight",
+        "patient",
+        "center",
+        4,
+        1242,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -2.402072474172101,
+      "ref": 19.2964824120603
+    },
+    {
+      "candidate": 19.75786924939467,
+      "exposure_difference": 6.661338147750939e-16,
+      "key": [
+        "tight",
+        "patient",
+        "center",
+        4,
+        1242,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -2.355951888816712,
+      "ref": 22.11382113821138
+    },
+    {
+      "candidate": 29.45848375451263,
+      "exposure_difference": 4.9960036108132044e-15,
+      "key": [
+        "tight",
+        "patient",
+        "center",
+        4,
+        1243,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -15.376681080652208,
+      "ref": 44.83516483516484
+    },
+    {
+      "candidate": 18.31578947368421,
+      "exposure_difference": 0.0968586387434569,
+      "key": [
+        "tight",
+        "patient",
+        "center",
+        4,
+        1243,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 0.7241664370349952,
+      "ref": 17.591623036649214
+    },
+    {
+      "candidate": 12.496171516079633,
+      "exposure_difference": -0.06278713629402544,
+      "key": [
+        "tight",
+        "patient",
+        "center",
+        4,
+        1244,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -8.214488382397521,
+      "ref": 20.710659898477154
+    },
+    {
+      "candidate": 14.928229665071768,
+      "exposure_difference": 0.2428819083281334,
+      "key": [
+        "tight",
+        "patient",
+        "center",
+        4,
+        1244,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 3.10214270855003,
+      "ref": 11.826086956521738
+    },
+    {
+      "candidate": 19.662650602409638,
+      "exposure_difference": 2.220446049250313e-15,
+      "key": [
+        "tight",
+        "patient",
+        "center",
+        4,
+        1245,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -6.491195551436512,
+      "ref": 26.15384615384615
+    },
+    {
+      "candidate": 26.470588235294116,
+      "exposure_difference": -8.881784197001252e-16,
+      "key": [
+        "tight",
+        "patient",
+        "center",
+        4,
+        1245,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 4.218932606155047,
+      "ref": 22.25165562913907
+    },
+    {
+      "candidate": -13.642105263157895,
+      "exposure_difference": -0.010526315789473939,
+      "key": [
+        "tight",
+        "reactive",
+        "rhythm",
+        5,
+        1342,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 1.295654072941689,
+      "ref": -14.937759336099584
+    },
+    {
+      "candidate": -25.741324921135643,
+      "exposure_difference": 8.881784197001252e-15,
+      "key": [
+        "tight",
+        "reactive",
+        "rhythm",
+        5,
+        1342,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -18.841324921135644,
+      "ref": -6.9
+    },
+    {
+      "candidate": -13.382899628252787,
+      "exposure_difference": 4.440892098500626e-16,
+      "key": [
+        "tight",
+        "reactive",
+        "rhythm",
+        5,
+        1343,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -3.0603189830914985,
+      "ref": -10.322580645161288
+    },
+    {
+      "candidate": -22.985915492957748,
+      "exposure_difference": -1.9984014443252818e-15,
+      "key": [
+        "tight",
+        "reactive",
+        "rhythm",
+        5,
+        1343,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -6.501067008109263,
+      "ref": -16.484848484848484
+    },
+    {
+      "candidate": 3.6,
+      "exposure_difference": -6.439293542825908e-15,
+      "key": [
+        "tight",
+        "reactive",
+        "rhythm",
+        5,
+        1344,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 15.044600280504909,
+      "ref": -11.44460028050491
+    },
+    {
+      "candidate": -11.881188118811881,
+      "exposure_difference": 0.0037500000000129097,
+      "key": [
+        "tight",
+        "reactive",
+        "rhythm",
+        5,
+        1344,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -13.08118811881188,
+      "ref": 1.2
+    },
+    {
+      "candidate": 0.3,
+      "exposure_difference": -0.04250000000000698,
+      "key": [
+        "tight",
+        "reactive",
+        "rhythm",
+        5,
+        1345,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 10.550368188512518,
+      "ref": -10.250368188512518
+    },
+    {
+      "candidate": -17.07112970711297,
+      "exposure_difference": 1.9984014443252818e-15,
+      "key": [
+        "tight",
+        "reactive",
+        "rhythm",
+        5,
+        1345,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 6.045017601668896,
+      "ref": -23.116147308781866
+    },
+    {
+      "candidate": 24.075235109717866,
+      "exposure_difference": -0.10344827586206806,
+      "key": [
+        "tight",
+        "variable",
+        "reactive",
+        2,
+        1442,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -8.827990696733742,
+      "ref": 32.90322580645161
+    },
+    {
+      "candidate": 26.322580645161292,
+      "exposure_difference": -0.10322580645161372,
+      "key": [
+        "tight",
+        "variable",
+        "reactive",
+        2,
+        1442,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -1.527248706374543,
+      "ref": 27.849829351535835
+    },
+    {
+      "candidate": 19.02097902097902,
+      "exposure_difference": -0.06759906759906809,
+      "key": [
+        "tight",
+        "variable",
+        "reactive",
+        2,
+        1443,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -1.5331771503056117,
+      "ref": 20.55415617128463
+    },
+    {
+      "candidate": 38.857142857142854,
+      "exposure_difference": -4.218847493575595e-15,
+      "key": [
+        "tight",
+        "variable",
+        "reactive",
+        2,
+        1443,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 12.534562211981562,
+      "ref": 26.322580645161292
+    },
+    {
+      "candidate": 42.061855670103085,
+      "exposure_difference": -4.440892098500626e-16,
+      "key": [
+        "tight",
+        "variable",
+        "reactive",
+        2,
+        1444,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 1.4648407447299547,
+      "ref": 40.59701492537313
+    },
+    {
+      "candidate": 11.380753138075313,
+      "exposure_difference": -1.5543122344752192e-15,
+      "key": [
+        "tight",
+        "variable",
+        "reactive",
+        2,
+        1444,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -18.509356752034577,
+      "ref": 29.89010989010989
+    },
+    {
+      "candidate": 16.51821862348178,
+      "exposure_difference": -0.05263157894736248,
+      "key": [
+        "tight",
+        "variable",
+        "reactive",
+        2,
+        1445,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -20.40485829959514,
+      "ref": 36.92307692307692
+    },
+    {
+      "candidate": 12.91139240506329,
+      "exposure_difference": 1.1102230246251565e-15,
+      "key": [
+        "tight",
+        "variable",
+        "reactive",
+        2,
+        1445,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -2.348723201873124,
+      "ref": 15.260115606936415
+    },
+    {
+      "candidate": -6.539509536784741,
+      "exposure_difference": -6.439293542825908e-15,
+      "key": [
+        "reactive",
+        "wide",
+        "reactive",
+        4,
+        1042,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -24.9567757238351,
+      "ref": 18.41726618705036
+    },
+    {
+      "candidate": 9.244444444444444,
+      "exposure_difference": 9.769962616701378e-15,
+      "key": [
+        "reactive",
+        "wide",
+        "reactive",
+        4,
+        1042,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 12.844444444444443,
+      "ref": -3.6
+    },
+    {
+      "candidate": 16.064908722109532,
+      "exposure_difference": 2.4424906541753444e-15,
+      "key": [
+        "reactive",
+        "wide",
+        "reactive",
+        4,
+        1043,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -6.07794842074761,
+      "ref": 22.142857142857142
+    },
+    {
+      "candidate": 0.0,
+      "exposure_difference": -1.2212453270876722e-14,
+      "key": [
+        "reactive",
+        "wide",
+        "reactive",
+        4,
+        1043,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -15.783365570599612,
+      "ref": 15.783365570599612
+    },
+    {
+      "candidate": 13.906542056074766,
+      "exposure_difference": 1.2434497875801753e-14,
+      "key": [
+        "reactive",
+        "wide",
+        "reactive",
+        4,
+        1044,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 4.906542056074766,
+      "ref": 9.0
+    },
+    {
+      "candidate": 20.298507462686565,
+      "exposure_difference": 1.3322676295501878e-15,
+      "key": [
+        "reactive",
+        "wide",
+        "reactive",
+        4,
+        1044,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 0.4212068491896339,
+      "ref": 19.87730061349693
+    },
+    {
+      "candidate": 30.22222222222222,
+      "exposure_difference": 7.549516567451064e-15,
+      "key": [
+        "reactive",
+        "wide",
+        "reactive",
+        4,
+        1045,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 20.92222222222222,
+      "ref": 9.3
+    },
+    {
+      "candidate": 5.4,
+      "exposure_difference": -1.3100631690576847e-14,
+      "key": [
+        "reactive",
+        "wide",
+        "reactive",
+        4,
+        1045,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -4.552153110047847,
+      "ref": 9.952153110047847
+    },
+    {
+      "candidate": -10.953020134228188,
+      "exposure_difference": 0.1465478439094915,
+      "key": [
+        "reactive",
+        "tight",
+        "predictive",
+        5,
+        1142,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 1.2625487280472623,
+      "ref": -12.21556886227545
+    },
+    {
+      "candidate": 0.6,
+      "exposure_difference": -0.06749999999999623,
+      "key": [
+        "reactive",
+        "tight",
+        "predictive",
+        5,
+        1142,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 3.9,
+      "ref": -3.3
+    },
+    {
+      "candidate": -5.4,
+      "exposure_difference": 0.03295128939827108,
+      "key": [
+        "reactive",
+        "tight",
+        "predictive",
+        5,
+        1143,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 3.883667621776505,
+      "ref": -9.283667621776505
+    },
+    {
+      "candidate": -14.244604316546763,
+      "exposure_difference": 0.027528166146328803,
+      "key": [
+        "reactive",
+        "tight",
+        "predictive",
+        5,
+        1143,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 0.6987919098683317,
+      "ref": -14.943396226415095
+    },
+    {
+      "candidate": -5.7,
+      "exposure_difference": 0.0,
+      "key": [
+        "reactive",
+        "tight",
+        "predictive",
+        5,
+        1144,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 0.5999999999999996,
+      "ref": -6.3
+    },
+    {
+      "candidate": -3.0,
+      "exposure_difference": 0.15374999999999128,
+      "key": [
+        "reactive",
+        "tight",
+        "predictive",
+        5,
+        1144,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 1.7999999999999998,
+      "ref": -4.8
+    },
+    {
+      "candidate": -16.721311475409834,
+      "exposure_difference": 0.05500000000000893,
+      "key": [
+        "reactive",
+        "tight",
+        "predictive",
+        5,
+        1145,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -13.421311475409833,
+      "ref": -3.3
+    },
+    {
+      "candidate": -15.0,
+      "exposure_difference": -0.009293831168825983,
+      "key": [
+        "reactive",
+        "tight",
+        "predictive",
+        5,
+        1145,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -5.025974025974026,
+      "ref": -9.974025974025974
+    },
+    {
+      "candidate": 14.296028880866425,
+      "exposure_difference": 2.4424906541753444e-15,
+      "key": [
+        "reactive",
+        "patient",
+        "center",
+        4,
+        1242,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -0.5826773185944916,
+      "ref": 14.878706199460916
+    },
+    {
+      "candidate": 22.41758241758242,
+      "exposure_difference": -0.11263736263736546,
+      "key": [
+        "reactive",
+        "patient",
+        "center",
+        4,
+        1242,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 3.997717857763007,
+      "ref": 18.419864559819413
+    },
+    {
+      "candidate": 25.42056074766355,
+      "exposure_difference": 4.884981308350689e-15,
+      "key": [
+        "reactive",
+        "patient",
+        "center",
+        4,
+        1243,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -14.579439252336442,
+      "ref": 39.99999999999999
+    },
+    {
+      "candidate": 18.36411609498681,
+      "exposure_difference": -8.881784197001252e-16,
+      "key": [
+        "reactive",
+        "patient",
+        "center",
+        4,
+        1243,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 3.7034826108239134,
+      "ref": 14.660633484162895
+    },
+    {
+      "candidate": -0.3,
+      "exposure_difference": -0.18624999999999758,
+      "key": [
+        "reactive",
+        "patient",
+        "center",
+        4,
+        1244,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -25.8,
+      "ref": 25.5
+    },
+    {
+      "candidate": 15.223880597014926,
+      "exposure_difference": -0.21264343024760612,
+      "key": [
+        "reactive",
+        "patient",
+        "center",
+        4,
+        1244,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -8.359934431886806,
+      "ref": 23.583815028901732
+    },
+    {
+      "candidate": 25.185185185185187,
+      "exposure_difference": 1.1102230246251565e-15,
+      "key": [
+        "reactive",
+        "patient",
+        "center",
+        4,
+        1245,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -2.856051928216875,
+      "ref": 28.04123711340206
+    },
+    {
+      "candidate": 35.72093023255814,
+      "exposure_difference": -5.551115123125783e-15,
+      "key": [
+        "reactive",
+        "patient",
+        "center",
+        4,
+        1245,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 15.977999641298503,
+      "ref": 19.742930591259636
+    },
+    {
+      "candidate": -14.67455621301775,
+      "exposure_difference": 1.2212453270876722e-14,
+      "key": [
+        "reactive",
+        "reactive",
+        "rhythm",
+        5,
+        1342,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -9.27455621301775,
+      "ref": -5.4
+    },
+    {
+      "candidate": -29.03914590747331,
+      "exposure_difference": 8.881784197001252e-16,
+      "key": [
+        "reactive",
+        "reactive",
+        "rhythm",
+        5,
+        1342,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -19.5207323097396,
+      "ref": -9.51841359773371
+    },
+    {
+      "candidate": -15.298804780876493,
+      "exposure_difference": 1.2212453270876722e-14,
+      "key": [
+        "reactive",
+        "reactive",
+        "rhythm",
+        5,
+        1343,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -11.698804780876493,
+      "ref": -3.6
+    },
+    {
+      "candidate": -13.509933774834435,
+      "exposure_difference": 1.2878587085651816e-14,
+      "key": [
+        "reactive",
+        "reactive",
+        "rhythm",
+        5,
+        1343,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -10.509933774834435,
+      "ref": -3.0
+    },
+    {
+      "candidate": -28.235294117647058,
+      "exposure_difference": 0.2887499999999982,
+      "key": [
+        "reactive",
+        "reactive",
+        "rhythm",
+        5,
+        1344,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -25.83529411764706,
+      "ref": -2.4
+    },
+    {
+      "candidate": -7.5,
+      "exposure_difference": -7.771561172376096e-15,
+      "key": [
+        "reactive",
+        "reactive",
+        "rhythm",
+        5,
+        1344,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 21.747311827956988,
+      "ref": -29.247311827956988
+    },
+    {
+      "candidate": -17.142857142857142,
+      "exposure_difference": 1.1102230246251565e-14,
+      "key": [
+        "reactive",
+        "reactive",
+        "rhythm",
+        5,
+        1345,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -18.642857142857142,
+      "ref": 1.5
+    },
+    {
+      "candidate": -15.90643274853801,
+      "exposure_difference": 1.2212453270876722e-14,
+      "key": [
+        "reactive",
+        "reactive",
+        "rhythm",
+        5,
+        1345,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -6.60643274853801,
+      "ref": -9.3
+    },
+    {
+      "candidate": 35.39170506912442,
+      "exposure_difference": -2.220446049250313e-15,
+      "key": [
+        "reactive",
+        "variable",
+        "reactive",
+        2,
+        1442,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 4.246666901185492,
+      "ref": 31.145038167938928
+    },
+    {
+      "candidate": 29.03914590747331,
+      "exposure_difference": 2.6645352591003757e-15,
+      "key": [
+        "reactive",
+        "variable",
+        "reactive",
+        2,
+        1442,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -8.221128065129431,
+      "ref": 37.26027397260274
+    },
+    {
+      "candidate": 34.73684210526316,
+      "exposure_difference": -4.440892098500626e-15,
+      "key": [
+        "reactive",
+        "variable",
+        "reactive",
+        2,
+        1443,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 12.860166502046003,
+      "ref": 21.876675603217155
+    },
+    {
+      "candidate": 34.0,
+      "exposure_difference": 4.440892098500626e-16,
+      "key": [
+        "reactive",
+        "variable",
+        "reactive",
+        2,
+        1443,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -1.7894736842105274,
+      "ref": 35.78947368421053
+    },
+    {
+      "candidate": 20.816326530612244,
+      "exposure_difference": 9.992007221626409e-15,
+      "key": [
+        "reactive",
+        "variable",
+        "reactive",
+        2,
+        1444,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -29.866903283052345,
+      "ref": 50.68322981366459
+    },
+    {
+      "candidate": 23.18181818181818,
+      "exposure_difference": 2.220446049250313e-16,
+      "key": [
+        "reactive",
+        "variable",
+        "reactive",
+        2,
+        1444,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -1.0318316698138652,
+      "ref": 24.213649851632045
+    },
+    {
+      "candidate": 28.53146853146853,
+      "exposure_difference": -1.9984014443252818e-15,
+      "key": [
+        "reactive",
+        "variable",
+        "reactive",
+        2,
+        1445,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 5.801663517540952,
+      "ref": 22.729805013927578
+    },
+    {
+      "candidate": 26.488294314381267,
+      "exposure_difference": 0.06578947368420951,
+      "key": [
+        "reactive",
+        "variable",
+        "reactive",
+        2,
+        1445,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 7.540925893328637,
+      "ref": 18.94736842105263
+    },
+    {
+      "candidate": 29.42528735632184,
+      "exposure_difference": -3.1086244689504383e-15,
+      "key": [
+        "patient",
+        "wide",
+        "reactive",
+        4,
+        1042,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 9.107827038861522,
+      "ref": 20.317460317460316
+    },
+    {
+      "candidate": 29.142857142857142,
+      "exposure_difference": -4.440892098500626e-16,
+      "key": [
+        "patient",
+        "wide",
+        "reactive",
+        4,
+        1042,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 2.1229895931882723,
+      "ref": 27.01986754966887
+    },
+    {
+      "candidate": 10.746268656716417,
+      "exposure_difference": -0.2048846675712347,
+      "key": [
+        "patient",
+        "wide",
+        "reactive",
+        4,
+        1043,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -7.224745836037204,
+      "ref": 17.97101449275362
+    },
+    {
+      "candidate": 23.859649122807017,
+      "exposure_difference": 2.220446049250313e-16,
+      "key": [
+        "patient",
+        "wide",
+        "reactive",
+        4,
+        1043,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -1.2480431848852902,
+      "ref": 25.107692307692307
+    },
+    {
+      "candidate": 14.876033057851238,
+      "exposure_difference": 3.1086244689504383e-15,
+      "key": [
+        "patient",
+        "wide",
+        "reactive",
+        4,
+        1044,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -11.790633608815426,
+      "ref": 26.666666666666664
+    },
+    {
+      "candidate": 22.62857142857143,
+      "exposure_difference": 4.440892098500626e-16,
+      "key": [
+        "patient",
+        "wide",
+        "reactive",
+        4,
+        1044,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -1.5134404057480921,
+      "ref": 24.142011834319522
+    },
+    {
+      "candidate": 30.561797752808985,
+      "exposure_difference": -1.5543122344752192e-15,
+      "key": [
+        "patient",
+        "wide",
+        "reactive",
+        4,
+        1045,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 4.820472831673342,
+      "ref": 25.741324921135643
+    },
+    {
+      "candidate": 22.11382113821138,
+      "exposure_difference": 1.021405182655144e-14,
+      "key": [
+        "patient",
+        "wide",
+        "reactive",
+        4,
+        1045,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 14.013821138211382,
+      "ref": 8.1
+    },
+    {
+      "candidate": -11.964809384164223,
+      "exposure_difference": 0.015640273704794705,
+      "key": [
+        "patient",
+        "tight",
+        "predictive",
+        5,
+        1142,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 14.189036769681927,
+      "ref": -26.15384615384615
+    },
+    {
+      "candidate": -8.927038626609441,
+      "exposure_difference": 0.07472744314538238,
+      "key": [
+        "patient",
+        "tight",
+        "predictive",
+        5,
+        1142,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 6.521237235459525,
+      "ref": -15.448275862068966
+    },
+    {
+      "candidate": -23.64179104477612,
+      "exposure_difference": -1.3322676295501878e-15,
+      "key": [
+        "patient",
+        "tight",
+        "predictive",
+        5,
+        1143,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -3.592650995636074,
+      "ref": -20.049140049140046
+    },
+    {
+      "candidate": -42.35294117647059,
+      "exposure_difference": -5.773159728050814e-15,
+      "key": [
+        "patient",
+        "tight",
+        "predictive",
+        5,
+        1143,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -17.81619996241308,
+      "ref": -24.536741214057507
+    },
+    {
+      "candidate": -23.247863247863247,
+      "exposure_difference": 9.769962616701378e-15,
+      "key": [
+        "patient",
+        "tight",
+        "predictive",
+        5,
+        1144,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -13.947863247863246,
+      "ref": -9.3
+    },
+    {
+      "candidate": -11.928429423459244,
+      "exposure_difference": -4.440892098500626e-16,
+      "key": [
+        "patient",
+        "tight",
+        "predictive",
+        5,
+        1144,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 1.429641077468398,
+      "ref": -13.358070500927642
+    },
+    {
+      "candidate": -20.4,
+      "exposure_difference": 0.12,
+      "key": [
+        "patient",
+        "tight",
+        "predictive",
+        5,
+        1145,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -5.563636363636363,
+      "ref": -14.836363636363636
+    },
+    {
+      "candidate": -10.576271186440678,
+      "exposure_difference": 0.024827891622048237,
+      "key": [
+        "patient",
+        "tight",
+        "predictive",
+        5,
+        1145,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 7.666009098594952,
+      "ref": -18.24228028503563
+    },
+    {
+      "candidate": 27.310344827586206,
+      "exposure_difference": -1.1102230246251565e-15,
+      "key": [
+        "patient",
+        "patient",
+        "center",
+        4,
+        1242,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 2.6577768517553935,
+      "ref": 24.652567975830813
+    },
+    {
+      "candidate": 23.859649122807017,
+      "exposure_difference": 4.6629367034256575e-15,
+      "key": [
+        "patient",
+        "patient",
+        "center",
+        4,
+        1242,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -13.918128654970761,
+      "ref": 37.77777777777778
+    },
+    {
+      "candidate": 51.32075471698113,
+      "exposure_difference": -6.328271240363392e-15,
+      "key": [
+        "patient",
+        "patient",
+        "center",
+        4,
+        1243,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 19.814963211189625,
+      "ref": 31.505791505791503
+    },
+    {
+      "candidate": 26.5648854961832,
+      "exposure_difference": 2.220446049250313e-16,
+      "key": [
+        "patient",
+        "patient",
+        "center",
+        4,
+        1243,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -0.729232150875621,
+      "ref": 27.294117647058822
+    },
+    {
+      "candidate": 12.142857142857142,
+      "exposure_difference": -0.137845622119813,
+      "key": [
+        "patient",
+        "patient",
+        "center",
+        4,
+        1244,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -14.17972350230415,
+      "ref": 26.322580645161292
+    },
+    {
+      "candidate": 15.0,
+      "exposure_difference": -0.033333333333326776,
+      "key": [
+        "patient",
+        "patient",
+        "center",
+        4,
+        1244,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -20.72093023255814,
+      "ref": 35.72093023255814
+    },
+    {
+      "candidate": 17.251585623678647,
+      "exposure_difference": 5.329070518200751e-15,
+      "key": [
+        "patient",
+        "patient",
+        "center",
+        4,
+        1245,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -16.19103732714102,
+      "ref": 33.44262295081967
+    },
+    {
+      "candidate": 23.558282208588956,
+      "exposure_difference": -1.1102230246251565e-15,
+      "key": [
+        "patient",
+        "patient",
+        "center",
+        4,
+        1245,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 3.0782822085889556,
+      "ref": 20.48
+    },
+    {
+      "candidate": -33.27731092436974,
+      "exposure_difference": -5.10702591327572e-15,
+      "key": [
+        "patient",
+        "reactive",
+        "rhythm",
+        5,
+        1342,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -17.166199813258633,
+      "ref": -16.11111111111111
+    },
+    {
+      "candidate": -44.59016393442623,
+      "exposure_difference": -6.772360450213455e-15,
+      "key": [
+        "patient",
+        "reactive",
+        "rhythm",
+        5,
+        1342,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -20.23195497920235,
+      "ref": -24.35820895522388
+    },
+    {
+      "candidate": -21.016949152542374,
+      "exposure_difference": -1.3322676295501878e-15,
+      "key": [
+        "patient",
+        "reactive",
+        "rhythm",
+        5,
+        1343,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -3.197923630500611,
+      "ref": -17.819025522041763
+    },
+    {
+      "candidate": -16.363636363636363,
+      "exposure_difference": 1.7763568394002505e-15,
+      "key": [
+        "patient",
+        "reactive",
+        "rhythm",
+        5,
+        1343,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 7.922077922077921,
+      "ref": -24.285714285714285
+    },
+    {
+      "candidate": -15.027624309392264,
+      "exposure_difference": 2.220446049250313e-16,
+      "key": [
+        "patient",
+        "reactive",
+        "rhythm",
+        5,
+        1344,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -0.8020028944783082,
+      "ref": -14.225621414913956
+    },
+    {
+      "candidate": -20.307692307692307,
+      "exposure_difference": -4.440892098500626e-16,
+      "key": [
+        "patient",
+        "reactive",
+        "rhythm",
+        5,
+        1344,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -0.8791208791208796,
+      "ref": -19.428571428571427
+    },
+    {
+      "candidate": -6.0,
+      "exposure_difference": -1.0658141036401503e-14,
+      "key": [
+        "patient",
+        "reactive",
+        "rhythm",
+        5,
+        1345,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 13.94962216624685,
+      "ref": -19.94962216624685
+    },
+    {
+      "candidate": -20.45112781954887,
+      "exposure_difference": -0.012531328320802837,
+      "key": [
+        "patient",
+        "reactive",
+        "rhythm",
+        5,
+        1345,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -2.0312632597294566,
+      "ref": -18.419864559819413
+    },
+    {
+      "candidate": 26.666666666666664,
+      "exposure_difference": -0.08333333333333282,
+      "key": [
+        "patient",
+        "variable",
+        "reactive",
+        2,
+        1442,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -6.9135802469135825,
+      "ref": 33.58024691358025
+    },
+    {
+      "candidate": 37.77777777777778,
+      "exposure_difference": -0.013888888888888729,
+      "key": [
+        "patient",
+        "variable",
+        "reactive",
+        2,
+        1442,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -1.0793650793650755,
+      "ref": 38.857142857142854
+    },
+    {
+      "candidate": 31.553784860557766,
+      "exposure_difference": -1.1102230246251565e-15,
+      "key": [
+        "patient",
+        "variable",
+        "reactive",
+        2,
+        1443,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 4.31974230736628,
+      "ref": 27.234042553191486
+    },
+    {
+      "candidate": 30.676691729323306,
+      "exposure_difference": 6.661338147750939e-16,
+      "key": [
+        "patient",
+        "variable",
+        "reactive",
+        2,
+        1443,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -2.0943926080260873,
+      "ref": 32.77108433734939
+    },
+    {
+      "candidate": 36.92307692307692,
+      "exposure_difference": -1.9984014443252818e-15,
+      "key": [
+        "patient",
+        "variable",
+        "reactive",
+        2,
+        1444,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 6.588504432370602,
+      "ref": 30.334572490706318
+    },
+    {
+      "candidate": 5.1,
+      "exposure_difference": -0.5362500000000059,
+      "key": [
+        "patient",
+        "variable",
+        "reactive",
+        2,
+        1444,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -9.363276836158192,
+      "ref": 14.463276836158192
+    },
+    {
+      "candidate": 28.235294117647058,
+      "exposure_difference": 5.88418203051333e-15,
+      "key": [
+        "patient",
+        "variable",
+        "reactive",
+        2,
+        1445,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -17.351298061123885,
+      "ref": 45.58659217877094
+    },
+    {
+      "candidate": 43.40425531914894,
+      "exposure_difference": 0.05871559633026657,
+      "key": [
+        "patient",
+        "variable",
+        "reactive",
+        2,
+        1445,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 28.43177825492875,
+      "ref": 14.972477064220184
+    },
+    {
+      "candidate": 11.707317073170731,
+      "exposure_difference": -4.884981308350689e-15,
+      "key": [
+        "wide",
+        "wide",
+        "reactive",
+        4,
+        1042,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -2.7864662305592844,
+      "ref": 14.493783303730016
+    },
+    {
+      "candidate": 18.545454545454547,
+      "exposure_difference": 5.10702591327572e-15,
+      "key": [
+        "wide",
+        "wide",
+        "reactive",
+        4,
+        1042,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -15.173553719008261,
+      "ref": 33.71900826446281
+    },
+    {
+      "candidate": 11.945701357466064,
+      "exposure_difference": 2.220446049250313e-16,
+      "key": [
+        "wide",
+        "wide",
+        "reactive",
+        4,
+        1043,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -7.184733425142628,
+      "ref": 19.130434782608692
+    },
+    {
+      "candidate": 18.976744186046513,
+      "exposure_difference": 6.661338147750939e-16,
+      "key": [
+        "wide",
+        "wide",
+        "reactive",
+        4,
+        1043,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -1.5774119852381183,
+      "ref": 20.55415617128463
+    },
+    {
+      "candidate": 9.66906474820144,
+      "exposure_difference": 2.6645352591003757e-15,
+      "key": [
+        "wide",
+        "wide",
+        "reactive",
+        4,
+        1044,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -26.759506680369984,
+      "ref": 36.42857142857142
+    },
+    {
+      "candidate": 17.142857142857142,
+      "exposure_difference": 0.17590822179732513,
+      "key": [
+        "wide",
+        "wide",
+        "reactive",
+        4,
+        1044,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 1.5405626877902225,
+      "ref": 15.60229445506692
+    },
+    {
+      "candidate": 24.652567975830813,
+      "exposure_difference": 2.6645352591003757e-15,
+      "key": [
+        "wide",
+        "wide",
+        "reactive",
+        4,
+        1045,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 14.849751074422363,
+      "ref": 9.80281690140845
+    },
+    {
+      "candidate": 16.619144602851325,
+      "exposure_difference": 1.199040866595169e-14,
+      "key": [
+        "wide",
+        "wide",
+        "reactive",
+        4,
+        1045,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 10.919144602851325,
+      "ref": 5.7
+    },
+    {
+      "candidate": -11.0719131614654,
+      "exposure_difference": -0.09229816824965098,
+      "key": [
+        "wide",
+        "tight",
+        "predictive",
+        5,
+        1142,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -5.671913161465399,
+      "ref": -5.4
+    },
+    {
+      "candidate": -1.8,
+      "exposure_difference": 0.04624999999999735,
+      "key": [
+        "wide",
+        "tight",
+        "predictive",
+        5,
+        1142,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 2.4000000000000004,
+      "ref": -4.2
+    },
+    {
+      "candidate": -9.95850622406639,
+      "exposure_difference": -7.327471962526033e-15,
+      "key": [
+        "wide",
+        "tight",
+        "predictive",
+        5,
+        1143,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 0.8627498145809529,
+      "ref": -10.821256038647343
+    },
+    {
+      "candidate": 6.995515695067264,
+      "exposure_difference": -0.11883408071749035,
+      "key": [
+        "wide",
+        "tight",
+        "predictive",
+        5,
+        1143,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 24.95469936853665,
+      "ref": -17.959183673469386
+    },
+    {
+      "candidate": -3.3,
+      "exposure_difference": 0.0,
+      "key": [
+        "wide",
+        "tight",
+        "predictive",
+        5,
+        1144,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 2.7,
+      "ref": -6.0
+    },
+    {
+      "candidate": -5.7,
+      "exposure_difference": -0.21624999999998895,
+      "key": [
+        "wide",
+        "tight",
+        "predictive",
+        5,
+        1144,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -5.4,
+      "ref": -0.3
+    },
+    {
+      "candidate": -6.6,
+      "exposure_difference": 0.03499999999999803,
+      "key": [
+        "wide",
+        "tight",
+        "predictive",
+        5,
+        1145,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 0.0,
+      "ref": -6.6
+    },
+    {
+      "candidate": 1.5,
+      "exposure_difference": 0.0,
+      "key": [
+        "wide",
+        "tight",
+        "predictive",
+        5,
+        1145,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 7.5,
+      "ref": -6.0
+    },
+    {
+      "candidate": 19.245283018867923,
+      "exposure_difference": 0.03669724770642857,
+      "key": [
+        "wide",
+        "patient",
+        "center",
+        4,
+        1242,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -18.185909641682535,
+      "ref": 37.43119266055046
+    },
+    {
+      "candidate": 29.781021897810216,
+      "exposure_difference": -4.218847493575595e-15,
+      "key": [
+        "wide",
+        "patient",
+        "center",
+        4,
+        1242,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 12.345124461912782,
+      "ref": 17.435897435897434
+    },
+    {
+      "candidate": 33.03643724696356,
+      "exposure_difference": -1.3322676295501878e-15,
+      "key": [
+        "wide",
+        "patient",
+        "center",
+        4,
+        1243,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 4.1002670341976035,
+      "ref": 28.936170212765955
+    },
+    {
+      "candidate": 25.77777777777778,
+      "exposure_difference": -3.552713678800501e-15,
+      "key": [
+        "wide",
+        "patient",
+        "center",
+        4,
+        1243,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 9.439749608763695,
+      "ref": 16.338028169014084
+    },
+    {
+      "candidate": 14.836363636363636,
+      "exposure_difference": -0.1470454545454548,
+      "key": [
+        "wide",
+        "patient",
+        "center",
+        4,
+        1244,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -5.563636363636363,
+      "ref": 20.4
+    },
+    {
+      "candidate": 16.32,
+      "exposure_difference": 0.08949999999999925,
+      "key": [
+        "wide",
+        "patient",
+        "center",
+        4,
+        1244,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 9.72,
+      "ref": 6.6
+    },
+    {
+      "candidate": 35.63318777292576,
+      "exposure_difference": -1.9984014443252818e-15,
+      "key": [
+        "wide",
+        "patient",
+        "center",
+        4,
+        1245,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 5.852165875115542,
+      "ref": 29.781021897810216
+    },
+    {
+      "candidate": 23.105590062111798,
+      "exposure_difference": -3.774758283725532e-15,
+      "key": [
+        "wide",
+        "patient",
+        "center",
+        4,
+        1245,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 9.655502496437542,
+      "ref": 13.450087565674256
+    },
+    {
+      "candidate": 3.0,
+      "exposure_difference": 0.0,
+      "key": [
+        "wide",
+        "reactive",
+        "rhythm",
+        5,
+        1342,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 2.7,
+      "ref": 0.3
+    },
+    {
+      "candidate": 7.2,
+      "exposure_difference": 0.0,
+      "key": [
+        "wide",
+        "reactive",
+        "rhythm",
+        5,
+        1342,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 7.8,
+      "ref": -0.6
+    },
+    {
+      "candidate": -6.3,
+      "exposure_difference": 0.0,
+      "key": [
+        "wide",
+        "reactive",
+        "rhythm",
+        5,
+        1343,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -3.0,
+      "ref": -3.3
+    },
+    {
+      "candidate": -7.2,
+      "exposure_difference": 0.018749999999998934,
+      "key": [
+        "wide",
+        "reactive",
+        "rhythm",
+        5,
+        1343,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -6.0,
+      "ref": -1.2
+    },
+    {
+      "candidate": -13.311582381729199,
+      "exposure_difference": -0.034257748776508334,
+      "key": [
+        "wide",
+        "reactive",
+        "rhythm",
+        5,
+        1344,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 2.592032076102125,
+      "ref": -15.903614457831324
+    },
+    {
+      "candidate": -11.891891891891891,
+      "exposure_difference": 0.24680306905370852,
+      "key": [
+        "wide",
+        "reactive",
+        "rhythm",
+        5,
+        1344,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -1.457109283196239,
+      "ref": -10.434782608695652
+    },
+    {
+      "candidate": -0.3,
+      "exposure_difference": 0.0,
+      "key": [
+        "wide",
+        "reactive",
+        "rhythm",
+        5,
+        1345,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 3.9000000000000004,
+      "ref": -4.2
+    },
+    {
+      "candidate": -5.7,
+      "exposure_difference": 0.05499999999999694,
+      "key": [
+        "wide",
+        "reactive",
+        "rhythm",
+        5,
+        1345,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -4.5,
+      "ref": -1.2
+    },
+    {
+      "candidate": 15.42168674698795,
+      "exposure_difference": 3.774758283725532e-15,
+      "key": [
+        "wide",
+        "variable",
+        "reactive",
+        2,
+        1442,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -12.619550366414112,
+      "ref": 28.04123711340206
+    },
+    {
+      "candidate": 34.285714285714285,
+      "exposure_difference": -6.661338147750939e-16,
+      "key": [
+        "wide",
+        "variable",
+        "reactive",
+        2,
+        1442,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 2.4107142857142847,
+      "ref": 31.875
+    },
+    {
+      "candidate": 19.94962216624685,
+      "exposure_difference": 0.25000000000000855,
+      "key": [
+        "wide",
+        "variable",
+        "reactive",
+        2,
+        1443,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -11.6293252021742,
+      "ref": 31.57894736842105
+    },
+    {
+      "candidate": 30.334572490706318,
+      "exposure_difference": 6.5503158452884236e-15,
+      "key": [
+        "wide",
+        "variable",
+        "reactive",
+        2,
+        1443,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -21.310997129546845,
+      "ref": 51.64556962025316
+    },
+    {
+      "candidate": 41.42131979695431,
+      "exposure_difference": -0.1269035532994921,
+      "key": [
+        "wide",
+        "variable",
+        "reactive",
+        2,
+        1444,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -6.297978448659727,
+      "ref": 47.719298245614034
+    },
+    {
+      "candidate": 27.661016949152543,
+      "exposure_difference": 2.4424906541753444e-15,
+      "key": [
+        "wide",
+        "variable",
+        "reactive",
+        2,
+        1444,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -7.360442278315265,
+      "ref": 35.02145922746781
+    },
+    {
+      "candidate": 39.04306220095693,
+      "exposure_difference": -2.4424906541753444e-15,
+      "key": [
+        "wide",
+        "variable",
+        "reactive",
+        2,
+        1445,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 7.168062200956932,
+      "ref": 31.875
+    },
+    {
+      "candidate": 14.649910233393177,
+      "exposure_difference": 4.440892098500626e-15,
+      "key": [
+        "wide",
+        "variable",
+        "reactive",
+        2,
+        1445,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -10.82954182140134,
+      "ref": 25.479452054794518
+    },
+    {
+      "candidate": 6.625766871165644,
+      "exposure_difference": 1.199040866595169e-14,
+      "key": [
+        "close",
+        "wide",
+        "reactive",
+        4,
+        1042,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 2.425766871165644,
+      "ref": 4.2
+    },
+    {
+      "candidate": 0.0,
+      "exposure_difference": -7.105427357601002e-15,
+      "key": [
+        "close",
+        "wide",
+        "reactive",
+        4,
+        1042,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -31.26436781609195,
+      "ref": 31.26436781609195
+    },
+    {
+      "candidate": 11.866028708133971,
+      "exposure_difference": -0.18819776714513303,
+      "key": [
+        "close",
+        "wide",
+        "reactive",
+        4,
+        1043,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -8.344497607655502,
+      "ref": 20.210526315789473
+    },
+    {
+      "candidate": 10.290037831021436,
+      "exposure_difference": -0.05044136191678128,
+      "key": [
+        "close",
+        "wide",
+        "reactive",
+        4,
+        1043,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 16.650461859289987,
+      "ref": -6.360424028268551
+    },
+    {
+      "candidate": 14.909819639278556,
+      "exposure_difference": 1.199040866595169e-14,
+      "key": [
+        "close",
+        "wide",
+        "reactive",
+        4,
+        1044,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 9.209819639278557,
+      "ref": 5.7
+    },
+    {
+      "candidate": 14.23728813559322,
+      "exposure_difference": 0.5758091993185761,
+      "key": [
+        "close",
+        "wide",
+        "reactive",
+        4,
+        1044,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 4.015823058932233,
+      "ref": 10.221465076660987
+    },
+    {
+      "candidate": 8.4,
+      "exposure_difference": 0.0,
+      "key": [
+        "close",
+        "wide",
+        "reactive",
+        4,
+        1045,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 6.300000000000001,
+      "ref": 2.1
+    },
+    {
+      "candidate": 19.71014492753623,
+      "exposure_difference": -6.661338147750939e-16,
+      "key": [
+        "close",
+        "wide",
+        "reactive",
+        4,
+        1045,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 9.100388829975257,
+      "ref": 10.609756097560973
+    },
+    {
+      "candidate": -6.3,
+      "exposure_difference": 0.07749999999999557,
+      "key": [
+        "close",
+        "tight",
+        "predictive",
+        5,
+        1142,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 0.9000000000000004,
+      "ref": -7.2
+    },
+    {
+      "candidate": -8.141592920353983,
+      "exposure_difference": 0.05660750482029164,
+      "key": [
+        "close",
+        "tight",
+        "predictive",
+        5,
+        1142,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 3.9254461857912677,
+      "ref": -12.06703910614525
+    },
+    {
+      "candidate": -8.4,
+      "exposure_difference": -0.026249999999998552,
+      "key": [
+        "close",
+        "tight",
+        "predictive",
+        5,
+        1143,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -7.800000000000001,
+      "ref": -0.6
+    },
+    {
+      "candidate": -7.8,
+      "exposure_difference": -6.439293542825908e-15,
+      "key": [
+        "close",
+        "tight",
+        "predictive",
+        5,
+        1143,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 1.3011235955056177,
+      "ref": -9.101123595505618
+    },
+    {
+      "candidate": -4.2,
+      "exposure_difference": -1.3100631690576847e-14,
+      "key": [
+        "close",
+        "tight",
+        "predictive",
+        5,
+        1144,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 9.155155482815058,
+      "ref": -13.355155482815057
+    },
+    {
+      "candidate": -11.01338432122371,
+      "exposure_difference": 1.2212453270876722e-14,
+      "key": [
+        "close",
+        "tight",
+        "predictive",
+        5,
+        1144,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -1.7133843212237085,
+      "ref": -9.3
+    },
+    {
+      "candidate": -6.6,
+      "exposure_difference": 0.004999999999999782,
+      "key": [
+        "close",
+        "tight",
+        "predictive",
+        5,
+        1145,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 2.0999999999999996,
+      "ref": -8.7
+    },
+    {
+      "candidate": -23.77708978328173,
+      "exposure_difference": 9.103828801926284e-15,
+      "key": [
+        "close",
+        "tight",
+        "predictive",
+        5,
+        1145,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -18.67708978328173,
+      "ref": -5.1
+    },
+    {
+      "candidate": 16.619144602851325,
+      "exposure_difference": 0.24166666666666903,
+      "key": [
+        "close",
+        "patient",
+        "center",
+        4,
+        1242,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 5.019144602851325,
+      "ref": 11.6
+    },
+    {
+      "candidate": 6.3,
+      "exposure_difference": -0.048750000000009064,
+      "key": [
+        "close",
+        "patient",
+        "center",
+        4,
+        1242,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -10.040425531914892,
+      "ref": 16.340425531914892
+    },
+    {
+      "candidate": 33.170731707317074,
+      "exposure_difference": -5.773159728050814e-15,
+      "key": [
+        "close",
+        "patient",
+        "center",
+        4,
+        1243,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 17.13929752264124,
+      "ref": 16.031434184675835
+    },
+    {
+      "candidate": 17.4,
+      "exposure_difference": 2.220446049250313e-15,
+      "key": [
+        "close",
+        "patient",
+        "center",
+        4,
+        1243,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -1.4852459016393453,
+      "ref": 18.885245901639344
+    },
+    {
+      "candidate": 20.606060606060606,
+      "exposure_difference": 0.20018939393939328,
+      "key": [
+        "close",
+        "patient",
+        "center",
+        4,
+        1244,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 21.506060606060604,
+      "ref": -0.9
+    },
+    {
+      "candidate": 21.030927835051543,
+      "exposure_difference": 0.12615384615384917,
+      "key": [
+        "close",
+        "patient",
+        "center",
+        4,
+        1244,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -1.86137985725615,
+      "ref": 22.892307692307693
+    },
+    {
+      "candidate": 24.80243161094225,
+      "exposure_difference": 1.7763568394002505e-15,
+      "key": [
+        "close",
+        "patient",
+        "center",
+        4,
+        1245,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -4.978590286867966,
+      "ref": 29.781021897810216
+    },
+    {
+      "candidate": 20.14814814814815,
+      "exposure_difference": -4.440892098500626e-16,
+      "key": [
+        "close",
+        "patient",
+        "center",
+        4,
+        1245,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 1.7282835883287362,
+      "ref": 18.419864559819413
+    },
+    {
+      "candidate": -19.223300970873787,
+      "exposure_difference": -1.9984014443252818e-15,
+      "key": [
+        "close",
+        "reactive",
+        "rhythm",
+        5,
+        1342,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -6.250327997900815,
+      "ref": -12.972972972972972
+    },
+    {
+      "candidate": -34.723404255319146,
+      "exposure_difference": -4.6629367034256575e-15,
+      "key": [
+        "close",
+        "reactive",
+        "rhythm",
+        5,
+        1342,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -14.47526529750277,
+      "ref": -20.248138957816376
+    },
+    {
+      "candidate": -8.1,
+      "exposure_difference": -1.2878587085651816e-14,
+      "key": [
+        "close",
+        "reactive",
+        "rhythm",
+        5,
+        1343,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 5.256521739130434,
+      "ref": -13.356521739130434
+    },
+    {
+      "candidate": -7.8,
+      "exposure_difference": -1.1546319456101628e-14,
+      "key": [
+        "close",
+        "reactive",
+        "rhythm",
+        5,
+        1343,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 10.455033557046978,
+      "ref": -18.25503355704698
+    },
+    {
+      "candidate": -11.178082191780822,
+      "exposure_difference": 0.13953488372093237,
+      "key": [
+        "close",
+        "reactive",
+        "rhythm",
+        5,
+        1344,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 25.65912711054476,
+      "ref": -36.83720930232558
+    },
+    {
+      "candidate": -5.1,
+      "exposure_difference": -0.11625000000000563,
+      "key": [
+        "close",
+        "reactive",
+        "rhythm",
+        5,
+        1344,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 10.683365570599612,
+      "ref": -15.783365570599612
+    },
+    {
+      "candidate": -9.677419354838708,
+      "exposure_difference": -0.13709677419354716,
+      "key": [
+        "close",
+        "reactive",
+        "rhythm",
+        5,
+        1345,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 3.1225806451612925,
+      "ref": -12.8
+    },
+    {
+      "candidate": -11.012145748987853,
+      "exposure_difference": -0.048582995951423014,
+      "key": [
+        "close",
+        "reactive",
+        "rhythm",
+        5,
+        1345,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 2.503212612786891,
+      "ref": -13.515358361774744
+    },
+    {
+      "candidate": 26.033898305084747,
+      "exposure_difference": 0.1352313167259811,
+      "key": [
+        "close",
+        "variable",
+        "reactive",
+        2,
+        1442,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -0.442970022317386,
+      "ref": 26.476868327402133
+    },
+    {
+      "candidate": 50.68322981366459,
+      "exposure_difference": -0.014751552795038814,
+      "key": [
+        "close",
+        "variable",
+        "reactive",
+        2,
+        1442,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 26.397515527950304,
+      "ref": 24.285714285714285
+    },
+    {
+      "candidate": 20.658227848101266,
+      "exposure_difference": 1.5543122344752192e-15,
+      "key": [
+        "close",
+        "variable",
+        "reactive",
+        2,
+        1443,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -4.841772151898734,
+      "ref": 25.5
+    },
+    {
+      "candidate": 39.230769230769226,
+      "exposure_difference": 1.3322676295501878e-15,
+      "key": [
+        "close",
+        "variable",
+        "reactive",
+        2,
+        1443,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -4.173486088379711,
+      "ref": 43.40425531914894
+    },
+    {
+      "candidate": 39.04306220095693,
+      "exposure_difference": -0.10526315789473961,
+      "key": [
+        "close",
+        "variable",
+        "reactive",
+        2,
+        1444,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 3.5648013313917133,
+      "ref": 35.47826086956522
+    },
+    {
+      "candidate": 12.81004709576138,
+      "exposure_difference": -0.03453689167974383,
+      "key": [
+        "close",
+        "variable",
+        "reactive",
+        2,
+        1444,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -16.64843665875125,
+      "ref": 29.45848375451263
+    },
+    {
+      "candidate": 21.305483028720623,
+      "exposure_difference": -0.06788511749347559,
+      "key": [
+        "close",
+        "variable",
+        "reactive",
+        2,
+        1445,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 5.938251390302545,
+      "ref": 15.367231638418078
+    },
+    {
+      "candidate": 26.579804560260584,
+      "exposure_difference": -4.440892098500626e-16,
+      "key": [
+        "close",
+        "variable",
+        "reactive",
+        2,
+        1445,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 2.504569450542718,
+      "ref": 24.075235109717866
+    },
+    {
+      "candidate": 12.653778558875219,
+      "exposure_difference": 1.7763568394002505e-15,
+      "key": [
+        "variable",
+        "wide",
+        "reactive",
+        4,
+        1042,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -6.077928758197951,
+      "ref": 18.73170731707317
+    },
+    {
+      "candidate": 11.147540983606557,
+      "exposure_difference": -6.439293542825908e-15,
+      "key": [
+        "variable",
+        "wide",
+        "reactive",
+        4,
+        1042,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -7.066744730679154,
+      "ref": 18.21428571428571
+    },
+    {
+      "candidate": 29.774436090225564,
+      "exposure_difference": 0.3112499999999976,
+      "key": [
+        "variable",
+        "wide",
+        "reactive",
+        4,
+        1043,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 28.874436090225565,
+      "ref": 0.9
+    },
+    {
+      "candidate": 23.652173913043477,
+      "exposure_difference": 0.09733124018838091,
+      "key": [
+        "variable",
+        "wide",
+        "reactive",
+        4,
+        1043,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 10.842126817282097,
+      "ref": 12.81004709576138
+    },
+    {
+      "candidate": 17.560975609756095,
+      "exposure_difference": 6.661338147750939e-16,
+      "key": [
+        "variable",
+        "wide",
+        "reactive",
+        4,
+        1044,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -0.764147542953264,
+      "ref": 18.32512315270936
+    },
+    {
+      "candidate": 15.966735966735966,
+      "exposure_difference": 7.327471962526033e-15,
+      "key": [
+        "variable",
+        "wide",
+        "reactive",
+        4,
+        1044,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 4.864695150409435,
+      "ref": 11.10204081632653
+    },
+    {
+      "candidate": 15.9375,
+      "exposure_difference": -2.220446049250313e-16,
+      "key": [
+        "variable",
+        "wide",
+        "reactive",
+        4,
+        1045,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 0.45362903225806583,
+      "ref": 15.483870967741934
+    },
+    {
+      "candidate": 18.25503355704698,
+      "exposure_difference": -6.661338147750939e-16,
+      "key": [
+        "variable",
+        "wide",
+        "reactive",
+        4,
+        1045,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 30.98587835076014,
+      "ref": -12.730844793713162
+    },
+    {
+      "candidate": -8.1,
+      "exposure_difference": 0.26624999999999455,
+      "key": [
+        "variable",
+        "tight",
+        "predictive",
+        5,
+        1142,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -6.3,
+      "ref": -1.8
+    },
+    {
+      "candidate": -3.9,
+      "exposure_difference": 0.07138888888888428,
+      "key": [
+        "variable",
+        "tight",
+        "predictive",
+        5,
+        1142,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 4.584848484848484,
+      "ref": -8.484848484848484
+    },
+    {
+      "candidate": -15.307517084282457,
+      "exposure_difference": 1.1324274851176597e-14,
+      "key": [
+        "variable",
+        "tight",
+        "predictive",
+        5,
+        1143,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -8.407517084282457,
+      "ref": -6.9
+    },
+    {
+      "candidate": -15.621301775147929,
+      "exposure_difference": -0.07297830374752334,
+      "key": [
+        "variable",
+        "tight",
+        "predictive",
+        5,
+        1143,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -12.921301775147928,
+      "ref": -2.7
+    },
+    {
+      "candidate": -14.090019569471623,
+      "exposure_difference": 1.2212453270876722e-14,
+      "key": [
+        "variable",
+        "tight",
+        "predictive",
+        5,
+        1144,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -12.290019569471623,
+      "ref": -1.8
+    },
+    {
+      "candidate": 1.2,
+      "exposure_difference": 0.0,
+      "key": [
+        "variable",
+        "tight",
+        "predictive",
+        5,
+        1144,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 6.3,
+      "ref": -5.1
+    },
+    {
+      "candidate": -6.9,
+      "exposure_difference": 0.0,
+      "key": [
+        "variable",
+        "tight",
+        "predictive",
+        5,
+        1145,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 0.5999999999999996,
+      "ref": -7.5
+    },
+    {
+      "candidate": -7.5,
+      "exposure_difference": 0.028749999999998388,
+      "key": [
+        "variable",
+        "tight",
+        "predictive",
+        5,
+        1145,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -3.0,
+      "ref": -4.5
+    },
+    {
+      "candidate": 15.641547861507128,
+      "exposure_difference": -0.01348435406082793,
+      "key": [
+        "variable",
+        "patient",
+        "center",
+        4,
+        1242,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 1.8125515789792477,
+      "ref": 13.82899628252788
+    },
+    {
+      "candidate": 18.932714617169374,
+      "exposure_difference": 2.220446049250313e-16,
+      "key": [
+        "variable",
+        "patient",
+        "center",
+        4,
+        1242,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -0.6826699982152391,
+      "ref": 19.615384615384613
+    },
+    {
+      "candidate": 37.95348837209303,
+      "exposure_difference": 0.4520725388601009,
+      "key": [
+        "variable",
+        "patient",
+        "center",
+        4,
+        1243,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 27.383540185564527,
+      "ref": 10.569948186528498
+    },
+    {
+      "candidate": 17.620253164556964,
+      "exposure_difference": 8.881784197001252e-16,
+      "key": [
+        "variable",
+        "patient",
+        "center",
+        4,
+        1243,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 2.969090373859288,
+      "ref": 14.651162790697676
+    },
+    {
+      "candidate": 22.541436464088395,
+      "exposure_difference": -0.22375690607734922,
+      "key": [
+        "variable",
+        "patient",
+        "center",
+        4,
+        1244,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -5.990032067380135,
+      "ref": 28.53146853146853
+    },
+    {
+      "candidate": -0.3,
+      "exposure_difference": 0.03916666666666824,
+      "key": [
+        "variable",
+        "patient",
+        "center",
+        4,
+        1244,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -17.3,
+      "ref": 17.0
+    },
+    {
+      "candidate": 31.505791505791503,
+      "exposure_difference": -4.218847493575595e-15,
+      "key": [
+        "variable",
+        "patient",
+        "center",
+        4,
+        1245,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 12.875654519490134,
+      "ref": 18.63013698630137
+    },
+    {
+      "candidate": 10.746268656716419,
+      "exposure_difference": 5.329070518200751e-15,
+      "key": [
+        "variable",
+        "patient",
+        "center",
+        4,
+        1245,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -24.483089141448723,
+      "ref": 35.22935779816514
+    },
+    {
+      "candidate": -12.492113564668768,
+      "exposure_difference": 1.3100631690576847e-14,
+      "key": [
+        "variable",
+        "reactive",
+        "rhythm",
+        5,
+        1342,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -7.092113564668768,
+      "ref": -5.4
+    },
+    {
+      "candidate": -22.11382113821138,
+      "exposure_difference": 0.0436137071651066,
+      "key": [
+        "variable",
+        "reactive",
+        "rhythm",
+        5,
+        1342,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -9.403540764379606,
+      "ref": -12.710280373831775
+    },
+    {
+      "candidate": -9.0,
+      "exposure_difference": 0.0,
+      "key": [
+        "variable",
+        "reactive",
+        "rhythm",
+        5,
+        1343,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -3.5999999999999996,
+      "ref": -5.4
+    },
+    {
+      "candidate": -5.7,
+      "exposure_difference": -1.3100631690576847e-14,
+      "key": [
+        "variable",
+        "reactive",
+        "rhythm",
+        5,
+        1343,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 6.026384364820845,
+      "ref": -11.726384364820845
+    },
+    {
+      "candidate": -3.3,
+      "exposure_difference": 0.0,
+      "key": [
+        "variable",
+        "reactive",
+        "rhythm",
+        5,
+        1344,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 0.6000000000000001,
+      "ref": -3.9
+    },
+    {
+      "candidate": -22.132564841498557,
+      "exposure_difference": 6.994405055138486e-15,
+      "key": [
+        "variable",
+        "reactive",
+        "rhythm",
+        5,
+        1344,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -12.658880630972241,
+      "ref": -9.473684210526315
+    },
+    {
+      "candidate": -5.7,
+      "exposure_difference": -0.03874999999999784,
+      "key": [
+        "variable",
+        "reactive",
+        "rhythm",
+        5,
+        1345,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -0.6000000000000005,
+      "ref": -5.1
+    },
+    {
+      "candidate": -6.9,
+      "exposure_difference": 0.0,
+      "key": [
+        "variable",
+        "reactive",
+        "rhythm",
+        5,
+        1345,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 0.5999999999999996,
+      "ref": -7.5
+    },
+    {
+      "candidate": 29.65250965250965,
+      "exposure_difference": 0.15846153846153443,
+      "key": [
+        "variable",
+        "variable",
+        "reactive",
+        2,
+        1442,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 18.944817344817345,
+      "ref": 10.707692307692307
+    },
+    {
+      "candidate": 45.58659217877094,
+      "exposure_difference": -0.022346368715082665,
+      "key": [
+        "variable",
+        "variable",
+        "reactive",
+        2,
+        1442,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -13.118443792452076,
+      "ref": 58.70503597122302
+    },
+    {
+      "candidate": 14.854932301740812,
+      "exposure_difference": 5.995204332975845e-15,
+      "key": [
+        "variable",
+        "variable",
+        "reactive",
+        2,
+        1443,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -19.430781983973475,
+      "ref": 34.285714285714285
+    },
+    {
+      "candidate": 47.719298245614034,
+      "exposure_difference": -5.218048215738236e-15,
+      "key": [
+        "variable",
+        "variable",
+        "reactive",
+        2,
+        1443,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 15.968325482968122,
+      "ref": 31.75097276264591
+    },
+    {
+      "candidate": 16.22266401590457,
+      "exposure_difference": -0.06759443339960214,
+      "key": [
+        "variable",
+        "variable",
+        "reactive",
+        2,
+        1444,
+        0,
+        "close"
+      ],
+      "net_dps_difference": -3.6313505826355765,
+      "ref": 19.854014598540147
+    },
+    {
+      "candidate": 23.859649122807017,
+      "exposure_difference": 0.3115079365079384,
+      "key": [
+        "variable",
+        "variable",
+        "reactive",
+        2,
+        1444,
+        1,
+        "close"
+      ],
+      "net_dps_difference": 7.669172932330827,
+      "ref": 16.19047619047619
+    },
+    {
+      "candidate": 19.29078014184397,
+      "exposure_difference": 4.218847493575595e-15,
+      "key": [
+        "variable",
+        "variable",
+        "reactive",
+        2,
+        1445,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -12.584219858156029,
+      "ref": 31.875
+    },
+    {
+      "candidate": 21.81818181818182,
+      "exposure_difference": -4.440892098500626e-16,
+      "key": [
+        "variable",
+        "variable",
+        "reactive",
+        2,
+        1445,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 2.5011086474501134,
+      "ref": 19.317073170731707
+    }
+  ],
+  "matched_valid": 240,
+  "paired_cluster_mean": -1.224259820554551,
+  "promotion_allowed": false,
+  "quality": {
+    "candidate": {
+      "damage_per_exposure": 42.40264784356092,
+      "damage_per_total": 41.0418181966771,
+      "exposure_share": 0.9679069653408336,
+      "invalid": 0,
+      "net_per_total": 4.095355622206059,
+      "termination": {
+        "elimination": 188,
+        "timeout": 52
+      },
+      "total": 240,
+      "valid": 240,
+      "valid_time": 3059.08
+    },
+    "reference": {
+      "damage_per_exposure": 41.93735528796068,
+      "damage_per_total": 40.17745819177359,
+      "exposure_share": 0.9580350958208298,
+      "invalid": 0,
+      "net_per_total": 4.160042220536332,
+      "termination": {
+        "elimination": 183,
+        "timeout": 57
+      },
+      "total": 240,
+      "valid": 240,
+      "valid_time": 3031.7
+    }
+  },
+  "unmatched_or_invalid": 0
+}

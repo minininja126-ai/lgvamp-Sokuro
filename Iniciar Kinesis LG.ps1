@@ -15,7 +15,7 @@ if($LASTEXITCODE -ne 0){
   }
   if($LASTEXITCODE -ne 0){throw 'Docker Desktop ainda nao esta pronto.'}
 }
-$name='kinesis-lg-v1'
+$name='kinesis-lg-v8-duel'
 $exists=(& $docker ps -a --filter "name=^/$name$" --format '{{.Names}}') -contains $name
 if(!$exists){
   $data=Join-Path $root 'data'
@@ -29,9 +29,13 @@ if(!$exists){
   foreach($f in 'duelbot.py','botmode.py','powerups.py'){$x=Join-Path $root $f;$m+=@('-v',"$($x):/ql/minqlx-plugins/$($f):ro")}
   $f=Join-Path $root 'lg_vamp_bobby.factories';$m+=@('-v',"$($f):/ql/baseq3/scripts/lg_vamp_bobby.factories:ro")
   $f=Join-Path $root 'mappool_bobby_lg.txt';$m+=@('-v',"$($f):/ql/baseq3/mappool_bobby_lg.txt:ro")
-  & $docker run -d --name $name --memory 768m --cpus 2 -e LAB_MAP=thunderstruck -e BOBBY_SAVE=/kinesis/config.json -e BOBBY_RUN=kinesis_lg_v1 -e DUEL_MIND=0 -p 127.0.0.1:27972:27970/udp @m --entrypoint /bin/bash qlbot:b736ae0 /kinesis/entrypoint.sh +set net_port 27970 +set sv_master 0 +set sv_hostname 'Kinesis LG Vamp' +set sv_maxclients 2 +set g_maxclients 2
+  & $docker run -d --name $name --label "com.kinesis.candidate.root=$root" --memory 768m --cpus 2 -e LAB_MAP=thunderstruck -e BOBBY_SAVE=/kinesis/config.json -e BOBBY_RUN=kinesis_lg_v8_duel -e DUEL_MIND=0 -p 127.0.0.1:27980:27970/udp @m --entrypoint /bin/bash qlbot:b736ae0 /kinesis/entrypoint.sh +set net_port 27970 +set sv_master 0 +set sv_hostname 'Kinesis LG Vamp V8' +set sv_maxclients 2 +set g_maxclients 2
   if($LASTEXITCODE -ne 0){throw 'Nao foi possivel criar a sala.'}
 } else {
+  $owner=(& $docker inspect --format '{{index .Config.Labels "com.kinesis.candidate.root"}}' $name)
+  if($LASTEXITCODE -ne 0 -or !$owner -or $owner.TrimEnd('\') -ine $root.TrimEnd('\')){
+    throw 'A sala candidata existente pertence a outra pasta. Nenhum servidor foi alterado.'
+  }
   & $docker start $name
   if($LASTEXITCODE -ne 0){throw 'Nao foi possivel iniciar a sala.'}
 }
@@ -42,6 +46,6 @@ for($i=0;$i -lt 45;$i++){
   if($log -match 'brain ready' -and $log -match 'KinesisLG added'){$ready=$true;break}
 }
 if(!$ready){Write-Host 'Servidor iniciado; ainda esperando log de prontidao.'; & $docker logs --tail 20 $name}
-Write-Host 'Console do Quake Live: connect 127.0.0.1:27972'
-if(!$NoGame){Start-Process 'steam://run/282440//+connect%20127.0.0.1:27972/'}
+Write-Host 'KINESIS V8 (preserva V5, V6 e V7). Console: connect 127.0.0.1:27980'
+if(!$NoGame){Start-Process 'steam://run/282440//+connect%20127.0.0.1:27980/'}
 

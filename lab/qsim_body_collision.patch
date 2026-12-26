@@ -1,0 +1,93 @@
+--- a/game/engine/sim_api.c
++++ b/game/engine/sim_api.c
+@@ -211,10 +211,47 @@
+ API int qsim_version4(void) { return 4; }
+ 
+ /* ---------------- world callbacks for Pmove ---------------- */
++/* Opt-in experimental player-body collision. Keep map-only sensing unchanged.
++   Each Pmove uses the other player's last linked state (sequential stepping). */
++static playerState_t *players;
++static int nplayers;
++static int body_collision;
++static int body_reverse;
++API void qsim_body_step_reverse(int enabled) { body_reverse = enabled != 0; }
++API void qsim_body_collision(int enabled) { body_collision = enabled != 0; }
++
++static void trace_body_players(trace_t *results, const vec3_t start, const vec3_t end,
++        const vec3_t mins, const vec3_t maxs, int passEntityNum, int contentMask) {
++    int i;
++    if (!body_collision) return;
++    results->entityNum = (results->fraction < 1.0f || results->startsolid)
++                        ? ENTITYNUM_WORLD : ENTITYNUM_NONE;
++    if (!(contentMask & CONTENTS_BODY)) return;
++    for (i = 0; i < nplayers; ++i) {
++        trace_t tr;
++        clipHandle_t model;
++        qboolean startsolid;
++        vec3_t bmins = {-PLAYER_WIDTH, -PLAYER_WIDTH, MINS_Z};
++        vec3_t bmaxs = {PLAYER_WIDTH, PLAYER_WIDTH, DEFAULT_HEIGHT};
++        if (i == passEntityNum || players[i].stats[STAT_HEALTH] <= 0) continue;
++        if (players[i].pm_flags & PMF_DUCKED) bmaxs[2] = CROUCH_HEIGHT;
++        model = CM_TempBoxModel(bmins, bmaxs, qfalse);
++        CM_TransformedBoxTrace(&tr, start, end, mins, maxs, model, contentMask,
++                               players[i].origin, no_angles, qfalse);
++        tr.entityNum = i;
++        startsolid = results->startsolid || tr.startsolid;
++        if (tr.allsolid || tr.fraction < results->fraction) *results = tr;
++        else if (tr.startsolid) results->entityNum = i;
++        results->startsolid = startsolid;
++    }
++}
++API int qsim_body_ducked(int i) {
++    return i >= 0 && i < nplayers && (players[i].pm_flags & PMF_DUCKED) != 0;
++}
+ static void sim_trace(trace_t *results, const vec3_t start, const vec3_t mins, const vec3_t maxs,
+                       const vec3_t end, int passEntityNum, int contentMask) {
+-    (void)passEntityNum;
+     world_trace(results, start, end, mins, maxs, contentMask);
++    trace_body_players(results, start, end, mins, maxs, passEntityNum, contentMask);
+ }
+ static int sim_pointcontents(const vec3_t point, int passEntityNum) {
+     (void)passEntityNum;
+@@ -224,8 +261,6 @@
+ static void touch_triggers(playerState_t *ps);
+ 
+ /* ---------------- players ---------------- */
+-static playerState_t *players;
+-static int nplayers;
+ 
+ API const char *qsim_error(void) { return err_msg; }
+ 
+@@ -262,6 +297,7 @@
+     playerState_t *ps = &players[i];
+     memset(ps, 0, sizeof(*ps));
+     ps->pm_type = PM_NORMAL;
++    ps->clientNum = body_collision ? i : 0;
+     ps->gravity = 800;
+     ps->speed = 320;
+     ps->stats[STAT_HEALTH] = 100;
+@@ -291,12 +327,14 @@
+  * moves: n x 3 signed bytes (forward, right, up: -127..127); angles: n x 2 floats (pitch, yaw, degrees).
+  */
+ API void qsim_step(int n, const signed char *moves, const float *angles, int msec) {
+-    int i;
++    int i, k, count = n < nplayers ? n : nplayers;
+     pmove_t pm;
+-    for (i = 0; i < n && i < nplayers; i++) {
++    for (k = 0; k < count; k++) {
++        i = body_collision && body_reverse ? count - 1 - k : k;
+         playerState_t *ps = &players[i];
+         memset(&pm, 0, sizeof(pm));
+         pm.ps = ps;
++        ps->clientNum = body_collision ? i : 0;
+         pm.cmd.serverTime = ps->commandTime + msec;
+         pm.cmd.forwardmove = moves[i * 3 + 0];
+         pm.cmd.rightmove = moves[i * 3 + 1];
+@@ -336,6 +374,7 @@
+     ps = &players[i];
+     memset(&pm, 0, sizeof(pm));
+     pm.ps = ps;
++    ps->clientNum = body_collision ? i : 0;
+     pm.cmd.serverTime = ps->commandTime + msec;
+     pm.cmd.forwardmove = move[0];
+     pm.cmd.rightmove = move[1];

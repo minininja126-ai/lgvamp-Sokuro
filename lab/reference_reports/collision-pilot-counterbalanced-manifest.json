@@ -1,0 +1,5065 @@
+{
+  "backend": "qsim_body_collision_counterbalanced_unvalidated",
+  "files": {
+    "adapter_sha256": "802b26b0a1d5350eae1d483dce5b1bb5698ef98e477c3c8802fe6ef006656d3c",
+    "bsp_sha256": "dde920a4c1940cf98a59fa52e3ea281997765d2222574431cdf255026b81664b",
+    "core_sha256": "98d1420cb7c42058d3f8812521f69e87de7bee738bc3ebe5bfefcab2642d7660",
+    "qsim_sha256": "c7e93a3eb0373297b2457425e1894def338debeebebc20da58386275d66ef0a8",
+    "runner_sha256": "f558119813e5e49e3a1637853204797073cbd604fdc4ffdeed2c6067a5d03ca0",
+    "v5_sha256": "5c40bf944533d470f2c8e918db6956b25f372004fdb8487b80e008adb6aae7c3",
+    "v6_sha256": "0c187663b761bca1f73d0edce622315a3072f9d2c0305386ddb4c90f7df67531"
+  },
+  "holdout": {
+    "aim": "holdout",
+    "seed_start": 10042,
+    "status": "reserved/not accessed; requires native engine and frozen integrated candidate"
+  },
+  "promotion_allowed": false,
+  "schema": 1,
+  "scope": "Duel development only; no engine equivalence",
+  "seconds": 20.0,
+  "seed": 42,
+  "suite": "pilot",
+  "tasks": [
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "06c5009eed55a6f2",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4253,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4275,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 42,
+      "side": 0,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "db0fb5d65f92ff29",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4253,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4275,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 42,
+      "side": 0,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "8f004c385622a4bf",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4253,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4275,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 42,
+      "side": 1,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "34474b2ae4029faa",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4253,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4275,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 42,
+      "side": 1,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "3538260316a3cb88",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4354,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4376,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 43,
+      "side": 0,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "4da43f2ba242843a",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4354,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4376,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 43,
+      "side": 0,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "61e7edf36202a4e5",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4354,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4376,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 43,
+      "side": 1,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "8d0dcf1b7c21dd8a",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4354,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4376,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 43,
+      "side": 1,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "9a83d300c789724b",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14353,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14375,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 142,
+      "side": 0,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "4ac2fce40bdbeb14",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14353,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14375,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 142,
+      "side": 0,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "cdf6711470210ea3",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14353,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14375,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 142,
+      "side": 1,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "9f151726e8ef5358",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14353,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14375,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 142,
+      "side": 1,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "df5d458b2a9f3ec2",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14454,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14476,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 143,
+      "side": 0,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "5e42a6aa4571727b",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14454,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14476,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 143,
+      "side": 0,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "8781c498d38e7eba",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14454,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14476,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 143,
+      "side": 1,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "223cd5cf2a7e7636",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14454,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14476,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 143,
+      "side": 1,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "0e305f033ae0df98",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24453,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24475,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 242,
+      "side": 0,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "8cf79e61134ba741",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24453,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24475,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 242,
+      "side": 0,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "74fe08aab7e95681",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24453,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24475,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 242,
+      "side": 1,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "4e51fdb375ac0bdd",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24453,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24475,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 242,
+      "side": 1,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "dc80511b689db99d",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24554,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24576,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 243,
+      "side": 0,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "896e0f73ad3ca2a9",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24554,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24576,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 243,
+      "side": 0,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "be4ffe5f9c1772fd",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24554,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24576,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 243,
+      "side": 1,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "f712c26ce2311805",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24554,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24576,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 243,
+      "side": 1,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "736c44fc296871fc",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34553,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34575,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 342,
+      "side": 0,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "34f87fdc8b934304",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34553,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34575,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 342,
+      "side": 0,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "759268793542c4b8",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34553,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34575,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 342,
+      "side": 1,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "a9f0ee863a00fac7",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34553,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34575,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 342,
+      "side": 1,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "65787fa4127d5156",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34654,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34676,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 343,
+      "side": 0,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "07cab0800bf0c4fc",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34654,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34676,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 343,
+      "side": 0,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "a323daf6cc968b99",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34654,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34676,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 343,
+      "side": 1,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "14c60a6013435b0a",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34654,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34676,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 343,
+      "side": 1,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "3a7508878992c6ff",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44653,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44675,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 442,
+      "side": 0,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "68fa1e5e5a509843",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44653,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44675,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 442,
+      "side": 0,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "ae45b9bcd0374df8",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44653,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44675,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 442,
+      "side": 1,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "a1c1c96264b5943f",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44653,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44675,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 442,
+      "side": 1,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "b9d69bd0db75eb2d",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44754,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44776,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 443,
+      "side": 0,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "699f1a3c80521c09",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44754,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44776,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 443,
+      "side": 0,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "1c67b73f2d63c181",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44754,
+          "style": "tight",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44776,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 443,
+      "side": 1,
+      "style": "tight",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "5fc1d9608218bc74",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44754,
+          "style": "tight",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44776,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 443,
+      "side": 1,
+      "style": "tight",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "28fe4cb04bdc0382",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4253,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4275,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 42,
+      "side": 0,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "0a63e23bfcc7b480",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4253,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4275,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 42,
+      "side": 0,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "1eeb0e223245cc5d",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4253,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4275,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 42,
+      "side": 1,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "3e3b50322002b581",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4253,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4275,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 42,
+      "side": 1,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "f6dad1cc2b8dd5fd",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4354,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4376,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 43,
+      "side": 0,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "fbdde304d05dfc12",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4354,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4376,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 43,
+      "side": 0,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "50d43fa0965b13f4",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4354,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4376,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 43,
+      "side": 1,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "ffb768b8c6bee45a",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4354,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4376,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 43,
+      "side": 1,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "455bd5ab867a1275",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14353,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14375,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 142,
+      "side": 0,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "a967604ca7a60677",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14353,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14375,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 142,
+      "side": 0,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "2dc5cfc35a0222bc",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14353,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14375,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 142,
+      "side": 1,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "65682c51d0cc7eec",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14353,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14375,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 142,
+      "side": 1,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "36042bea6ad6be04",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14454,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14476,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 143,
+      "side": 0,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "7b542b913174e929",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14454,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14476,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 143,
+      "side": 0,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "691e79acea1fe8b7",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14454,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14476,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 143,
+      "side": 1,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "e2ad586b9b14ba0a",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14454,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14476,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 143,
+      "side": 1,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "f211206aca19f998",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24453,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24475,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 242,
+      "side": 0,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "0a5188f17fc9ab47",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24453,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24475,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 242,
+      "side": 0,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "1e45bd3c57041e90",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24453,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24475,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 242,
+      "side": 1,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "3a5e62496658ee52",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24453,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24475,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 242,
+      "side": 1,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "9a46adacc8b7f190",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24554,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24576,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 243,
+      "side": 0,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "51410b78a1ca242a",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24554,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24576,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 243,
+      "side": 0,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "02894cdcc0ae4609",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24554,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24576,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 243,
+      "side": 1,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "e1e3ec15de1d9e37",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24554,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24576,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 243,
+      "side": 1,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "d4b2b6cb1ef60015",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34553,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34575,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 342,
+      "side": 0,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "808263733e656d90",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34553,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34575,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 342,
+      "side": 0,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "ba38e5bd68717dd0",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34553,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34575,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 342,
+      "side": 1,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "9a24386e669de18f",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34553,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34575,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 342,
+      "side": 1,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "b395db93c6e62d7f",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34654,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34676,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 343,
+      "side": 0,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "87f74e2a20f3526c",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34654,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34676,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 343,
+      "side": 0,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "524d18bd3dafdcfa",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34654,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34676,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 343,
+      "side": 1,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "20df7f424909927e",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34654,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34676,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 343,
+      "side": 1,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "9600c246ebc5e702",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44653,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44675,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 442,
+      "side": 0,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "652b6a25822cf41d",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44653,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44675,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 442,
+      "side": 0,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "af85d77996c18435",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44653,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44675,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 442,
+      "side": 1,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "aea2014d4c1159e0",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44653,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44675,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 442,
+      "side": 1,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "ecd573814873f16e",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44754,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44776,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 443,
+      "side": 0,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "5de289f9d4bf7931",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44754,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44776,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 443,
+      "side": 0,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "9937c339212dc072",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44754,
+          "style": "reactive",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44776,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 443,
+      "side": 1,
+      "style": "reactive",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "1b47413de4e7239c",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44754,
+          "style": "reactive",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44776,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 443,
+      "side": 1,
+      "style": "reactive",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "4d17adb6c148876e",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4253,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4275,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 42,
+      "side": 0,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "d68c9c5db2b9f79e",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4253,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4275,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 42,
+      "side": 0,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "72a559f10784eaf2",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4253,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4275,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 42,
+      "side": 1,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "320ce98b0c48fb9e",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4253,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4275,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 42,
+      "side": 1,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "8f9303e10ff7234d",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4354,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4376,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 43,
+      "side": 0,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "8522d8128a50034e",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4354,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4376,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 43,
+      "side": 0,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "f329de3867b1ef9a",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4354,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4376,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 43,
+      "side": 1,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "f8bc9a53cbe1b845",
+      "opp_aim": "reactive",
+      "opp_level": 4,
+      "opstyle": "wide",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 4354,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 4,
+          "seed": 4376,
+          "style": "wide",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 43,
+      "side": 1,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "1634ae7e19435124",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14353,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14375,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 142,
+      "side": 0,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "76e99f4ee30f3de8",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14353,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14375,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 142,
+      "side": 0,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "0f7ed3afe37fcc0e",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14353,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14375,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 142,
+      "side": 1,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "84c7938ca7da1e09",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14353,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14375,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 142,
+      "side": 1,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "400ad9f251b14089",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14454,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14476,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 143,
+      "side": 0,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "9cb97ba6259bbbca",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14454,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14476,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 143,
+      "side": 0,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "8a05fa7fa1a6e99c",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14454,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14476,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 143,
+      "side": 1,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "75e5c3800285fb1f",
+      "opp_aim": "predictive",
+      "opp_level": 5,
+      "opstyle": "tight",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 14454,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "predictive",
+          "level": 5,
+          "seed": 14476,
+          "style": "tight",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 143,
+      "side": 1,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "6ea3708526cd2ac2",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24453,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24475,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 242,
+      "side": 0,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "7a8b957c54906c01",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24453,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24475,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 242,
+      "side": 0,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "865f2ce5c2b9efc9",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24453,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24475,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 242,
+      "side": 1,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "43fe1dd926479a0d",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24453,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24475,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 242,
+      "side": 1,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "10db4971e3c02ed4",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24554,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24576,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 243,
+      "side": 0,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "075134acbce83441",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24554,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24576,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 243,
+      "side": 0,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "b7b4655e4c906cde",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24554,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24576,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 243,
+      "side": 1,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "9c0c0d1294cb3d49",
+      "opp_aim": "center",
+      "opp_level": 4,
+      "opstyle": "patient",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 24554,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "center",
+          "level": 4,
+          "seed": 24576,
+          "style": "patient",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 243,
+      "side": 1,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "b7472520d9d92a2b",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34553,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34575,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 342,
+      "side": 0,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "f315b4f332ad512a",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34553,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34575,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 342,
+      "side": 0,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "15da8d6768df074e",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34553,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34575,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 342,
+      "side": 1,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "close",
+      "cohort": "development",
+      "id": "d19867c4090f0455",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34553,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34575,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 342,
+      "side": 1,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "27a6dbd92b8669fa",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34654,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34676,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 343,
+      "side": 0,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "8dd1534c976354d4",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34654,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34676,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 343,
+      "side": 0,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "b740597aebeb6e3d",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34654,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34676,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 343,
+      "side": 1,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "0f4b385fe67b8d16",
+      "opp_aim": "rhythm",
+      "opp_level": 5,
+      "opstyle": "reactive",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 34654,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "rhythm",
+          "level": 5,
+          "seed": 34676,
+          "style": "reactive",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 343,
+      "side": 1,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "1d308ed917436e71",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44653,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44675,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 442,
+      "side": 0,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "31db9a950191684b",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44653,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44675,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 442,
+      "side": 0,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "ba86cb2867f0ef62",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44653,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44675,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 442,
+      "side": 1,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "mid",
+      "cohort": "development",
+      "id": "0d331536523ca50a",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44653,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44675,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 442,
+      "side": 1,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "6576210c7b4e2dd9",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44754,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44776,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 443,
+      "side": 0,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "8e0871b81647db60",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          0,
+          1
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44754,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44776,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 443,
+      "side": 0,
+      "style": "patient",
+      "variant": "candidate"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "db191256a132e5bb",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44754,
+          "style": "patient",
+          "version": "v5"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44776,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 443,
+      "side": 1,
+      "style": "patient",
+      "variant": "reference"
+    },
+    {
+      "band": "far",
+      "cohort": "development",
+      "id": "ce2c6115d905cba2",
+      "opp_aim": "reactive",
+      "opp_level": 2,
+      "opstyle": "variable",
+      "rules": {
+        "fire_phase": [
+          1,
+          0
+        ],
+        "lg_damage": 6.0,
+        "lg_range": 768.0,
+        "lg_refire_ms": 50,
+        "max_hp": 200.0,
+        "substeps": 3,
+        "tick_ms": 25,
+        "vamp": 1.0
+      },
+      "seats": [
+        {
+          "aim": "native",
+          "level": 4,
+          "seed": 44754,
+          "style": "patient",
+          "version": "v6"
+        },
+        {
+          "aim": "reactive",
+          "level": 2,
+          "seed": 44776,
+          "style": "variable",
+          "version": "v5"
+        }
+      ],
+      "seconds": 20.0,
+      "seed": 443,
+      "side": 1,
+      "style": "patient",
+      "variant": "candidate"
+    }
+  ]
+}

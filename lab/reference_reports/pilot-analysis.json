@@ -1,0 +1,985 @@
+{
+  "backend": "qsim_unvalidated",
+  "bootstrap_percentiles": [
+    -7.442230202864524,
+    0.6027517135054978
+  ],
+  "by_opp": [
+    {
+      "aim": "center",
+      "level": 4,
+      "mean": 3.25546260035673,
+      "n": 4
+    },
+    {
+      "aim": "predictive",
+      "level": 5,
+      "mean": 0.01914716449284912,
+      "n": 12
+    },
+    {
+      "aim": "reactive",
+      "level": 2,
+      "mean": -8.830137298184194,
+      "n": 6
+    },
+    {
+      "aim": "reactive",
+      "level": 4,
+      "mean": -14.92835258376176,
+      "n": 6
+    },
+    {
+      "aim": "rhythm",
+      "level": 5,
+      "mean": -2.8713721232428147,
+      "n": 9
+    }
+  ],
+  "caution": "valid-pair summary is exploratory and conditioned on joint model validity; invalid bouts can be informative and cannot be cured by dropping them. Do not use effect or bootstrap as causal evidence.",
+  "cluster_count": 8,
+  "cluster_sd": 6.2467441169829065,
+  "excluded": [
+    {
+      "key": [
+        "tight",
+        "wide",
+        "reactive",
+        4,
+        42,
+        0,
+        "close"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "tight",
+        "wide",
+        "reactive",
+        4,
+        42,
+        1,
+        "close"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "tight",
+        "patient",
+        "center",
+        4,
+        242,
+        0,
+        "far"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "tight",
+        "patient",
+        "center",
+        4,
+        243,
+        0,
+        "close"
+      ],
+      "status": {
+        "candidate": "valid_exploratory",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "tight",
+        "patient",
+        "center",
+        4,
+        243,
+        1,
+        "close"
+      ],
+      "status": {
+        "candidate": "valid_exploratory",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "tight",
+        "reactive",
+        "rhythm",
+        5,
+        342,
+        0,
+        "close"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "valid_exploratory"
+      }
+    },
+    {
+      "key": [
+        "tight",
+        "reactive",
+        "rhythm",
+        5,
+        342,
+        1,
+        "close"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "valid_exploratory"
+      }
+    },
+    {
+      "key": [
+        "tight",
+        "variable",
+        "reactive",
+        2,
+        442,
+        0,
+        "mid"
+      ],
+      "status": {
+        "candidate": "valid_exploratory",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "tight",
+        "variable",
+        "reactive",
+        2,
+        442,
+        1,
+        "mid"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "reactive",
+        "wide",
+        "reactive",
+        4,
+        42,
+        0,
+        "close"
+      ],
+      "status": {
+        "candidate": "valid_exploratory",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "reactive",
+        "wide",
+        "reactive",
+        4,
+        42,
+        1,
+        "close"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "reactive",
+        "patient",
+        "center",
+        4,
+        242,
+        0,
+        "far"
+      ],
+      "status": {
+        "candidate": "valid_exploratory",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "reactive",
+        "patient",
+        "center",
+        4,
+        243,
+        0,
+        "close"
+      ],
+      "status": {
+        "candidate": "valid_exploratory",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "reactive",
+        "reactive",
+        "rhythm",
+        5,
+        342,
+        0,
+        "close"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "reactive",
+        "variable",
+        "reactive",
+        2,
+        442,
+        0,
+        "mid"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "reactive",
+        "variable",
+        "reactive",
+        2,
+        442,
+        1,
+        "mid"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "valid_exploratory"
+      }
+    },
+    {
+      "key": [
+        "patient",
+        "wide",
+        "reactive",
+        4,
+        42,
+        0,
+        "close"
+      ],
+      "status": {
+        "candidate": "valid_exploratory",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "patient",
+        "wide",
+        "reactive",
+        4,
+        42,
+        1,
+        "close"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "patient",
+        "patient",
+        "center",
+        4,
+        242,
+        1,
+        "far"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "valid_exploratory"
+      }
+    },
+    {
+      "key": [
+        "patient",
+        "patient",
+        "center",
+        4,
+        243,
+        0,
+        "close"
+      ],
+      "status": {
+        "candidate": "valid_exploratory",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "patient",
+        "patient",
+        "center",
+        4,
+        243,
+        1,
+        "close"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "model_invalid"
+      }
+    },
+    {
+      "key": [
+        "patient",
+        "variable",
+        "reactive",
+        2,
+        442,
+        0,
+        "mid"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "valid_exploratory"
+      }
+    },
+    {
+      "key": [
+        "patient",
+        "variable",
+        "reactive",
+        2,
+        442,
+        1,
+        "mid"
+      ],
+      "status": {
+        "candidate": "model_invalid",
+        "reference": "valid_exploratory"
+      }
+    }
+  ],
+  "gate": "STOP: model-invalid bouts and no native equivalence; no self-play optimization/promotion",
+  "illustrative_mde_80pct_power": 6.183961175638098,
+  "illustrative_required_clusters_for_2hp_s": 77,
+  "matched": [
+    {
+      "candidate": 26.579804560260584,
+      "exposure_difference": -2.6645352591003757e-15,
+      "key": [
+        "tight",
+        "wide",
+        "reactive",
+        4,
+        43,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 7.64708994309121,
+      "ref": 18.932714617169374
+    },
+    {
+      "candidate": -4.8,
+      "exposure_difference": -8.881784197001252e-15,
+      "key": [
+        "tight",
+        "wide",
+        "reactive",
+        4,
+        43,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -26.825316455696203,
+      "ref": 22.025316455696203
+    },
+    {
+      "candidate": -1.2,
+      "exposure_difference": 0.0,
+      "key": [
+        "tight",
+        "tight",
+        "predictive",
+        5,
+        142,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": 6.3,
+      "ref": -7.5
+    },
+    {
+      "candidate": -0.3,
+      "exposure_difference": 0.0,
+      "key": [
+        "tight",
+        "tight",
+        "predictive",
+        5,
+        142,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 0.3,
+      "ref": -0.6
+    },
+    {
+      "candidate": -0.9,
+      "exposure_difference": 0.0,
+      "key": [
+        "tight",
+        "tight",
+        "predictive",
+        5,
+        143,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 3.6,
+      "ref": -4.5
+    },
+    {
+      "candidate": -0.6,
+      "exposure_difference": -1.3322676295501878e-14,
+      "key": [
+        "tight",
+        "tight",
+        "predictive",
+        5,
+        143,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 12.189968652037617,
+      "ref": -12.789968652037617
+    },
+    {
+      "candidate": 27.661016949152543,
+      "exposure_difference": 0.10705596107055859,
+      "key": [
+        "tight",
+        "patient",
+        "center",
+        4,
+        242,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 7.807002350612397,
+      "ref": 19.854014598540147
+    },
+    {
+      "candidate": -20.923076923076923,
+      "exposure_difference": 0.15500000000000191,
+      "key": [
+        "tight",
+        "reactive",
+        "rhythm",
+        5,
+        343,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -13.123076923076923,
+      "ref": -7.8
+    },
+    {
+      "candidate": -15.926773455377573,
+      "exposure_difference": 1.1102230246251565e-15,
+      "key": [
+        "tight",
+        "reactive",
+        "rhythm",
+        5,
+        343,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 2.9350151625086074,
+      "ref": -18.86178861788618
+    },
+    {
+      "candidate": 20.50251256281407,
+      "exposure_difference": 5.995204332975845e-15,
+      "key": [
+        "tight",
+        "variable",
+        "reactive",
+        2,
+        443,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -18.354630294328786,
+      "ref": 38.857142857142854
+    },
+    {
+      "candidate": 19.382422802850357,
+      "exposure_difference": 0.03321907114312295,
+      "key": [
+        "tight",
+        "variable",
+        "reactive",
+        2,
+        443,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 7.3292470273702985,
+      "ref": 12.053175775480058
+    },
+    {
+      "candidate": 7.2,
+      "exposure_difference": -1.0658141036401503e-14,
+      "key": [
+        "reactive",
+        "wide",
+        "reactive",
+        4,
+        43,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -12.998019801980195,
+      "ref": 20.198019801980195
+    },
+    {
+      "candidate": 3.6,
+      "exposure_difference": -0.05999999999999739,
+      "key": [
+        "reactive",
+        "wide",
+        "reactive",
+        4,
+        43,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -47.82857142857143,
+      "ref": 51.42857142857143
+    },
+    {
+      "candidate": -10.488431876606683,
+      "exposure_difference": 1.3322676295501878e-15,
+      "key": [
+        "reactive",
+        "tight",
+        "predictive",
+        5,
+        142,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -6.588431876606682,
+      "ref": -3.9
+    },
+    {
+      "candidate": -2.1,
+      "exposure_difference": -7.771561172376096e-15,
+      "key": [
+        "reactive",
+        "tight",
+        "predictive",
+        5,
+        142,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 7.210344827586207,
+      "ref": -9.310344827586206
+    },
+    {
+      "candidate": -8.4,
+      "exposure_difference": 0.0,
+      "key": [
+        "reactive",
+        "tight",
+        "predictive",
+        5,
+        143,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -3.0,
+      "ref": -5.4
+    },
+    {
+      "candidate": -9.677419354838708,
+      "exposure_difference": -0.060483870967734554,
+      "key": [
+        "reactive",
+        "tight",
+        "predictive",
+        5,
+        143,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -3.0774193548387085,
+      "ref": -6.6
+    },
+    {
+      "candidate": 23.790087463556848,
+      "exposure_difference": 5.329070518200751e-15,
+      "key": [
+        "reactive",
+        "patient",
+        "center",
+        4,
+        242,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -16.209912536443145,
+      "ref": 39.99999999999999
+    },
+    {
+      "candidate": 14.5,
+      "exposure_difference": 0.112254366812229,
+      "key": [
+        "reactive",
+        "patient",
+        "center",
+        4,
+        243,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -1.744541484716155,
+      "ref": 16.244541484716155
+    },
+    {
+      "candidate": -14.519572953736654,
+      "exposure_difference": 1.2656542480726785e-14,
+      "key": [
+        "reactive",
+        "reactive",
+        "rhythm",
+        5,
+        342,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -7.019572953736654,
+      "ref": -7.5
+    },
+    {
+      "candidate": -8.4,
+      "exposure_difference": -0.10249999999999415,
+      "key": [
+        "reactive",
+        "reactive",
+        "rhythm",
+        5,
+        343,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -5.1000000000000005,
+      "ref": -3.3
+    },
+    {
+      "candidate": -13.727810650887573,
+      "exposure_difference": 0.031884057971017454,
+      "key": [
+        "reactive",
+        "reactive",
+        "rhythm",
+        5,
+        343,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 6.446102392590689,
+      "ref": -20.17391304347826
+    },
+    {
+      "candidate": 17.1824480369515,
+      "exposure_difference": 3.774758283725532e-15,
+      "key": [
+        "reactive",
+        "variable",
+        "reactive",
+        2,
+        443,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -13.379349715857487,
+      "ref": 30.561797752808985
+    },
+    {
+      "candidate": 8.4,
+      "exposure_difference": -0.08014084507041941,
+      "key": [
+        "reactive",
+        "variable",
+        "reactive",
+        2,
+        443,
+        1,
+        "far"
+      ],
+      "net_dps_difference": -14.585915492957747,
+      "ref": 22.985915492957748
+    },
+    {
+      "candidate": 18.378378378378375,
+      "exposure_difference": 3.1086244689504383e-15,
+      "key": [
+        "patient",
+        "wide",
+        "reactive",
+        4,
+        43,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -9.662858735023686,
+      "ref": 28.04123711340206
+    },
+    {
+      "candidate": 19.999999999999996,
+      "exposure_difference": 0.0,
+      "key": [
+        "patient",
+        "wide",
+        "reactive",
+        4,
+        43,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": 0.09756097560975263,
+      "ref": 19.902439024390244
+    },
+    {
+      "candidate": -25.030674846625764,
+      "exposure_difference": -3.3306690738754696e-15,
+      "key": [
+        "patient",
+        "tight",
+        "predictive",
+        5,
+        142,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -10.08561990157082,
+      "ref": -14.945054945054945
+    },
+    {
+      "candidate": -14.582278481012658,
+      "exposure_difference": -1.3322676295501878e-15,
+      "key": [
+        "patient",
+        "tight",
+        "predictive",
+        5,
+        142,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -3.762606349865118,
+      "ref": -10.81967213114754
+    },
+    {
+      "candidate": -19.2,
+      "exposure_difference": -1.7763568394002505e-15,
+      "key": [
+        "patient",
+        "tight",
+        "predictive",
+        5,
+        143,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -5.13103448275862,
+      "ref": -14.068965517241379
+    },
+    {
+      "candidate": -13.268292682926829,
+      "exposure_difference": 6.661338147750939e-16,
+      "key": [
+        "patient",
+        "tight",
+        "predictive",
+        5,
+        143,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 2.274564459930314,
+      "ref": -15.542857142857143
+    },
+    {
+      "candidate": 15.535714285714285,
+      "exposure_difference": 0.12189885496183117,
+      "key": [
+        "patient",
+        "patient",
+        "center",
+        4,
+        242,
+        0,
+        "far"
+      ],
+      "net_dps_difference": 23.169302071973824,
+      "ref": -7.633587786259541
+    },
+    {
+      "candidate": -15.929203539823007,
+      "exposure_difference": 0.11844792375766267,
+      "key": [
+        "patient",
+        "reactive",
+        "rhythm",
+        5,
+        342,
+        0,
+        "close"
+      ],
+      "net_dps_difference": 8.686181075561606,
+      "ref": -24.615384615384613
+    },
+    {
+      "candidate": -22.79329608938547,
+      "exposure_difference": -4.440892098500626e-16,
+      "key": [
+        "patient",
+        "reactive",
+        "rhythm",
+        5,
+        342,
+        1,
+        "close"
+      ],
+      "net_dps_difference": -1.205994502083886,
+      "ref": -21.587301587301585
+    },
+    {
+      "candidate": -37.95348837209303,
+      "exposure_difference": -5.329070518200751e-15,
+      "key": [
+        "patient",
+        "reactive",
+        "rhythm",
+        5,
+        343,
+        0,
+        "mid"
+      ],
+      "net_dps_difference": -15.719155947024909,
+      "ref": -22.234332425068118
+    },
+    {
+      "candidate": -20.05763688760807,
+      "exposure_difference": 0.210526315789476,
+      "key": [
+        "patient",
+        "reactive",
+        "rhythm",
+        5,
+        343,
+        1,
+        "mid"
+      ],
+      "net_dps_difference": -1.7418474139238604,
+      "ref": -18.31578947368421
+    },
+    {
+      "candidate": 32.125984251968504,
+      "exposure_difference": 5.995204332975845e-15,
+      "key": [
+        "patient",
+        "variable",
+        "reactive",
+        2,
+        443,
+        0,
+        "far"
+      ],
+      "net_dps_difference": -22.274015748031495,
+      "ref": 54.4
+    },
+    {
+      "candidate": 26.579804560260584,
+      "exposure_difference": 0.0639780312878846,
+      "key": [
+        "patient",
+        "variable",
+        "reactive",
+        2,
+        443,
+        1,
+        "far"
+      ],
+      "net_dps_difference": 8.283840434700046,
+      "ref": 18.295964125560538
+    }
+  ],
+  "matched_valid": 37,
+  "paired_cluster_mean": -3.0966119571503454,
+  "promotion_allowed": false,
+  "quality": {
+    "candidate": {
+      "damage_per_exposure": 43.67508096357732,
+      "damage_per_total": 41.71702190770795,
+      "exposure_share": 0.9551675918471155,
+      "invalid": 15,
+      "net_per_total": 1.7797364295097249,
+      "termination": {
+        "body_overlap_unmodeled": 15,
+        "elimination": 34,
+        "timeout": 11
+      },
+      "total": 60,
+      "valid": 45,
+      "valid_time": 589.98
+    },
+    "reference": {
+      "damage_per_exposure": 43.46241457858758,
+      "damage_per_total": 41.01691746892232,
+      "exposure_share": 0.9437330591644104,
+      "invalid": 17,
+      "net_per_total": 0.37012804935040655,
+      "termination": {
+        "body_overlap_unmodeled": 17,
+        "elimination": 33,
+        "timeout": 10
+      },
+      "total": 60,
+      "valid": 43,
+      "valid_time": 534.95
+    }
+  },
+  "unmatched_or_invalid": 23
+}

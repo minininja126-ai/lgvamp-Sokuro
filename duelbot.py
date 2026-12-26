@@ -205,7 +205,7 @@ class duelbot(minqlx.Plugin):
         self.add_command("klevel", self.cmd_klevel, 0, usage="<1-5>")
         self.add_command("ktrain", self.cmd_ktrain, 0, usage="<duel|coach|fixed>")
         self.add_command("kstats", self.cmd_kstats, 0)
-        self.add_command("kstyle", self.cmd_kstyle, 0, usage="<mix|wide|tight|reactive|variable|patient|close>")
+        self.add_command("kstyle", self.cmd_kstyle, 0, usage="<mix|wide|tight|reactive|variable|patient|close|bulletin|raiz>")
 
         self.ready, self.P, self.room, self.desc = False, None, None, None
         self.brain, self.next_brain = None, None
@@ -338,7 +338,7 @@ class duelbot(minqlx.Plugin):
         self._kconfig(player,mode=msg[1])
         return minqlx.RET_STOP_ALL
     def cmd_kstyle(self, player, msg, channel):
-        if len(msg)!=2 or msg[1] not in ("mix","wide","tight","reactive","variable","patient","close"):
+        if len(msg)!=2 or msg[1] not in ("mix","wide","tight","reactive","variable","patient","close","bulletin","raiz"):
             return minqlx.RET_USAGE
         self._kconfig(player,style=msg[1])
         return minqlx.RET_STOP_ALL
@@ -704,6 +704,26 @@ class duelbot(minqlx.Plugin):
         for seat_, cls_ in r["pickups"]:                     # (the items taken this frame, by the nearer player: the board's game reports read them)
             self.record(event="pickup", item=cls_, by=("bobby", "opp")[int(seat_)])
         self.log_frame(now, bobby, opp, bs, os_, [int(fwd), int(side), int(upk), int(buttons) & 1], r)
+        # V8: compact transition-level trace of planned versus commanded motion
+        # with discrete signature (no log spam on continuous fields). frames.csv SCHEMA=3 untouched.
+        execution = r.get("duel_execution")
+        if execution is not None:
+            sig = (r.get("duel_planned_intent"), r.get("intent"), execution,
+                   r.get("duel_applied_side"), r.get("duel_rad_cmd"),
+                   r.get("duel_band"), r.get("duel_economy"),
+                   int(fwd), int(side), int(upk))
+            if sig != getattr(self, "duel_execution_signature", None):
+                self.duel_execution_signature = sig
+                self.record(event="duel_decision", frame_t=round(now,3),
+                            planned=sig[0], next_intent=sig[1], execution=sig[2],
+                            applied_side=sig[3], rad_cmd=sig[4], band=sig[5], economy=sig[6],
+                            command=list(sig[7:]),
+                            pressure=r.get("pressure"), contact=r.get("contact"),
+                            eff_contact=r.get("duel_eff_contact"), lead=r.get("lead"),
+                            clear_curr=r.get("duel_clear_curr"), disp=r.get("duel_disp"),
+                            visible=r.get("visible"))
+        else:
+            self.duel_execution_signature = None
         c = self.acc
         c["frames"] += 1
         c["visible"] += int(r["visible"])
@@ -797,6 +817,7 @@ class duelbot(minqlx.Plugin):
         self.sess = os.path.join(D, "sessions", "{}_{}_{}".format(time.strftime("%Y%m%d-%H%M%S"), mapname, kind))
         os.makedirs(self.sess, exist_ok=True)
         self.sess_opp = opp.id
+        self.duel_execution_signature = None
         self.score, self.tot = dict(bobby=0, opp=0), {}
         self.new_session = True
         d = self.desc or {}
